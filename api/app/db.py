@@ -11,7 +11,11 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.config import config
 
-engine = create_engine(config.database_url, pool_pre_ping=True, future=True)
+# `hide_parameters`: sem ele, o erro do banco traz os valores da consulta — hash de
+# senha, contato, texto de mensagem —, e o `log.exception` os gravaria no log.
+engine = create_engine(
+    config.database_url, pool_pre_ping=True, future=True, hide_parameters=True
+)
 Sessao = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 

@@ -20,6 +20,7 @@ não justificam uma dependência nova (regra 2.8).
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import urllib.error
@@ -103,7 +104,8 @@ class Redator:
                 raise FalhaDoRedator(DEMOROU.format(s=round(tempo_limite_s))) from erro
             log.warning("redator: %s sem resposta: %s", caminho, erro.reason)
             raise FalhaDoRedator(FORA_DO_AR) from erro
-        except OSError as erro:
+        except (OSError, http.client.HTTPException) as erro:
+            # A resposta cortada no meio (`IncompleteRead`) não é um `OSError` (#312).
             log.warning("redator: %s falhou: %r", caminho, erro)
             raise FalhaDoRedator(FORA_DO_AR) from erro
         try:
