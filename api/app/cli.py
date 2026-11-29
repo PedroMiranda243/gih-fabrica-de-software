@@ -496,7 +496,7 @@ def popular_demonstracao(argumentos: list[str]) -> int:
     )
     a = p.parse_args(argumentos)
     if not 100 <= a.parceiros <= 10_000:
-        p.error("--parceiros deve estar entre 100 e 10.000 (RF16)")
+        p.error("--parceiros deve estar entre 100 e 10.000")
     if a.periodos < PERIODOS_MINIMOS:
         p.error(f"--periodos deve ser no mínimo {PERIODOS_MINIMOS}: com menos, o modelo não treina")
 

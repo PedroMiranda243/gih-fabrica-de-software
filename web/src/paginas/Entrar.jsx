@@ -113,7 +113,7 @@ export default function Entrar() {
           </button>
           <p className="entrada-form__nota">
             <Icone nome="trava" />
-            Cinco tentativas falhas a partir da mesma origem bloqueiam novas tentativas por um tempo.
+            Muitas tentativas erradas a partir da mesma origem bloqueiam novas tentativas por um tempo.
           </p>
         </form>
       </main>
