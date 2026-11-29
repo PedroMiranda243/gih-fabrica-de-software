@@ -1,0 +1,39 @@
+{
+  "commit": "fbf3db19333f8397d50c56fd1c5f8d4f87734c4c",
+  "versao": "1.0.0-rc.2",
+  "criterio": "arquivos versionados do sistema, sem textos (.md e README), sem o spike e sem os testes",
+  "grupos": {
+    "api/app": {
+      "arquivos": 60,
+      "sha256": "1e9c691ead32cf3ab615640110a572ef06b5b03e55f87d2402b08220b5b9cfc8"
+    },
+    "api/migrations": {
+      "arquivos": 11,
+      "sha256": "5d61f58aabeb058dc14502d31230dc62ec29d89764812719223ab190b5797f40"
+    },
+    "api (imagem e dependências)": {
+      "arquivos": 4,
+      "sha256": "ec27b1f03f2ae42f03b6e1c18d26ccebbee39476b3398959b906c6324a3ab42d"
+    },
+    "web": {
+      "arquivos": 80,
+      "sha256": "d7790a2a393d225abc7b6d026391d83f6022e8cdd6d2c2c84e4ad94d81ab59c0"
+    },
+    "nucleo": {
+      "arquivos": 29,
+      "sha256": "d2dba44f96440b31f2e84ab79afe3dcb0c7a14f5fc0c4b46f822af78cbd52400"
+    },
+    "modelo": {
+      "arquivos": 8,
+      "sha256": "46a1920617bcc0022fc52a912c366ef6b642806d8b1264835374243b0ddccd20"
+    },
+    "remoto": {
+      "arquivos": 2,
+      "sha256": "1c73cf83ab059e5493a14ddb2e5f34a21a7b1db31e1dda5d64d10bbc6a13cc57"
+    },
+    "compose": {
+      "arquivos": 3,
+      "sha256": "8cc50ab63a3df2c88aa49fb3fbacfab2767d8a1983824175b1b8393cf410b4dd"
+    }
+  }
+}
