@@ -10,7 +10,7 @@ import pytest
 from sqlalchemy import select
 
 from app.db import Sessao
-from app.modelos import Auditoria, Perfil
+from app.modelos import Auditoria, Categoria, OrigemCategoria, Parceiro, Perfil
 
 
 @pytest.fixture
@@ -64,6 +64,74 @@ def test_o_historico_diz_de_que_categoria_para_qual(analista):
         "categoria de Padaria para Mercado",
         "categoria de sem categoria para Padaria",
     ]
+
+
+def _com_categoria_sugerida(nome: str) -> tuple[int, int]:
+    """O parceiro como a importação o deixa: a categoria é só uma sugestão (RN05)."""
+    with Sessao() as s:
+        mercado = Categoria(nome="Mercado")
+        s.add(mercado)
+        s.flush()
+        parceiro = Parceiro(
+            nome=nome, categoria_id=mercado.id, origem_categoria=OrigemCategoria.INFERIDA
+        )
+        s.add(parceiro)
+        s.commit()
+        return parceiro.id, mercado.id
+
+
+def test_confirmar_a_categoria_sugerida_entra_no_historico(analista):
+    """Confirmar não troca a categoria, mas muda as cotas e os públicos em que o
+    parceiro conta (RN05, RN11): quem confirmou e quando precisam aparecer (#330)."""
+    parceiro, mercado = _com_categoria_sugerida("Mercado do Vale")
+
+    r = analista.patch(f"/api/parceiros/{parceiro}", json={"categoria_id": mercado})
+
+    assert r.status_code == 200, r.text
+    assert r.json()["origem_categoria"] == "MANUAL"
+    (evento,) = analista.get(f"/api/parceiros/{parceiro}/historico").json()
+    assert evento["acao"] == "PARCEIRO_CLASSIFICADO"
+    assert evento["rotulo"] == "Categoria de parceiro alterada"
+    assert evento["resumo"] == "categoria Mercado confirmada; antes era só sugestão"
+    assert evento["autor"] == "Ana Analista"
+    with Sessao() as s:
+        (gravado,) = s.scalars(
+            select(Auditoria).where(Auditoria.acao == "PARCEIRO_CLASSIFICADO")
+        ).all()
+    assert gravado.detalhes["confirmada"] is True
+
+
+def test_gravar_de_novo_a_categoria_confirmada_nao_repete_o_registro(analista):
+    """Depois de confirmada, mandar a mesma categoria não muda nada, e nada se registra."""
+    parceiro, mercado = _com_categoria_sugerida("Mercado do Vale")
+
+    for _ in range(2):
+        analista.patch(f"/api/parceiros/{parceiro}", json={"categoria_id": mercado})
+
+    eventos = analista.get(f"/api/parceiros/{parceiro}/historico").json()
+    assert [e["acao"] for e in eventos] == ["PARCEIRO_CLASSIFICADO"]
+
+
+def test_corrigir_a_categoria_sugerida_continua_sendo_troca(analista):
+    """Trocar a sugestão por outra categoria é troca, e não confirmação."""
+    parceiro, _ = _com_categoria_sugerida("Mercado do Vale")
+    padaria = analista.post("/api/categorias", json={"nome": "Padaria"}).json()["id"]
+
+    analista.patch(f"/api/parceiros/{parceiro}", json={"categoria_id": padaria})
+
+    (evento,) = analista.get(f"/api/parceiros/{parceiro}/historico").json()
+    assert evento["resumo"] == "categoria de Mercado para Padaria"
+
+
+def test_editar_outro_campo_sem_mandar_a_categoria_nao_a_confirma(analista):
+    """A categoria só se confirma quando vem no pedido: mudar o contato não a confirma."""
+    parceiro, _ = _com_categoria_sugerida("Mercado do Vale")
+
+    r = analista.patch(f"/api/parceiros/{parceiro}", json={"contato": "compras@exemplo.test"})
+
+    assert r.json()["origem_categoria"] == "INFERIDA"
+    eventos = analista.get(f"/api/parceiros/{parceiro}/historico").json()
+    assert [e["acao"] for e in eventos] == ["PARCEIRO_EDITADO"]
 
 
 def test_o_contato_entra_como_alterado_e_o_valor_fica_fora_da_trilha(analista):

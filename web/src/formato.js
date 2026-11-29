@@ -178,6 +178,8 @@ export const ROTULO_PERFIL = { ADMINISTRADOR: "Administrador", GESTOR: "Gestor",
 export const ROTULO_SEGMENTO = { PROSPECCAO: "Prospecção", RECEM_CHEGADO: "Recém-chegado", EM_RISCO: "Em risco", TOP: "Top", EM_ASCENSAO: "Em ascensão", ESTAVEL: "Estável" };
 export const ORDEM_SEGMENTOS = ["PROSPECCAO", "RECEM_CHEGADO", "EM_RISCO", "TOP", "EM_ASCENSAO", "ESTAVEL"];
 export const ROTULO_STATUS = { ATIVO: "Ativo", PROSPECCAO: "Prospecção", INATIVO: "Inativo" };
+/** A categoria é só sugestão: existe, e ninguém a confirmou ainda (RN05). Só `MANUAL` é confirmada. */
+export const categoriaSugerida = (p) => Boolean(p?.categoria) && p.origem_categoria !== "MANUAL";
 export const ROTULO_ORIGEM = { TEXTO: "Texto colado", CSV: "Arquivo CSV" };
 export const ROTULO_ORIGEM_PREVISAO = { MODELO: "Rede neural", REFERENCIA: "Referência (contas simples)" };
 export const ROTULO_MODO_CURTO = { SERIAL: "Serial", CPU_PARALELO: "CPU paralelo", GPU: "GPU" };

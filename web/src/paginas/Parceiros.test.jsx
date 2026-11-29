@@ -69,6 +69,19 @@ describe("a lista de parceiros", () => {
     expect(await screen.findByText("Nenhum parceiro com esse recorte")).toBeInTheDocument();
   });
 
+  it("a categoria que ninguém confirmou aparece como sugerida, e a confirmada, não (RF15, RN05, #329)", async () => {
+    const lista = amostra("GET_api_parceiros");
+    const [sugerida, confirmada] = lista.itens;
+    sugerida.origem_categoria = "INFERIDA";
+    confirmada.origem_categoria = "MANUAL";
+    abrir("/parceiros", { rotas: { ...ROTAS(), "GET /api/parceiros": { corpo: lista } } });
+
+    const linhaDa = (p) => screen.getByRole("link", { name: p.nome }).closest("tr");
+    await screen.findByText(sugerida.nome);
+    expect(linhaDa(sugerida)).toHaveTextContent(`${sugerida.categoria.nome}sugerida: pelo nome, ainda não confirmada`);
+    expect(linhaDa(confirmada)).not.toHaveTextContent("sugerida");
+  });
+
   it("'Novo parceiro' leva ao cadastro", async () => {
     abrir("/parceiros", { rotas: ROTAS() });
 
