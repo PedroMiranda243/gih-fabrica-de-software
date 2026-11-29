@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.1 — 28/11/2026 · o que cada medição faz, dito pelo nome do script (1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
+**Versão:** 1.2 — 29/11/2026 · como conferir o PDF antes de entregar e como testar o gerador (1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -359,3 +359,21 @@ sprints entregues no mesmo PDF, como a 09 e a 10. Ele compara o começo do títu
 de fora — confira os da janela antes de gerar. Nenhum dos scripts deixa resíduo no banco. A seção de uma parte já entregue lê só a cópia da pasta dela, e
 nunca o arquivo vivo: antes de exportar o PDF, compare o texto e as figuras das partes anteriores com o
 documento já entregue (CLAUDE.md, seção 7).
+
+**Antes de entregar, confira o PDF.** O Word não avisa quando uma página fica em branco ou quando uma parte
+antiga muda. O `conferir_pdf.py` compara cada parte já entregue com o PDF enviado: o texto, as páginas e
+**cada página como imagem**. Basta uma letra apagada para ele reprovar. Também aponta as páginas quase vazias
+e grava miniaturas das partes novas, para uma pessoa olhar. Ele usa o `pypdfium2` (BSD-3 e Apache-2.0) e o
+`Pillow` (MIT-CMU), num ambiente à parte: os dois não entram nas dependências do projeto.
+
+```bash
+python -m venv ../gih-pdf && ../gih-pdf/Scripts/python -m pip install pypdfium2 Pillow
+../gih-pdf/Scripts/python docs/entrega/conferir_pdf.py docs/entregas/GRUPO-18-GIH-SPRINT-NN.pdf \
+    --entregue docs/entregas/GRUPO-18-GIH-SPRINT-MM.pdf --saida ../gih-pdf/miniaturas --miniaturas NN
+```
+
+Em `--entregue` vai o último PDF enviado; em `--miniaturas`, a parte nova, em romanos, ou `tudo`.
+
+**Mudou o conversor de Markdown** (`docs/entrega/comum/`)? Rode `npm ci` e `npm test` em `docs/entrega/`. Depois
+gere a última entrega antes e depois da mudança e compare os dois `.docx` por dentro: só o
+`docProps/core.xml`, que guarda a data, pode mudar.
