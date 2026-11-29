@@ -3,7 +3,7 @@
 **Projeto:** Growth Intelligence Hub (GIH)
 **Disciplinas:** Fábrica de Software · Tópicos Avançados — UNINASSAU, 2026.2
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 1.1 — 26/10/2026 · os identificadores dos requisitos da seção 4.3, como ficaram depois da renumeração do `docs/02` (1.0 — 03/09/2026)
+**Versão:** 1.2 — 28/11/2026 · os números do tema, o indicador do Top N, o que o Analista faz e os módulos 7 e 8, como ficaram no sistema (1.1 — 26/10/2026, os identificadores dos requisitos da seção 4.3, depois da renumeração do `docs/02`; 1.0 — 03/09/2026)
 
 ---
 
@@ -30,9 +30,9 @@ desenvolver comercialmente essa base.
 |---|---|
 | Resolver um **problema real** | O problema nasce de um cenário operacional concreto: redes regionais que gerenciam a base comercial sem qualquer ferramenta analítica |
 | **Complexidade compatível com um TCC** | Ingestão, modelagem temporal, regras de segmentação, aprendizado de máquina, otimização combinatória, paralelismo e GPU, controle de acesso e auditoria |
-| Permitir **evolução** ao longo do semestre | Sete sprints com entregas independentes e cumulativas, cada uma executável |
-| Ser **viável** no prazo | Escopo fatiado por módulo; o núcleo pesado tem *spike* técnico antecipado para a Sprint 3 |
-| **Funcionalidades suficientes** | 43 requisitos funcionais em 6 módulos integrados |
+| Permitir **evolução** ao longo do semestre | Treze sprints semanais ([05 — Cronograma](05-cronograma.md)), com entregas cumulativas, cada uma executável |
+| Ser **viável** no prazo | Escopo fatiado por módulo; o *spike* técnico do núcleo pesado foi feito logo no começo, na Sprint 3 |
+| **Funcionalidades suficientes** | 56 requisitos funcionais em 8 módulos integrados ([02 — Requisitos](02-requisitos.md)) |
 | Componente **de IA / otimização / GPU** não decorativo | O motor de decisão *é* o produto — sem ele o sistema vira um painel passivo |
 
 ---
@@ -142,7 +142,7 @@ orçamento e capacidade da operação.
 
 | Indicador | Definição | Meta |
 |---|---|---|
-| **Mobilidade do Top N** | Número de parceiros que entram ou saem do Top 15 entre dois períodos | Tornar o indicador visível e crescente — é a evidência de que o relacionamento ativo funcionou |
+| **Mobilidade do Top N** | Número de parceiros que entram ou saem do Top N entre dois períodos. O N é configurável, e vem de fábrica em 15 | Tornar o indicador visível e crescente — é a evidência de que o relacionamento ativo funcionou |
 | Cobertura de relacionamento | Percentual da base que recebeu ao menos uma ação no período | Sair de uma cauda longa sem contato para cobertura planejada |
 | Antecedência do alerta de risco | Períodos de antecedência com que o sistema sinaliza um parceiro antes da queda se confirmar | ≥ 1 período |
 
@@ -174,7 +174,7 @@ Unidade regional de marketplace de delivery — franquia ou licenciada local —
 | Perfil | Quem é | O que faz no sistema | Necessidade central |
 |---|---|---|---|
 | **Gestor(a) da operação** *(primário)* | Responsável pela unidade; decide onde investir | Consulta o painel, executa o otimizador, aprova mensagens, acompanha a mobilidade do ranking | Decidir rápido, com critério defensável, sem depender de analista |
-| **Analista comercial** *(secundário)* | Executa o relacionamento no dia a dia | Importa relatórios, analisa parceiros, propõe campanhas, redige mensagens | Saber quem procurar hoje e com qual argumento |
+| **Analista comercial** *(secundário)* | Executa o relacionamento no dia a dia | Importa relatórios, analisa parceiros, consulta os planos de campanha e gera as mensagens, que o Gestor revisa e aprova | Saber quem procurar hoje e com qual argumento |
 | **Administrador** | Responsável técnico da operação | Gerencia usuários e perfis, ajusta parâmetros de segmentação, audita ações | Manter o sistema seguro e configurado sem mexer em código |
 | **Parceiro** *(opcional)* | Comércio cadastrado na rede | Consulta exclusivamente o próprio desempenho | Enxergar o próprio resultado e a própria evolução |
 
@@ -205,6 +205,8 @@ O público-alvo condiciona decisões técnicas que aparecem nos requisitos não 
 | M4 — Núcleo computacional | Modelo preditivo treinado, otimizador de campanhas, execução serial/CPU/GPU, benchmark, histórico e comparação de cenários |
 | M5 — Comunicação | Geração de mensagens por segmento e fila de aprovação |
 | M6 — Assistente | Consulta em linguagem natural com citação de fonte e abstenção |
+| M7 — Relatórios, consulta e acompanhamento | Quatro relatórios, com CSV e impressão em PDF, buscas e filtros, a trilha de auditoria na tela e o histórico das alterações do parceiro |
+| M8 — Conta, ajuda e vínculo do parceiro | Redefinição de senha, vínculo da conta de perfil Parceiro com o cadastro e a tela de ajuda |
 
 ### 5.2 Fora do escopo desta entrega
 

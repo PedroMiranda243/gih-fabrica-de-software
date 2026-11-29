@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 1.5 — 04/10/2026 · o RNF30, do acesso remoto por rede privada (1.4 — 02/10/2026, a revisão das regras de negócio, na H99; 1.3 — 02/10/2026, a coluna Perfis conferida contra as rotas; 1.2 — 02/10/2026, o módulo 8; 1.1 — 01/10/2026, o módulo 7; 1.0 — 03/09/2026)
+**Versão:** 1.6 — 28/11/2026 · a contagem por prioridade, o UC06 no RF21 e os requisitos que faltavam na cobertura inversa (1.5 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.4 — 02/10/2026, a revisão das regras de negócio, na H99; 1.3 — 02/10/2026, a coluna Perfis conferida contra as rotas; 1.2 — 02/10/2026, o módulo 8; 1.1 — 01/10/2026, o módulo 7; 1.0 — 03/09/2026)
 
 ---
 
@@ -129,7 +129,7 @@ própria senha — já existia e ganha a tela nesta sprint, sem mudar de texto.
 | **RF55** | O sistema deve oferecer uma tela de ajuda com o significado dos termos que usa — os segmentos, na ordem de precedência da RN01, a estimativa e o ganho esperado — e com o que o perfil de quem lê pode fazer. Os valores das regras exibidos vêm da configuração em vigor. O perfil Parceiro recebe só a ajuda do próprio portal, sem a classificação da rede (RF26). | S | todos |
 | **RF56** | O sistema deve permitir ao Administrador localizar um parceiro pelo nome para vinculá-lo a uma conta de perfil Parceiro (RF04). A busca devolve apenas o nome e a situação do parceiro — nada de desempenho, segmento, categoria ou contato —, e não lhe dá o cadastro nem a lista de parceiros, que continuam do Gestor e do Analista. | M | ADM |
 
-> **Total: 56 requisitos funcionais** — 37 *Must*, 16 *Should*, 3 *Could*.
+> **Total: 56 requisitos funcionais** — 38 *Must*, 16 *Should*, 2 *Could*.
 
 ---
 
@@ -220,7 +220,8 @@ rota, a tela e o teste de cada requisito está em [11 — Rastreabilidade](11-ra
 | RF09 a RF13 | O1 | P1 | UC03 |
 | RF14 a RF16 | O1, O2 | P1 | UC04 |
 | RF17 a RF19 | O2 | P1 | UC05 |
-| RF20 a RF21 | O3 | P2, P3 | UC05 |
+| RF20 | O3 | P2, P3 | UC05 |
+| RF21 | O3 | P2, P3 | UC05, UC06 |
 | RF22 | O3 | P3 | UC06 |
 | RF23 a RF26 | O2 | P1, P3 | UC05, UC13 |
 | RF27 a RF28 | O4 | P2 | UC07 |
@@ -239,8 +240,8 @@ rota, a tela e o teste de cada requisito está em [11 — Rastreabilidade](11-ra
 
 | Objetivo | Requisitos que o realizam |
 |---|---|
-| O1 — Ingerir e normalizar | RF09, RF10, RF11, RF12, RF13, RF14, RF16, RF50 |
-| O2 — Métricas e séries | RF17, RF18, RF19, RF23, RF24, RF25, RF41, RF42, RF44, RF48 |
+| O1 — Ingerir e normalizar | RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF50 |
+| O2 — Métricas e séries | RF17, RF18, RF19, RF23, RF24, RF25, RF26, RF41, RF42, RF43, RF44, RF48 |
 | O3 — Segmentar | RF20, RF21, RF22 |
 | O4 — Prever | RF27, RF28, RF45 |
 | O5 — Otimizar | RF29, RF30, RF31, RF35, RF46, RF53 |
