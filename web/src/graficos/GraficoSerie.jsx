@@ -57,6 +57,12 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
   const xEst = estimativa ? x(dados.length) : null;
   const yEst = estimativa ? y(Number(estimativa.valor)) : null;
 
+  /* O valor do último ponto fica embaixo quando a linha vem de cima. Sem espaço até a base,
+     vai para o lado: por cima do ponto, ele o escondia (#338). */
+  const chao = altura - MARGEM.base - 6;
+  const caiu = ultimo !== null && (dados[ultimoIdx - 1]?.v ?? ultimo.v) > ultimo.v;
+  const valorAoLado = !estimativa || (caiu && y(ultimo.v) + 28 > chao);
+
   const rotuloEixoX = (i) => {
     const intervalo = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(largura / 90))));
     /* com estimativa, o último período cede a vez ao "próximo" quando os dois não cabem lado a lado */
@@ -127,12 +133,12 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
         )}
         {estimativa && <circle className="grafico__estacao-est" cx={xEst} cy={yEst} r={7} />}
         {ultimo && destacarUltimo && (
-          <text className="grafico__valor-atual" x={x(ultimoIdx) - (estimativa ? 0 : 14)} y={dados[ultimoIdx - 1]?.v != null && dados[ultimoIdx - 1].v > ultimo.v ? Math.min(y(ultimo.v) + 28, altura - MARGEM.base - 6) : y(ultimo.v) - 16} textAnchor={estimativa ? "middle" : "end"}>
+          <text className="grafico__valor-atual" x={x(ultimoIdx) - (valorAoLado ? 14 : 0)} y={caiu ? Math.min(y(ultimo.v) + 28, chao) : y(ultimo.v) - 16} textAnchor={valorAoLado ? "end" : "middle"}>
             {formatoPonto(ultimo.v)}
           </text>
         )}
         {estimativa && (
-          <text className="grafico__valor-est" x={Math.min(xEst, largura - 26)} y={estimativaSobe ? yEst - 16 : Math.min(yEst + 26, altura - MARGEM.base - 6)} textAnchor="middle">
+          <text className="grafico__valor-est" x={Math.min(xEst, largura - 30)} y={estimativaSobe ? yEst - 16 : Math.min(yEst + 26, chao)} textAnchor="middle">
             {formatoPonto(estimativa.valor)}
           </text>
         )}

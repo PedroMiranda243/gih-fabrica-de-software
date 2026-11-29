@@ -82,6 +82,23 @@ describe("a série histórica (RF19)", () => {
     expect(container.querySelector(".grafico__valor-est")).toHaveTextContent("1,22 mil");
   });
 
+  it("perto da base, o último valor vai para o lado do ponto, e não por cima dele (#338)", () => {
+    const desenhar = (...valores) => {
+      const pontos = valores.map((v, i) => P(i + 1, `2026-09-${String(7 + i * 7).padStart(2, "0")}`, `2026-09-${String(13 + i * 7).padStart(2, "0")}`, v));
+      const { container, unmount } = render(<Serie pontos={pontos} rotulo="Faturamento do parceiro" estimativa={{ valor: "3243.00" }} />);
+      const valor = container.querySelector(".grafico__valor-atual");
+      const ponto = container.querySelector(".grafico__estacao--atual");
+      const r = { ancora: valor.getAttribute("text-anchor"), x: Number(valor.getAttribute("x")), esquerda: Number(ponto.getAttribute("x")) };
+      unmount();
+      return r;
+    };
+
+    const naBase = desenhar("3800.00", "3290.00", "3105.00");
+    expect(naBase.ancora).toBe("end");
+    expect(naBase.x).toBeLessThan(naBase.esquerda);
+    expect(desenhar("3105.00", "3800.00", "3600.00").ancora).toBe("middle");
+  });
+
   it("a faixa de quem começa ou termina sem medição não sai da área do desenho (#338)", () => {
     const pontos = [
       P(1, "2026-09-07", "2026-09-13", null, null),
