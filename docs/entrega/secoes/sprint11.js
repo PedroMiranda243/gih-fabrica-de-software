@@ -500,6 +500,7 @@ function pendencias(c, d) {
     309: 'Testar o limite em todos os fluxos, depois da entrega',
     332: 'Depois da entrega',
     333: 'Depois da entrega',
+    343: 'Depois da entrega, com um teste da hora da gravação, todos os testes e uma nova rodada final',
   };
   const semAcao = abertas.filter((i) => !acoes[i.numero]);
   if (semAcao.length && !RASCUNHO) throw new Error(`Pendência sem o próximo passo: ${semAcao.map((i) => `#${i.numero}`).join(', ')}.`);

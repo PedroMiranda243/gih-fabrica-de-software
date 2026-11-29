@@ -178,7 +178,7 @@ Nestes itens, o ganho é pequeno ou o risco é alto tão perto da entrega:
 | Pacote | Situação |
 |---|---|
 | `python-multipart` | Atualizado para a 0.0.34 (#340) |
-| `starlette` 0.41.3 | **Fica.** As versões corrigidas pedem também um FastAPI mais novo. Hoje, os dados são gravados **antes** de a resposta sair, e isso pode mudar entre versões do FastAPI. A troca precisa de uma rodada própria |
+| `starlette` 0.41.3 | **Fica, com a #343.** As versões corrigidas pedem também um FastAPI mais novo. Hoje, os dados são gravados **antes** de a resposta sair, e isso pode mudar entre versões do FastAPI. A troca precisa de uma rodada própria |
 | `pip` e `setuptools` | **Ficam.** Só trabalham ao montar a imagem e não atendem pedidos |
 | Gerador do PDF (npm) | **Fica.** Só roda no computador de quem gera o documento, com os arquivos da equipe. Atualizar o desenhista de diagramas pode mudar as figuras já entregues |
 
