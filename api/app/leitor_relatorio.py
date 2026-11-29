@@ -20,7 +20,7 @@ from __future__ import annotations
 import csv
 import re
 from dataclasses import dataclass, field
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 from app.texto import normalizar
 
@@ -35,6 +35,17 @@ COLUNAS = {
 # em português ela também é separador decimal, e "12.500,40" num arquivo
 # separado por vírgula partiria o número ao meio.
 SEPARADORES = [";", "\t", "|", ","]
+
+# Os limites das colunas no banco, que este módulo não acessa: `test_leitor_relatorio`
+# os confere com `modelos.py`. Sem eles, a prévia aceitava a linha, e a gravação
+# falhava inteira, com erro 500 (#321).
+NOME_MAXIMO = 160
+FATURAMENTO_MAXIMO = Decimal("9999999999.99")
+PEDIDOS_MAXIMO = 2_147_483_647
+
+# O quanto de uma linha ilegível volta na resposta: ela pode ter centenas de milhares
+# de caracteres.
+CONTEUDO_MOSTRADO = 200
 
 
 @dataclass
@@ -56,7 +67,6 @@ class LinhaRejeitada:
 class Leitura:
     reconhecidos: list[LinhaLida] = field(default_factory=list)
     rejeitados: list[LinhaRejeitada] = field(default_factory=list)
-    cabecalho_reconhecido: bool = False
     separador: str | None = None
     primeiras_linhas: list[str] = field(default_factory=list)
 
@@ -106,37 +116,97 @@ def mapear_colunas(cabecalho: list[str]) -> dict[str, int]:
     return posicoes
 
 
+class NumeroAmbiguo(ValueError):
+    """O mesmo texto é um número em português e outro em inglês. A mensagem diz os dois."""
+
+
+# **O formato é conferido inteiro.** Até a #320, o que não era dígito nem separador era
+# apagado, e o resto virava número sem aviso: "10,00" pedidos eram 1.000, "12a34" era
+# 1.234, "1,23E+05" era 1,2305, e "12 mil", 12. Agora, o que não está num destes
+# formatos é recusado, com o motivo.
+_FORMATOS = (
+    # (o formato, o separador de milhar, o separador decimal)
+    (re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?"), ".", ","),  # 12.500 · 12.500,40 (#293)
+    (re.compile(r"\d{1,3}(?:,\d{3})+\.\d+"), ",", "."),  # 1,234.56, o formato em inglês
+    (re.compile(r"\d+(?:,\d+)?"), "", ","),  # 12500 · 12500,40
+    (re.compile(r"\d+\.\d+"), "", "."),  # 12500.40
+)
+# Dez e meio, ou dez mil e quinhentos? Em português é um, e em inglês, o outro.
+_AMBIGUO = re.compile(r"(\d{1,3}),(\d{3})")
+
+_REAIS = re.compile(r"(-?)\s*(?:R\$)?\s*(-?)(\S+?)(?:\s+rea(?:l|is))?", re.IGNORECASE)
+_UNIDADES = re.compile(r"(-?)()(\S+?)(?:\s+pedidos?)?", re.IGNORECASE)
+
+
+def _ler_numero(bruto: str, escrita: re.Pattern[str]) -> Decimal:
+    """O número, se o texto **inteiro** estiver num formato conhecido.
+
+    `escrita` diz o que pode vir em volta dele. É uma lista curta de propósito:
+    com qualquer palavra aceita depois do número, "12 mil" voltaria a ser 12.
+    """
+    partes = escrita.fullmatch(bruto.strip())
+    if partes is None:
+        raise ValueError("formato desconhecido")
+    sinal, outro_sinal, numero = partes.groups()
+    # `isascii`: o `\d` aceita dígitos de outros alfabetos, e ninguém os digita aqui.
+    if (sinal and outro_sinal) or not numero.isascii():
+        raise ValueError("formato desconhecido")
+
+    ambiguo = _AMBIGUO.fullmatch(numero)
+    if ambiguo:
+        com_casas = numero.rstrip("0").rstrip(",")
+        raise NumeroAmbiguo(
+            f"pode ser {com_casas}, com casas decimais, ou {ambiguo[1]}.{ambiguo[2]}, com milhar. "
+            "Use ponto no milhar e vírgula só nas casas decimais, como em 1.234,50"
+        )
+    for formato, milhar, decimal in _FORMATOS:
+        if formato.fullmatch(numero):
+            if milhar:
+                numero = numero.replace(milhar, "")
+            valor = Decimal(numero.replace(decimal, "."))
+            return -valor if sinal or outro_sinal else valor
+    raise ValueError("formato desconhecido")
+
+
 def ler_decimal(bruto: str) -> Decimal:
     """Converte valor monetário em português.
 
-    Aceita `12.500,40`, `12500,40`, `12500.40`, `R$ 12.500,40` e `12.500`. A
-    regra que resolve a ambiguidade é simples: **o último separador que aparecer
-    é o decimal**, e o outro é de milhar — com uma exceção: ponto sem vírgula,
-    seguido de grupos de exatamente três dígitos, é milhar. Dinheiro tem no
-    máximo dois dígitos de centavos, então `12.500` só pode ser doze mil e
-    quinhentos; lido como decimal, gravava R$ 12,50 em silêncio (#293).
+    Aceita `12.500,40`, `12500,40`, `12500.40`, `1,234.56`, `R$ 12.500,40` e
+    `12.500`. Ponto sem vírgula, seguido de grupos de exatamente três dígitos, é
+    milhar: dinheiro tem no máximo dois dígitos de centavos, então `12.500` só
+    pode ser doze mil e quinhentos; lido como decimal, gravava R$ 12,50 em
+    silêncio (#293). Com **vírgula** e três dígitos, `12,500`, não dá para saber,
+    e a linha é recusada (#320).
     """
-    limpo = re.sub(r"[^\d,.\-]", "", bruto).strip()
-    if not limpo:
-        raise InvalidOperation("vazio")
-
-    if "," not in limpo and re.fullmatch(r"-?\d{1,3}(\.\d{3})+", limpo):
-        return Decimal(limpo.replace(".", ""))
-    if "," in limpo and "." in limpo:
-        decimal = max(limpo.rfind(","), limpo.rfind("."))
-        inteiro = re.sub(r"[,.]", "", limpo[:decimal])
-        limpo = inteiro + "." + limpo[decimal + 1:]
-    elif "," in limpo:
-        limpo = limpo.replace(",", ".")
-
-    return Decimal(limpo)
+    return _ler_numero(bruto, _REAIS)
 
 
 def ler_inteiro(bruto: str) -> int:
-    limpo = re.sub(r"[^\d\-]", "", bruto).strip()
-    if not limpo:
-        raise ValueError("vazio")
-    return int(limpo)
+    """Converte um número de pedidos: `312`, `1.312`, `312 pedidos`.
+
+    Casas decimais, só com zeros: as planilhas costumam exportar dez pedidos como
+    `10,00`. Não existe meio pedido, então `12,5` é recusado (decidido em 28/11,
+    #320).
+    """
+    valor = _ler_numero(bruto, _UNIDADES)
+    if valor != valor.to_integral_value():
+        raise ValueError("casas decimais que não são zero")
+    return int(valor)
+
+
+def _campos(linha: str, separador: str) -> list[str]:
+    return next(csv.reader([linha], delimiter=separador))
+
+
+def _mostrar(linha: str) -> str:
+    return linha if len(linha) <= CONTEUDO_MOSTRADO else linha[:CONTEUDO_MOSTRADO] + "…"
+
+
+def _recusar_numero(campo: str, problema: str, bruto: str, erro: ValueError) -> str:
+    """O motivo da recusa, com o valor que veio e, se for ambíguo, o que ele pode ser."""
+    if isinstance(erro, NumeroAmbiguo):
+        return f"{campo} ambíguo: {_mostrar(bruto)!r} {erro}."
+    return f"{campo} {problema}: {_mostrar(bruto)!r}."
 
 
 def interpretar(texto: str) -> Leitura:
@@ -159,47 +229,70 @@ def interpretar(texto: str) -> Leitura:
 
     numero_cabecalho, cabecalho_bruto = uteis[0]
     separador = detectar_separador(cabecalho_bruto)
-    cabecalho = next(csv.reader([cabecalho_bruto], delimiter=separador))
+    try:
+        cabecalho = _campos(cabecalho_bruto, separador)
+    except csv.Error as e:
+        # Um campo maior que o limite do leitor de CSV do Python (#321).
+        raise FormatoNaoReconhecido(
+            "O cabeçalho não pôde ser lido: há uma coluna grande demais.",
+            [_mostrar(x) for x in primeiras],
+        ) from e
     posicoes = mapear_colunas(cabecalho)
 
-    leitura = Leitura(cabecalho_reconhecido=True, separador=separador, primeiras_linhas=primeiras)
+    leitura = Leitura(separador=separador, primeiras_linhas=primeiras)
     vistos: dict[str, int] = {}
 
+    def rejeitar(numero: int, bruta: str, motivo: str) -> None:
+        leitura.rejeitados.append(LinhaRejeitada(numero, _mostrar(bruta), motivo))
+
     for numero, bruta in uteis[1:]:
-        campos = next(csv.reader([bruta], delimiter=separador))
+        try:
+            campos = _campos(bruta, separador)
+        except csv.Error:
+            motivo = "A linha não pôde ser lida: há uma coluna grande demais."
+            rejeitar(numero, bruta, motivo)
+            continue
         maximo = max(posicoes.values())
         if len(campos) <= maximo:
             motivo = f"A linha tem {len(campos)} coluna(s); esperado ao menos {maximo + 1}."
-            leitura.rejeitados.append(LinhaRejeitada(numero, bruta, motivo))
+            rejeitar(numero, bruta, motivo)
             continue
 
         nome = campos[posicoes["nome"]].strip()
         if not nome:
-            leitura.rejeitados.append(LinhaRejeitada(numero, bruta, "Nome do parceiro em branco."))
+            rejeitar(numero, bruta, "Nome do parceiro em branco.")
             continue
 
-        try:
-            faturamento = ler_decimal(campos[posicoes["faturamento"]])
-        except (InvalidOperation, ValueError):
-            bruto = campos[posicoes["faturamento"]]
-            leitura.rejeitados.append(
-                LinhaRejeitada(numero, bruta, f"Faturamento não numérico: {bruto!r}.")
-            )
+        if len(nome) > NOME_MAXIMO:
+            motivo = f"O nome do parceiro tem {len(nome)} caracteres; o máximo é {NOME_MAXIMO}."
+            rejeitar(numero, bruta, motivo)
             continue
 
+        bruto = campos[posicoes["faturamento"]]
         try:
-            pedidos = ler_inteiro(campos[posicoes["pedidos"]])
-        except ValueError:
-            bruto = campos[posicoes["pedidos"]]
-            leitura.rejeitados.append(
-                LinhaRejeitada(numero, bruta, f"Número de pedidos inválido: {bruto!r}.")
-            )
+            faturamento = ler_decimal(bruto)
+        except ValueError as e:
+            motivo = _recusar_numero("Faturamento", "não numérico", bruto, e)
+            rejeitar(numero, bruta, motivo)
+            continue
+
+        bruto = campos[posicoes["pedidos"]]
+        try:
+            pedidos = ler_inteiro(bruto)
+        except ValueError as e:
+            motivo = _recusar_numero("Número de pedidos", "inválido", bruto, e)
+            rejeitar(numero, bruta, motivo)
             continue
 
         if faturamento < 0 or pedidos < 0:
-            leitura.rejeitados.append(
-                LinhaRejeitada(numero, bruta, "Faturamento e pedidos não podem ser negativos.")
-            )
+            rejeitar(numero, bruta, "Faturamento e pedidos não podem ser negativos.")
+            continue
+
+        # O banco arredonda para centavos antes de conferir o limite. A conta é esta, e
+        # não `round`, que falha com um número de mais de 28 dígitos.
+        passa_do_limite = faturamento >= FATURAMENTO_MAXIMO + Decimal("0.005")
+        if passa_do_limite or pedidos > PEDIDOS_MAXIMO:
+            rejeitar(numero, bruta, "Faturamento ou pedidos acima do que o sistema grava.")
             continue
 
         # Duas linhas do mesmo parceiro no mesmo período: gravar as duas
@@ -209,7 +302,7 @@ def interpretar(texto: str) -> Leitura:
         chave = normalizar(nome)
         if chave in vistos:
             motivo = f"Parceiro repetido — já aparece na linha {vistos[chave]}."
-            leitura.rejeitados.append(LinhaRejeitada(numero, bruta, motivo))
+            rejeitar(numero, bruta, motivo)
             continue
         vistos[chave] = numero
 
@@ -223,18 +316,3 @@ def interpretar(texto: str) -> Leitura:
         )
 
     return leitura
-
-
-def de_csv(conteudo: bytes) -> str:
-    """Decodifica arquivo CSV, tentando UTF-8 e depois a codificação do Windows.
-
-    Planilha exportada no Windows costuma sair em `cp1252`, e decodificar como
-    UTF-8 estoura ou produz mojibake no nome do parceiro. O BOM do Excel é
-    removido junto.
-    """
-    for codificacao in ("utf-8-sig", "utf-8", "cp1252"):
-        try:
-            return conteudo.decode(codificacao)
-        except UnicodeDecodeError:
-            continue
-    return conteudo.decode("utf-8", errors="replace")

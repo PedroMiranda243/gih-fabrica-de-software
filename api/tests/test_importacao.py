@@ -525,3 +525,48 @@ def test_historico_e_paginado(analista):
     assert pagina["total"] == 3
     assert len(pagina["itens"]) == 2
     assert pagina["tamanho"] == 2
+
+
+# ================================================ #320 e #321 · pela API inteira
+NUMEROS = (
+    "Parceiro;Faturamento;Pedidos\n"
+    "Da Planilha;R$ 12.500,40;10,00\n"
+    "Meio Pedido;100,00;12,5\n"
+    "Doze Mil;12 mil;10\n"
+    "Ambíguo;100,00;10,000\n"
+    "Grande Demais;99.999.999.999,00;10\n"
+)
+
+
+def test_a_gravacao_usa_os_numeros_da_previa_e_nao_falha_inteira(analista):
+    """As recusas da prévia são as da gravação, e a linha boa entra com o número certo."""
+    corpo = {"texto": NUMEROS, "periodo_inicio": "2026-11-16", "periodo_fim": "2026-11-22"}
+    previa = analista.post("/api/importacoes/previa", json=corpo)
+    assert previa.status_code == 200
+    [linha] = previa.json()["reconhecidos"]
+    assert (linha["nome"], linha["faturamento"], linha["pedidos"]) == (
+        "Da Planilha", "12500.40", 10
+    )
+    assert [x["linha"] for x in previa.json()["rejeitados"]] == [3, 4, 5, 6]
+
+    gravacao = analista.post("/api/importacoes", json=corpo)
+
+    assert gravacao.status_code == 201, gravacao.text
+    assert gravacao.json()["total_gravado"] == 1
+    assert gravacao.json()["total_rejeitado"] == 4
+    with Sessao() as s:
+        [metrica] = s.scalars(select(Metrica)).all()
+    assert (str(metrica.faturamento), metrica.pedidos) == ("12500.40", 10)
+
+
+def test_o_valor_no_limite_e_gravado(analista):
+    """O limite do leitor é o do banco de verdade, e não um número parecido."""
+    texto = (
+        "Parceiro;Faturamento;Pedidos\n"
+        f"{'x' * 160};9.999.999.999,99;2147483647\n"
+        "Arredonda;9999999999,994;1\n"
+    )
+    r = importar(analista, texto)
+
+    assert r.status_code == 201, r.text
+    assert r.json()["total_gravado"] == 2
