@@ -7,8 +7,8 @@ name = "gih-modelo"
 version = "0.1.0"
 description = "Modelo preditivo do GIH: faturamento do próximo período e risco de queda."
 requires-python = ">=3.11"
-# Só o piso. As versões exatas ficam em `api/requirements.txt`, que é quem
-# instala o pacote — e a do PyTorch precisa ser a roda CPU, que o PyPI não tem
+# Só o piso. As versões exatas ficam em `modelo/requirements.txt`, instalado antes
+# do pacote — e a do PyTorch precisa ser a roda CPU, que o PyPI não tem
 # (issue #86). Licenças: as duas BSD-3-Clause.
 dependencies = ["numpy>=2.0", "torch>=2.4"]
 

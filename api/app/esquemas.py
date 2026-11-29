@@ -1582,8 +1582,12 @@ class RejeicaoMensagem(Entrada):
     )
 
 
+# O tamanho da aprovação em lote: uma tela cheia de mensagens de um segmento.
+APROVACAO_MAXIMA = 200
+
+
 class AprovacaoEmLote(Entrada):
-    ids: list[int] = Field(min_length=1, max_length=200)
+    ids: list[int] = Field(min_length=1, max_length=APROVACAO_MAXIMA)
 
 
 class DecisaoJaRegistrada(BaseModel):

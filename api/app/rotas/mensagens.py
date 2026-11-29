@@ -77,7 +77,9 @@ router = APIRouter(
 )
 
 
-def _recusa(recusa: servico_mensagens.MensagensRecusadas) -> HTTPException:
+def _recusa(
+    recusa: servico_mensagens.MensagensRecusadas | servico_aprovacao.DecisaoRecusada,
+) -> HTTPException:
     return HTTPException(
         status_code=recusa.status,
         detail={"erro": recusa.erro, "ajuda": recusa.ajuda, **recusa.extra},
@@ -382,13 +384,6 @@ def exportar(
 
 
 # -------------------------------------------------- a decisão (UC11, H62, H63)
-def _recusa_da_decisao(recusa: servico_aprovacao.DecisaoRecusada) -> HTTPException:
-    return HTTPException(
-        status_code=recusa.status,
-        detail={"erro": recusa.erro, "ajuda": recusa.ajuda, **recusa.extra},
-    )
-
-
 SO_GESTOR = [Depends(exigir(Perfil.GESTOR))]
 
 
@@ -438,7 +433,7 @@ def aprovar(mensagem_id: int, request: Request, s: Banco, autor: UsuarioAtual) -
     try:
         mensagem = servico_aprovacao.aprovar(s, mensagem_id, usuario_id=autor.id)
     except servico_aprovacao.DecisaoRecusada as recusa:
-        raise _recusa_da_decisao(recusa) from None
+        raise _recusa(recusa) from None
     s.flush()
     resposta = _uma(s, mensagem_id)
     auditoria.registrar(
@@ -464,7 +459,7 @@ def editar(
     try:
         servico_aprovacao.editar(s, mensagem_id, pedido.texto)
     except servico_aprovacao.DecisaoRecusada as recusa:
-        raise _recusa_da_decisao(recusa) from None
+        raise _recusa(recusa) from None
     s.flush()
     resposta = _uma(s, mensagem_id)
     auditoria.registrar(
@@ -495,7 +490,7 @@ def rejeitar(
             s, mensagem_id, usuario_id=autor.id, motivo=pedido.motivo
         )
     except servico_aprovacao.DecisaoRecusada as recusa:
-        raise _recusa_da_decisao(recusa) from None
+        raise _recusa(recusa) from None
     s.flush()
     auditoria.registrar(
         Acao.MENSAGEM_REJEITADA,

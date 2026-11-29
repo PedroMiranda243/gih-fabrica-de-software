@@ -88,7 +88,7 @@ def _conflito_de_periodo(existente: PeriodoExistente) -> HTTPException:
 
     A `ajuda` aparece na tela de importação, e por isso fala da ação, não do
     campo: `"substituir": true` é instrução para quem escreve cliente de API, e
-    esse está documentado no esquema, em `/docs`.
+    esse está documentado no esquema, em `/api/docs`.
     """
     return HTTPException(
         status_code=status.HTTP_409_CONFLICT,

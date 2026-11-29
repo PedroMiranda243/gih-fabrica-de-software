@@ -14,7 +14,7 @@ dela —, e não escrita rota a rota:
 - **RNF12, injeção de script.** A saída da API é JSON, nunca HTML, com
   `nosniff`: o mesmo fuzz confere o tipo e o cabeçalho de cada resposta, de
   sucesso ou de erro. O texto do usuário volta como foi gravado — quem o
-  escapa é a tela, e `web/src/seguranca.test.js` recusa as formas de pular esse
+  escapa é a tela, e `web/src/seguranca.test.jsx` recusa as formas de pular esse
   escape. E a exportação em CSV, que vai para a planilha, e não para o
   navegador, neutraliza a fórmula.
 - **RNF14, autorização.** É do `test_autorizacao.py` (H17): toda rota, contra

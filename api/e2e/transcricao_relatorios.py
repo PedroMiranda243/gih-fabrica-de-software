@@ -147,7 +147,7 @@ def transcrever(url: str, admin: httpx.Client, marca: str, confere: Conferencias
         pesquisas(an, admin, marca, ids, plano, recorte, confere)
         exportacao(an, admin, marca, plano, confere)
         alvo = historico_de_operacoes(an, admin, marca, ids, recorte, confere)
-        no_banco_de_dados(an, alvo, recorte, confere)
+        no_banco_de_dados(an, alvo, confere)
 
 
 # ------------------------------------------------------------------ 1. dashboard
@@ -490,7 +490,7 @@ def historico_de_operacoes(an: httpx.Client, admin: httpx.Client, marca: str, id
 
 
 # ------------------------------------------------------------------ 6. no banco
-def no_banco_de_dados(an: httpx.Client, alvo: int, recorte: dict, confere: Conferencias) -> None:
+def no_banco_de_dados(an: httpx.Client, alvo: int, confere: Conferencias) -> None:
     titulo("[6/6] No banco — o que os relatórios somam e o que a trilha gravou")
     rel = an.get("/api/relatorios/desempenho").json()
     consulta = """

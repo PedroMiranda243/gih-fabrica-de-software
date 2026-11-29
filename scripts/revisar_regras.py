@@ -310,7 +310,7 @@ def rn03(analista) -> Regra:
     return r
 
 
-def rn05(analista, ids: dict[str, int], categorias: dict[str, int]) -> Regra:
+def rn05(analista, ids: dict[str, int]) -> Regra:
     r = Regra(
         "RN05", "Categoria sugerida não é categoria confirmada",
         ("`api/app/sugestao_categoria.py`: a regra das palavras do nome",
@@ -343,7 +343,7 @@ def rn05(analista, ids: dict[str, int], categorias: dict[str, int]) -> Regra:
     return r
 
 
-def rn01(gestor, ids: dict[str, int]) -> Regra:
+def rn01(gestor) -> Regra:
     r = Regra(
         "RN01", "Segmentação com precedência explícita",
         ("`api/app/servico_segmentacao.py`, `classificar`: os seis ramos, na ordem da regra",
@@ -533,7 +533,7 @@ def rn09(gestor, analista, ids: dict[str, int], recusa: tuple[int, dict], treino
     return r
 
 
-def rn10_e_rn11(gestor, analista, ids: dict[str, int], categorias: dict[str, int]):
+def rn10_e_rn11(gestor, analista, categorias: dict[str, int]):
     from app.db import Sessao
     from app.modelos import AcaoComercial
 
@@ -911,10 +911,10 @@ def main() -> int:
         ids = ids_dos_parceiros(analista)
 
         print("\nRN01, RN02, RN04 e RN05 — depois das oito semanas")
-        da_rn01 = rn01(gestor, ids)
+        da_rn01 = rn01(gestor)
         da_rn02 = rn02(gestor)
         da_rn04 = rn04(gestor)
-        da_rn05 = rn05(analista, ids, categorias)
+        da_rn05 = rn05(analista, ids)
 
         print("\nRN09 — o treino e as previsões")
         pedido = gestor.post("/api/modelo/treinos")
@@ -927,7 +927,7 @@ def main() -> int:
         for acao in (VISITA, VITRINE):
             gestor.post("/api/acoes-comerciais", json=acao)
         analista.patch(f"/api/parceiros/{ids[DESATIVADO]}", json={"ativo": False})
-        da_rn10, da_rn11, execucao = rn10_e_rn11(gestor, analista, ids, categorias)
+        da_rn10, da_rn11, execucao = rn10_e_rn11(gestor, analista, categorias)
 
         print("\nRN07 — a campanha inviável")
         da_rn07 = rn07(gestor, categorias)
