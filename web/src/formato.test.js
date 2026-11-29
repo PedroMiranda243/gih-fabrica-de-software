@@ -6,6 +6,7 @@ import {
   comoDelta,
   comoDinheiro,
   comoDinheiroCurto,
+  comoDinheiroDoPonto,
   comoFracao,
   comoInteiro,
   comoPeriodo,
@@ -76,6 +77,26 @@ describe("dinheiro chega como texto", () => {
     expect(comoDinheiroCurto("1840000")).toBe("1,84 mi");
     expect(comoDinheiroCurto("820400")).toBe("820 mil");
     expect(comoDinheiroCurto("950")).toBe("950");
+  });
+
+  it("no eixo, usa as casas que a distância entre as marcas pede (#336)", () => {
+    const eixo = (passo, ...marcas) => marcas.map((m) => comoDinheiroCurto(m, passo));
+    expect(eixo(500, 3000, 3500, 4000)).toEqual(["3,0 mil", "3,5 mil", "4,0 mil"]);
+    expect(eixo(250, 750, 1000, 1250)).toEqual(["750", "1,00 mil", "1,25 mil"]);
+    expect(eixo(2500, 100000, 102500)).toEqual(["100,0 mil", "102,5 mil"]);
+    expect(eixo(2500, 1000000, 1002500)).toEqual(["1,0000 mi", "1,0025 mi"]);
+    expect(eixo(0.5, 0, 0.5)).toEqual(["0,0", "0,5"]);
+    // Quando o milhar inteiro basta, o texto continua sem casas.
+    expect(eixo(10000, 70000, 80000)).toEqual(["70 mil", "80 mil"]);
+    expect(eixo(100000, 1700000, 1800000)).toEqual(["1,70 mi", "1,80 mi"]);
+  });
+
+  it("ao lado do ponto, o valor tem três algarismos (#336)", () => {
+    const valores = ["1151.20", "1222", "3480.50", "79410.29", "105200", "1839707.96", "12345678", "950.4"];
+    expect(valores.map(comoDinheiroDoPonto)).toEqual([
+      "1,15 mil", "1,22 mil", "3,48 mil", "79,4 mil", "105 mil", "1,84 mi", "12,3 mi", "950",
+    ]);
+    expect(comoDinheiroDoPonto(null)).toBe("—");
   });
 
   it("lê o que a pessoa digitou e devolve no formato da API, sem validar", () => {

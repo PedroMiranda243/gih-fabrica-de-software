@@ -43,6 +43,7 @@ Parceiro. A permissão é conferida **no servidor**, em toda chamada: o perfil s
 | `404` | O registro não existe | `{"detail": "..."}` ou `{"detail": {"erro", "ajuda"}}` |
 | `409` | A regra de negócio recusa o pedido | `{"detail": {"erro", "ajuda", ...}}` |
 | `413` | O arquivo passa do limite | `{"detail": {"erro", "ajuda"}}` |
+| `415` | O corpo veio como formulário simples (`x-www-form-urlencoded`) | `{"detail": "..."}` |
 | `422` | Um campo não passa na validação | `{"erro", "campos": [{"campo", "mensagem", "ajuda"}]}` |
 | `429` | Tentativas de entrada demais | `{"detail": "..."}` |
 | `500` | Falha inesperada; o detalhe fica no log, com o identificador | `{"erro", "correlacao"}` |
