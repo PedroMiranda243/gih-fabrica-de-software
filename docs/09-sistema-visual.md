@@ -2,23 +2,25 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** pós-S08 — história **H103** (a versão 1, da H08, ficou na etiqueta `interface-v1`)
-**Versão:** 2.2 — 28/11/2026 · o que a tela mostra quando algo falha (2.1 — 26/10/2026, o mapa de navegação renderizado de novo, e as operações da API contadas; 2.0 — 22/10/2026, o sistema "Etiqueta e Lacre", que substitui o da versão 1; 1.0 — 15/09/2026)
+**Versão:** 2.3 — 28/11/2026 · a aprovação contada no passado, os endereços contados, o que cada perfil vê no menu e o tema das capturas (2.2 — 28/11/2026, o que a tela mostra quando algo falha; 2.1 — 26/10/2026, o mapa de navegação renderizado de novo, e as operações da API contadas; 2.0 — 22/10/2026, o sistema "Etiqueta e Lacre", que substitui o da versão 1; 1.0 — 15/09/2026)
 **Status:** ✅ aprovado pela equipe em 22/10/2026, na issue #241 (H103)
 
-> **Este documento é portão.** A interface nova só entra na `main` com a direção visual aprovada pela equipe,
-> registrada na issue #241 (H103) — como a primeira foi, na #8. Num projeto anterior do mesmo domínio, "tema
+> **Este documento foi portão, e continua sendo na próxima troca.** A versão 2 só entrou na `main` (PR #242)
+> depois que a equipe aprovou a direção visual, registrada na issue #241 (H103), como a primeira foi, na #8.
+> Num projeto anterior do mesmo domínio, "tema
 > escuro e elegante" foi tratado como especificação suficiente e o redesign inteiro foi rejeitado depois de
 > pronto. Validar antes custa uma conversa.
 
 **Por que uma versão 2.** A interface da versão 1 funcionava, e passava em toda medição; o problema era o que
 ela não dizia ao olho. A letra condensada cansava quem lê muito, o rótulo em maiúsculas espaçadas competia
 com o dado, e a pessoa se perdia entre as telas: nada dizia em que área do sistema ela estava. A versão 2
-mantém o comportamento — os mesmos 29 endereços, as mesmas 78 operações da API que a interface usa, das 81, as mesmas permissões — e troca
-a camada visual inteira. Ela foi testada antes de chegar aqui, num laboratório fora do repositório, com a API
+manteve o comportamento — os mesmos endereços, as mesmas operações da API e as mesmas permissões — e trocou a
+camada visual inteira. Hoje a interface usa 79 das 81 operações; ficam de fora `GET /api/health` e
+`GET /api/acoes-comerciais` (ADR-015, adendo). Ela foi testada antes de chegar aqui, num laboratório fora do repositório, com a API
 de verdade e uma conta de cada perfil.
 
-**Como ver.** A versão 2 é a própria `web/`; as capturas de cada tela, nos dois temas, estão em
-[`docs/medicoes/telas/`](medicoes/telas/). A versão 1 volta com `git checkout interface-v1 -- web/`.
+**Como ver.** A versão 2 é a própria `web/`. As capturas da medição, no tema claro, a 1.440 e a 768 px, estão em
+[`docs/medicoes/telas/`](medicoes/telas/), e o modo escuro se liga no cabeçalho. A versão 1 volta com `git checkout interface-v1 -- web/`.
 
 ---
 
@@ -288,10 +290,10 @@ a aplicação distribui. O navegador da medição é o Edge da máquina, pelo Pl
 
 ---
 
-## 8. Como aprovar
+## 8. Como foi aprovada
 
-Abra a interface — a `web/` do PR da H103, ou as capturas em [`docs/medicoes/telas/`](medicoes/telas/) —,
-entre com um perfil de cada vez e responda:
+O pedido à equipe era abrir a interface do PR da H103, ou as capturas, entrar com um perfil de cada vez e
+responder às perguntas abaixo. Elas valem para a próxima mudança da direção visual:
 
 1. A letra se lê sem esforço, numa tabela de 25 linhas?
 2. Dá para saber, em qualquer tela, em que área do sistema se está?
@@ -306,9 +308,12 @@ Aprovação registrada na issue **#241** (H103). A versão 1 foi aprovada na #8.
 
 ## 9. Telas e navegação
 
-Trinta telas, cada uma com **endereço próprio**. Não é detalhe: o botão voltar precisa desfazer o último
-passo, um recorte filtrado precisa poder ser mandado por link, e um cadastro precisa poder ser aberto
-direto — tudo isso depende de a tela estar na URL, e não num estado escondido da página.
+São **28 endereços**, um por tela, e duas páginas que aparecem no lugar delas: "Página não encontrada" e "Sem
+acesso". Com elas, o mapa abaixo mostra trinta telas. A medição das telas também conta trinta, de outro jeito:
+mede a ajuda do Parceiro, que tem outro conteúdo, e não mede a "Página não encontrada".
+
+O endereço próprio não é detalhe: o botão voltar precisa desfazer o último passo, um recorte filtrado
+precisa poder ser mandado por link, e um cadastro precisa poder ser aberto direto — tudo isso depende de a tela estar na URL, e não num estado escondido da página.
 
 <!-- diagrama: navegacao-telas -->
 ```mermaid
@@ -347,8 +352,8 @@ flowchart TD
     SemAcesso["Sem acesso"]
 
     Login -- "entrar" --> Menu
-    Menu -. "todos" .-> Painel
-    Menu -. "todos" .-> Importacao
+    Menu -. "gestor, analista<br/>e administrador" .-> Painel
+    Menu -. "gestor, analista<br/>e administrador" .-> Importacao
     Menu -. "gestor e analista" .-> Parceiros
     Menu -. "administrador" .-> Usuarios
     Menu -. "administrador" .-> Auditoria
