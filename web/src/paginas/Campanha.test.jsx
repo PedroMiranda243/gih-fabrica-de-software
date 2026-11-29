@@ -144,3 +144,22 @@ describe("a campanha", () => {
     expect(await screen.findByText(/parceiros podem receber ação/)).toHaveTextContent("469");
   });
 });
+
+/* O Analista consulta a campanha e não abre o Modelo: o botão o levava a "Sem
+   acesso" (#326). Quem decide é a lista de telas que o servidor manda. */
+describe("a campanha sem modelo treinado", () => {
+  const semModelo = { "GET /api/campanha": { corpo: { ...CAMPANHA(), modelo_versao: null, ultima: null, pode_executar: false, motivo_bloqueio: "O modelo ainda não foi treinado." } } };
+
+  it("leva ao Modelo quem abre essa tela", async () => {
+    abrir("/campanha", { perfil: "GESTOR", rotas: semModelo });
+
+    expect(await screen.findByRole("link", { name: "Ir para o Modelo" })).toHaveAttribute("href", "/modelo");
+  });
+
+  it("não oferece o Modelo a quem não abre essa tela", async () => {
+    abrir("/campanha", { perfil: "ANALISTA", rotas: semModelo });
+
+    expect(await screen.findByText("O modelo ainda não foi treinado")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Ir para o Modelo" })).not.toBeInTheDocument();
+  });
+});

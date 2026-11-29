@@ -7,16 +7,18 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, ErroDaApi } from "../api/cliente";
+import { tem, useSessao } from "../api/contextoSessao";
 import { useAcompanhar, useCarregar } from "../api/ganchos";
 import AlteracoesNaoSalvas from "../componentes/AlteracoesNaoSalvas";
 import Confirmacao from "../componentes/Confirmacao";
-import { Carregando, ErroDaAcao, ErroDaTela, Nota, Sucesso, Vazio } from "../componentes/Estados";
+import { Carregando, ErroDaAcao, ErroDaTela, Nota, SemContato, Sucesso, Vazio } from "../componentes/Estados";
 import { Campo, ResumoDeErros } from "../componentes/Formulario";
 import { useErrosDoFormulario } from "../componentes/useErrosDoFormulario";
 import Icone from "../componentes/Icone";
 import { CaixaDeTabela } from "../componentes/Lista";
 import PlanoDeCampanha from "../componentes/PlanoDeCampanha";
 import { useTitulo } from "../componentes/Titulo";
+import { EXIGE } from "../navegacao/telas";
 import { comoDinheiro, comoFracao, comoInteiro, comoPeriodo, deFracao, lerReais, paraCampoDeReais, paraFracao, plural, ROTULO_MODO_CURTO, TRACO } from "../formato";
 
 function diaSeguinte(iso, dias) {
@@ -35,6 +37,7 @@ const EXCLUIDOS = {
 
 export default function Campanha() {
   useTitulo("Campanha");
+  const { usuario } = useSessao();
   const estado = useCarregar(() => api.get("/api/campanha"), "campanha");
   const [acompanhando, setAcompanhando] = useState(null);
   const [terminados, setTerminados] = useState([]);
@@ -52,13 +55,13 @@ export default function Campanha() {
   if (estado.carregando) return <Carregando rotulo="Carregando a campanha" linhas={10} />;
   if (estado.erro) return <ErroDaTela erro={estado.erro} />;
   const c = estado.dados;
-  const calculando = id !== null && (!calculo.atual || calculo.atual.situacao === "EM_ANDAMENTO");
+  const calculando = id !== null && !calculo.perdida && (!calculo.atual || calculo.atual.situacao === "EM_ANDAMENTO");
   const plano = resultado ?? c.ultima;
 
   if (!c.modelo_versao) {
     return (
       <div className="pagina">
-        <Vazio titulo={c.motivo_bloqueio ?? "Ainda não há modelo treinado"} icone="modelo" acao="Ir para o Modelo" para="/modelo">
+        <Vazio titulo={c.motivo_bloqueio ?? "Ainda não há modelo treinado"} icone="modelo" acao={tem(usuario, ...EXIGE.modelo) ? "Ir para o Modelo" : undefined} para="/modelo">
           O plano parte da previsão de cada parceiro.
         </Vazio>
         <Catalogo estado={c} aoMudar={estado.recarregar} />
@@ -101,8 +104,10 @@ export default function Campanha() {
               <p>
                 <strong>Calculando…</strong> O otimizador está montando o plano no servidor. Você pode sair desta tela: ao voltar, ela reencontra o cálculo.
               </p>
+              <SemContato erro={calculo.erro} operacao="o cálculo" />
             </div>
           )}
+          {calculo.perdida && <SemContato erro={calculo.erro} operacao="o cálculo" papel="status" />}
           {!calculando && resultado && (
             <div className={`resultado resultado--${resultado.situacao === "FALHOU" ? "falha" : resultado.viavel ? "ok" : "inviavel"}`}>
               <p className="resultado__frase">{anuncio(resultado)}</p>

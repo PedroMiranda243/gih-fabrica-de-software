@@ -9,7 +9,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, ErroDaApi } from "../api/cliente";
 import { useAcompanhar, useCarregar } from "../api/ganchos";
 import { Ausente } from "../componentes/Dados";
-import { Carregando, ErroDaAcao, ErroDaTela, Nota, Vazio } from "../componentes/Estados";
+import { Carregando, ErroDaAcao, ErroDaTela, Nota, SemContato, Vazio } from "../componentes/Estados";
 import { Campo, ResumoDeErros } from "../componentes/Formulario";
 import { useErrosDoFormulario } from "../componentes/useErrosDoFormulario";
 import Icone from "../componentes/Icone";
@@ -50,7 +50,7 @@ export default function Benchmark() {
   if (estado.carregando) return <Carregando rotulo="Carregando o benchmark" linhas={8} />;
   if (estado.erro) return <ErroDaTela erro={estado.erro} />;
   const e = estado.dados;
-  const rodando = id !== null && (!medicao.atual || medicao.atual.situacao === "EM_ANDAMENTO");
+  const rodando = id !== null && !medicao.perdida && (!medicao.atual || medicao.atual.situacao === "EM_ANDAMENTO");
   const exibido = anterior ? antigo.dados : (recemTerminado ?? e.ultima);
 
   return (
@@ -59,7 +59,7 @@ export default function Benchmark() {
         {rodando ? `Benchmark em andamento${medicao.atual?.progresso ? `, passo ${medicao.atual.progresso.passo} de ${medicao.atual.progresso.total}` : ""}.` : recemTerminado ? (recemTerminado.situacao === "FALHOU" ? "O benchmark falhou." : "Benchmark concluído.") : ""}
       </p>
       <div className="bench-grade">
-        <Cenario estado={e} rodando={rodando} aoRodar={(x) => (setRecemTerminado(null), setAcompanhando(x))} medicao={medicao.atual} />
+        <Cenario estado={e} rodando={rodando} aoRodar={(x) => (setRecemTerminado(null), setAcompanhando(x))} medicao={medicao} />
         <section className="bloco" aria-labelledby="t-modos">
           <div className="bloco__cabeca">
             <h2 id="t-modos" className="bloco__titulo">
@@ -198,7 +198,7 @@ function Cenario({ estado, rodando, aoRodar, medicao }) {
     }
   }
 
-  const p = medicao?.progresso;
+  const p = medicao.atual?.progresso;
   return (
     <section className="bloco" aria-labelledby="t-cenario">
       <div className="bloco__cabeca">
@@ -242,8 +242,10 @@ function Cenario({ estado, rodando, aoRodar, medicao }) {
             <span style={{ width: p ? `${Math.min(100, (p.passo / Math.max(p.total, 1)) * 100)}%` : "4%" }} />
           </span>
           <p className="discreto">A medição roda no servidor; você pode sair e voltar.</p>
+          <SemContato erro={medicao.erro} operacao="o benchmark" />
         </div>
       )}
+      {medicao.perdida && <SemContato erro={medicao.erro} operacao="o benchmark" papel="status" />}
     </section>
   );
 }

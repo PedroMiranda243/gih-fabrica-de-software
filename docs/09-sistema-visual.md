@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** pós-S08 — história **H103** (a versão 1, da H08, ficou na etiqueta `interface-v1`)
-**Versão:** 2.1 — 26/10/2026 · o mapa de navegação renderizado de novo, e as operações da API contadas (2.0 — 22/10/2026, o sistema "Etiqueta e Lacre", que substitui o da versão 1; 1.0 — 15/09/2026)
+**Versão:** 2.2 — 28/11/2026 · o que a tela mostra quando algo falha (2.1 — 26/10/2026, o mapa de navegação renderizado de novo, e as operações da API contadas; 2.0 — 22/10/2026, o sistema "Etiqueta e Lacre", que substitui o da versão 1; 1.0 — 15/09/2026)
 **Status:** ✅ aprovado pela equipe em 22/10/2026, na issue #241 (H103)
 
 > **Este documento é portão.** A interface nova só entra na `main` com a direção visual aprovada pela equipe,
@@ -233,6 +233,16 @@ Tela vazia sem explicação é defeito. Todo estado vazio diz por que está vazi
 | Período único | Valores absolutos, avisando que variação e tendência exigem histórico |
 | Otimização inviável | Qual restrição não fechou e o porquê que a API mandou — nunca plano parcial (RN07) |
 | Assistente sem base, ou fora do ar | É resposta, e não erro: carbono, e não vermelho |
+
+**Quando algo falha, a tela também diz o que houve e qual é a saída** (28/11/2026):
+
+| Situação | O que mostrar |
+|---|---|
+| A tela quebra ao ser desenhada, ou o arquivo dela não carrega | "Esta tela não pôde ser mostrada", com o ícone em **vermelho** e "Recarregar a página", sem o detalhe do erro. O menu continua, e ir para outra tela tenta de novo. Se quebrar a própria casca, o aviso ocupa a página (`LimiteDeErro`, #323) |
+| A consulta ao andamento de um cálculo, treino, benchmark ou geração falha | Aviso **amarelo**, e não erro: "Sem contato com o servidor; tentando de novo". Ele diz que isso não quer dizer que a operação falhou e some quando a consulta volta a funcionar (`SemContato`, #324) |
+| O servidor não conhece mais a operação acompanhada | A tela deixa de esperar e oferece "Recarregar a página" (#324) |
+| Uma busca ou lista secundária falha | O erro aparece no lugar do resultado, e nunca "nenhum" (#325) |
+| A ação leva a uma tela que o perfil não abre | O botão não aparece, pela lista de telas que o servidor manda. Quem barra o acesso continua sendo o servidor (#326) |
 
 ---
 
