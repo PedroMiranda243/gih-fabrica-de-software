@@ -115,13 +115,19 @@ function recorte(caixa, margem) {
   };
 }
 
-/** Cria o roteiro de uma entrega: as funções de foto gravam na pasta dela. */
-function roteiro(saida) {
+/**
+ * Cria o roteiro de uma entrega: as funções de foto gravam na pasta dela.
+ * Sem `qualidade`, a foto é PNG, como sempre foi; com ela, é JPEG.
+ */
+function roteiro(saida, { qualidade } = {}) {
+  const formato = qualidade ? { type: 'jpeg', quality: qualidade } : {};
+  const extensao = qualidade ? 'jpg' : 'png';
+
   async function fotografar(pagina, nome, opcoes = {}) {
     // O ponteiro fica onde foi o último clique, e a linha embaixo dele sairia realçada.
     await pagina.mouse.move(0, 0);
     await esperar(400); // transições de 180 ms terminadas
-    await pagina.screenshot({ path: path.join(saida, `${nome}.png`), ...opcoes });
+    await pagina.screenshot({ path: path.join(saida, `${nome}.${extensao}`), ...formato, ...opcoes });
     console.log(`${nome.padEnd(36)} ok`);
   }
 
@@ -158,11 +164,11 @@ async function ir(pagina, caminho, seletor) {
 }
 
 /** Cada pessoa num contexto próprio: páginas do mesmo contexto dividem o cookie. */
-async function paginaDe(navegador, login, senha) {
+async function paginaDe(navegador, login, senha, visor = VISOR) {
   const contexto = await navegador.createBrowserContext();
   const pagina = await contexto.newPage();
   await pagina.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
-  await pagina.setViewport(VISOR);
+  await pagina.setViewport(visor);
   /* Com um formulário alterado, sair da página abre o aviso do navegador (H97).
      Sem aceitar, a navegação seguinte do roteiro ficaria esperando para sempre. */
   pagina.on('dialog', (dialogo) => dialogo.accept().catch(() => {}));
@@ -218,8 +224,11 @@ async function calcularPlano(pagina, parametros = PARAMETROS) {
 /**
  * Roda a etapa pedida na linha de comando, com as três pessoas descartáveis, e
  * desfaz tudo no fim — mesmo se a etapa estourar.
+ * @param {{visor?: object, qualidade?: number, destino?: string}} [opcoes] a janela, a
+ *   qualidade do JPEG e a pasta que a mensagem do fim mostra. Sem elas, tudo sai como
+ *   sempre saiu: a janela de `VISOR`, em PNG, na pasta da entrega
  */
-async function executar(etapas, saida, entrega) {
+async function executar(etapas, saida, entrega, { visor = VISOR, qualidade, destino } = {}) {
   const etapa = process.argv[2];
   if (!etapas[etapa]) throw new Error(`Informe a etapa: ${Object.keys(etapas).join(', ')}.`);
   if (!SENHA_ADMIN) throw new Error('Informe GIH_ADMIN_SENHA — ver o cabeçalho de comum/captura.js.');
@@ -241,10 +250,10 @@ async function executar(etapas, saida, entrega) {
 
   const navegador = await puppeteer.launch({ headless: 'new' });
   try {
-    const gestor = await paginaDe(navegador, pessoas.GESTOR.login, pessoas.GESTOR.senha);
-    const analista = await paginaDe(navegador, pessoas.ANALISTA.login, pessoas.ANALISTA.senha);
+    const gestor = await paginaDe(navegador, pessoas.GESTOR.login, pessoas.GESTOR.senha, visor);
+    const analista = await paginaDe(navegador, pessoas.ANALISTA.login, pessoas.ANALISTA.senha, visor);
     const administrador = await paginaDe(
-      navegador, pessoas.ADMINISTRADOR.login, pessoas.ADMINISTRADOR.senha,
+      navegador, pessoas.ADMINISTRADOR.login, pessoas.ADMINISTRADOR.senha, visor,
     );
     /* Uma pessoa a mais, quando a etapa precisa: a conta de perfil Parceiro, por
        exemplo. Entra em `pessoas`, e por isso é desativada no fim com as outras. */
@@ -255,12 +264,13 @@ async function executar(etapas, saida, entrega) {
       const criado = await admin('POST', '/api/usuarios', { login, nome, senha, perfil, ...extra });
       if (criado.status !== 201) throw new Error(`Não criei ${login} (${criado.status}).`);
       pessoas[apelido] = { login, senha, id: (await criado.json()).id };
-      const pagina = await paginaDe(navegador, login, senha);
+      const pagina = await paginaDe(navegador, login, senha, visor);
       paginas.push(pagina);
       return pagina;
     };
     await etapas[etapa]({
-      gestor, analista, administrador, pessoas, admin, marca, outraPessoa, ...roteiro(saida),
+      gestor, analista, administrador, pessoas, admin, marca, outraPessoa, navegador,
+      ...roteiro(saida, { qualidade }),
     });
     for (const p of paginas) {
       await p.evaluate(() => fetch('/api/sessao', { method: 'DELETE', credentials: 'same-origin' }))
@@ -274,12 +284,12 @@ async function executar(etapas, saida, entrega) {
     }
     console.log('usuários da captura desativados');
   }
-  console.log(`\ncapturas em docs/entrega/evidencias/${entrega}/ — etapa "${etapa}"`);
+  console.log(`\ncapturas em ${destino ?? `docs/entrega/evidencias/${entrega}/`} — etapa "${etapa}"`);
 }
 
 /** O `main` de um roteiro: o erro aparece inteiro, e o Node não cai com o navegador fechando. */
-function principal(etapas, saida, entrega) {
-  executar(etapas, saida, entrega).catch((e) => {
+function principal(etapas, saida, entrega, opcoes) {
+  executar(etapas, saida, entrega, opcoes).catch((e) => {
     console.error(e.message);
     // `exitCode`, e não `process.exit()`: sair com o navegador ainda fechando
     // derruba o Node no Windows com uma asserção da libuv, que esconde o erro.
