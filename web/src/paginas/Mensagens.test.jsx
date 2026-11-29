@@ -89,3 +89,33 @@ describe("a geração de mensagens (RF36)", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
+
+/* As duas consultas falhavam em silêncio, e a tela parecia vazia (#325). */
+describe("as consultas da tela de mensagens que falham", () => {
+  const falha = { status: 500, corpo: { erro: "Não foi possível concluir a operação.", correlacao: "abc123def456" } };
+
+  it("a busca de parceiros diz que falhou", async () => {
+    const usuario = userEvent.setup();
+    abrir("/mensagens", { rotas: ROTAS({ "GET /api/parceiros": falha }) });
+
+    await usuario.click(await screen.findByRole("radio", { name: "Escolher parceiros" }));
+    await usuario.type(screen.getByLabelText("Buscar parceiro"), "Ponto");
+
+    expect(await screen.findByText("Não foi possível concluir a operação.")).toBeInTheDocument();
+    expect(screen.queryByText(/Nenhum parceiro ativo/)).not.toBeInTheDocument();
+  });
+
+  it("a última geração que não carrega é erro, com o identificador, e não \"nenhuma\"", async () => {
+    abrir("/mensagens", {
+      rotas: ROTAS({
+        "GET /api/mensagens/geracao": { corpo: { ...amostra("GET_api_mensagens_geracao"), em_andamento: null, ultimo: { ...amostra("GET_api_mensagens_lotes_lote_id"), id: 7 } } },
+        "GET /api/mensagens/lotes/:id": falha,
+      }),
+    });
+
+    const aviso = await screen.findByRole("alert");
+    expect(aviso).toHaveTextContent("A última geração não pôde ser carregada");
+    expect(aviso).toHaveTextContent("abc123def456");
+    expect(screen.queryByText("Nenhuma mensagem gerada ainda")).not.toBeInTheDocument();
+  });
+});

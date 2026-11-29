@@ -11,7 +11,7 @@ import { useAcompanhar, useAtraso, useCarregar } from "../api/ganchos";
 import { tem, useSessao } from "../api/contextoSessao";
 import CartaoMensagem from "../componentes/CartaoMensagem";
 import { Ausente, Segmento } from "../componentes/Dados";
-import { Carregando, ErroDaAcao, ErroDaTela, Nota, Sucesso, Vazio } from "../componentes/Estados";
+import { Carregando, ErroDaAcao, ErroDaTela, Nota, SemContato, Sucesso, Vazio } from "../componentes/Estados";
 import Icone from "../componentes/Icone";
 import { CaixaDeTabela } from "../componentes/Lista";
 import Seletor from "../componentes/Seletor";
@@ -99,7 +99,7 @@ export default function Mensagens() {
   if (estado.carregando) return <Carregando rotulo="Carregando as mensagens" linhas={8} />;
   if (estado.erro) return <ErroDaTela erro={estado.erro} />;
   const g = estado.dados;
-  const rodando = idLote !== null && (!lote.atual || lote.atual.situacao === "EM_ANDAMENTO");
+  const rodando = idLote !== null && !lote.perdida && (!lote.atual || lote.atual.situacao === "EM_ANDAMENTO");
   const loteExibido = rodando ? lote.atual : (loteFinal ?? ultimo.dados);
   const mensagensExibidas = rodando ? prontas : (loteExibido?.mensagens ?? []);
 
@@ -267,6 +267,8 @@ export default function Mensagens() {
             </p>
           )}
         </div>
+        {rodando && <SemContato erro={lote.erro} operacao="a geração" papel="status" />}
+        {lote.perdida && <SemContato erro={lote.erro} operacao="a geração" papel="status" />}
         {rodando && lote.atual && (
           <div className="andamento" role="status">
             <p>
@@ -312,7 +314,8 @@ export default function Mensagens() {
           </div>
         )}
         {ultimo.carregando && <Carregando rotulo="Carregando a última geração" linhas={3} />}
-        {!loteExibido && !rodando && !ultimo.carregando && (
+        {!loteExibido && !rodando && ultimo.erro && <ErroDaTela titulo="A última geração não pôde ser carregada" erro={ultimo.erro} />}
+        {!loteExibido && !rodando && !lote.perdida && !ultimo.carregando && !ultimo.erro && (
           <Vazio titulo="Nenhuma mensagem gerada ainda" compacto icone="mensagens">
             Escolha o público e veja quem entra: as mensagens aparecem aqui, uma a uma, conforme ficam prontas.
           </Vazio>
@@ -349,6 +352,7 @@ function EscolherParceiros({ escolhidos, setEscolhidos }) {
       {termo.length >= 2 && (
         <div className="achados" aria-live="polite">
           {achados.carregando && <p className="discreto">Buscando…</p>}
+          {achados.erro && <p className="texto-erro">{achados.erro.campos?.[0]?.mensagem ?? achados.erro.message}</p>}
           {achados.dados && !achados.dados.itens.length && <p className="discreto">Nenhum parceiro ativo com “{termo}” no nome.</p>}
           {achados.dados?.itens.map((p) =>
             escolhidos.some((x) => x.id === p.id) ? null : (

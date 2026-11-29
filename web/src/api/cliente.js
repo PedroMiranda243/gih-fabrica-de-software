@@ -56,10 +56,12 @@ async function requisitar(metodo, caminho, { corpo, formulario, sinal } = {}) {
   if (resposta.status === 204) return null;
 
   let conteudo = null;
+  let legivel = true;
   try {
     conteudo = await resposta.json();
-  } catch {
-    conteudo = null;
+  } catch (erro) {
+    if (erro?.name === "AbortError") throw erro;
+    legivel = false;
   }
 
   if (!resposta.ok) {
@@ -69,6 +71,8 @@ async function requisitar(metodo, caminho, { corpo, formulario, sinal } = {}) {
     }
     throw new ErroDaApi(resposta.status, conteudo);
   }
+  /* Um sucesso que não se lê não é um dado vazio: a tela quebraria ao usá-lo (#325). */
+  if (!legivel) throw new ErroDaApi(resposta.status, { erro: "O servidor respondeu num formato que esta tela não lê. Recarregue a página e tente de novo." });
   return conteudo;
 }
 

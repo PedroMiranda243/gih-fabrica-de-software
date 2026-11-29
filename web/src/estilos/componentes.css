@@ -110,16 +110,6 @@
   font-size: var(--t-14);
 }
 
-.link-botao {
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--acao);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 /* ---------- campos ---------- */
 
 .formulario {
@@ -517,11 +507,6 @@ textarea.entrada {
 
 .nota--erro .nota__icone {
   color: var(--erro);
-}
-
-.nota--estimativa {
-  background: transparent;
-  border: 2px dashed var(--grafico-estimativa);
 }
 
 .nota__titulo {
@@ -1439,10 +1424,6 @@ th.num .ordenar {
 
 .trilha [aria-current] {
   color: var(--carbono-2);
-}
-
-.trilha__sep {
-  color: var(--carbono-3);
 }
 
 /* ---------- gráficos ---------- */

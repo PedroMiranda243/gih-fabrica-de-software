@@ -5,6 +5,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
+import recarregar from "../recarregar";
 import Icone from "./Icone";
 
 /** Espera anunciada, com esqueleto que reserva o espaço do que vem. */
@@ -92,7 +93,7 @@ export function Sucesso({ children, aoFechar, foco = false }) {
 
 /** Aviso neutro (indisponível, abstenção, nota): não é erro e não usa vermelho. */
 export function Nota({ tipo = "neutra", titulo, children, icone, papel }) {
-  const nomeIcone = icone ?? { neutra: "info", atencao: "atencao", erro: "erro", estimativa: "estimativa" }[tipo];
+  const nomeIcone = icone ?? { neutra: "info", atencao: "atencao", erro: "erro" }[tipo];
   return (
     <div className={`nota nota--${tipo}`} role={papel}>
       <Icone nome={nomeIcone} className="nota__icone" />
@@ -101,6 +102,36 @@ export function Nota({ tipo = "neutra", titulo, children, icone, papel }) {
         {children}
       </div>
     </div>
+  );
+}
+
+/**
+ * A consulta ao andamento de uma operação longa falhou (#324).
+ *
+ * Não é a operação que falhou: ela pode estar rodando no servidor, e a consulta se
+ * repete sozinha. Por isso é aviso, e não erro. A exceção é a operação que o servidor
+ * não conhece: esperar não resolve, e a saída é recarregar. O 401 não chega aqui,
+ * porque leva à entrada. `operacao` completa a frase: "o cálculo", "a geração".
+ */
+export function SemContato({ erro, operacao, papel }) {
+  if (!erro || erro.status === 401) return null;
+  if (erro.status === 404) {
+    return (
+      <Nota tipo="atencao" titulo="O servidor não encontrou esta operação" papel={papel}>
+        <p>Recarregue a página para ver a situação atual.</p>
+        <div>
+          <button type="button" className="botao botao--secundario botao--pequeno" onClick={recarregar}>
+            Recarregar a página
+          </button>
+        </div>
+      </Nota>
+    );
+  }
+  const semResposta = erro.status === 0 || (erro.status >= 502 && erro.status <= 504);
+  return (
+    <Nota tipo="atencao" titulo={semResposta ? "Sem contato com o servidor; tentando de novo" : "O servidor não informou o andamento; tentando de novo"} papel={papel}>
+      <p>Isto não quer dizer que {operacao} falhou. Quando o contato voltar, a tela se atualiza sozinha.</p>
+    </Nota>
   );
 }
 
