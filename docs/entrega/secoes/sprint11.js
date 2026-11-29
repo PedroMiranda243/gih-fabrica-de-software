@@ -12,8 +12,9 @@
  * - a instalação do zero não for dessa tag, ou o Release não existir;
  * - uma evidência registrar falha, ou um item do enunciado não tiver resposta.
  *
- * Para um rascunho antes da tag, use `GIH_RASCUNHO=1`. A parte sai marcada, e o
- * PDF entregue nunca sai assim.
+ * Para um rascunho antes da tag, use `GIH_RASCUNHO_XI=1`. A parte sai marcada, e o
+ * PDF entregue nunca sai assim. Não use `GIH_RASCUNHO`: ela também muda as Partes
+ * IX e X, que já foram entregues.
  *
  * As evidências ficam em `evidencias/sprint11/`. Da rodada final:
  *   produto.json, casos*.json, verificacao.txt, validacoes.txt, permissoes.txt,
@@ -36,7 +37,7 @@ const { montarManual, REPOSITORIO } = require('../comum/manual');
 const produto = require('../registrar_produto');
 
 const S = 'sprint11';
-const RASCUNHO = process.env.GIH_RASCUNHO === '1';
+const RASCUNHO = process.env.GIH_RASCUNHO_XI === '1';
 const ENTREGAS = `${REPOSITORIO}/blob/main/docs/entregas`;
 const REVISAO = '17-revisao-do-codigo.md';
 const DIREITA = AlignmentType.RIGHT;
