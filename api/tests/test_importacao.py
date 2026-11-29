@@ -49,7 +49,7 @@ def test_a_recusa_explica_por_que_o_periodo_e_necessario(analista):
     r = analista.post("/api/importacoes", json={"texto": RELATORIO})
 
     ajuda = r.json()["campos"][0]["ajuda"]
-    assert "RN03" in ajuda
+    assert "linha do tempo" in ajuda  # o porquê (RN03), em linguagem de quem usa (#337)
     assert "padrão" in ajuda  # explicita que não existe valor padrão
 
 
