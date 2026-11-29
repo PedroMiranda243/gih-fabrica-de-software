@@ -1,7 +1,7 @@
 # 07 — Arquitetura
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura (2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
+**Versão:** 2.6 — 28/11/2026, os adendos das ADRs 002, 009, 011, 013, 014 e 015, com o que mudou depois de cada decisão, e a entrada do fluxo entre os módulos (2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura; 2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
 
 > **O sistema como está, e as decisões que o trouxeram até aqui.** Este documento começou como a arquitetura
 > preliminar da Sprint 1. Cada decisão tomada na construção entrou como uma ADR, na seção 5, com a data e o
@@ -87,7 +87,7 @@ aplicação no ar.
 <!-- diagrama: fluxo-entre-modulos -->
 ```mermaid
 flowchart TB
-    REL["Relatório do período<br/>CSV ou planilha"]
+    REL["Relatório do período<br/>texto colado ou CSV"]
 
     subgraph M1["Análise"]
         direction LR
@@ -334,6 +334,10 @@ três versões.
 **Consequências:** não há garantia de ótimo global — mitigado pela validação contra instâncias pequenas de
 ótimo conhecido; em troca, o projeto ganha um núcleo computacional próprio, mensurável e paralelizável, que
 é exatamente o que a integração com Tópicos Avançados pede.
+
+**Adendo (28/11/2026):** as três versões são hoje **quatro**, com o mesmo plano: Python, C++ serial, OpenMP e
+CUDA. O C++ serial entrou na H53a, para o ganho do paralelismo não se misturar com o do compilador
+(ADR-011 e ADR-012).
 
 ---
 
@@ -598,6 +602,14 @@ o limite do leitor de CSV do Python recusa a linha, ou o arquivo, se estiver no 
   prévia da H24 usar **o mesmo** código da gravação da H21, sem risco de a prévia mostrar uma coisa e a
   gravação fazer outra
 
+**Adendo de 28/11/2026 — o que a conferência dos documentos achou (#303):**
+
+- A coluna de pedidos também aceita o título "n de pedidos", que faltava na tabela.
+- As três primeiras linhas só voltam em parte das recusas. Sem um separador conhecido ou sem uma coluna
+  necessária, volta só o cabeçalho, e a tela ainda não mostra nenhuma delas. É a pendência #332.
+- A H22 saiu como previsto: a importação por arquivo só lê e decodifica o arquivo antes do mesmo
+  interpretador.
+
 ---
 
 ### ADR-010 — Modelo preditivo: pacote próprio, treino em segundo plano, pesos no banco
@@ -721,6 +733,9 @@ independentes. Faltava decidir três coisas antes da primeira linha (H48, H49):
 - Aritmética inteira limita o ganho de um plano a 2⁶³ centavos, muito acima de qualquer campanha
 - **Custo assumido:** o baseline em Python puro é lento de propósito. Na tela, o limite de tempo o protege até
   as versões em C++ chegarem (Sprint 10)
+
+**Adendo (28/11/2026):** as versões em C++ chegaram em 26/09 (ADR-012). O automático escolhe a GPU ou o CPU
+paralelo, e o Python fica como comparação. O limite de tempo, de 120 s, continua valendo para todas (UC08-E2).
 
 **Adendo (26/09/2026, H53b) — o que o OpenMP paraleliza:**
 
@@ -1077,6 +1092,10 @@ Uma sonda contra o `qwen2.5:7b`, na RTX 4060, mediu o que segue (issue #154).
   relação ao período anterior"), e não a semana perguntada; a pergunta com mês, ano ou data — "a última semana
   de agosto" é outra semana; e a previsão e o último plano, que não escolhem período.
 
+**Adendo (28/11/2026) — dois itens que esta ADR deixou para depois estão prontos.** A geração de mensagens
+com o modelo de linguagem já marca a medição do benchmark como disputada, e a abstenção, que a instrução não
+resolveu, é código desde a H68 (adendo H66 a H68).
+
 ### ADR-014 — O acesso de fora da máquina é por rede privada, e nunca por link público
 
 **Status:** Decidido
@@ -1149,6 +1168,10 @@ a ser por pessoa. O comentário de `origem_de` diz a condição — o proxy ser 
 e ela agora existe; mas mexe no RNF11, e não é preciso para cinco pessoas numa rede privada. Se o acesso remoto
 crescer, é a primeira coisa a fazer.
 
+**Adendo (28/11/2026):** a documentação da API mudou de `/docs` para `/api/docs`, e com isso passaria pela
+borda, que repassa o `/api`. A correção foi a #268: a borda responde 404 em `/api/docs`, `/api/redoc` e
+`/api/openapi.json`. A documentação continua disponível só na própria máquina.
+
 ### ADR-015 — A interface refeita: "Etiqueta e Lacre", com a suíte de testes refeita junto
 
 **Status:** Decidido — aprovado pela equipe em 22/10/2026, na issue #241 (H103), com a exceção ao congelamento (`docs/05`)
@@ -1203,6 +1226,18 @@ telas a 768 e a 1.440 px nos dois temas, a entrada pela tela com os quatro perfi
 - **A lição vira teste:** o axe de uma tela solta não vê as regras da página inteira. O
   `web/src/App.acessibilidade.test.jsx` abre a aplicação com a casca, para cada perfil, e as liga.
 
+**Adendo (28/11/2026):**
+
+- **As contagens são as da decisão.** Desde a #269, que deu tela à criação de categoria, a interface usa 79 das
+  81 operações da API. Ficam de fora `GET /api/health` e `GET /api/acoes-comerciais`. O número de testes
+  também mudou, e o atual está nas evidências de cada entrega.
+- **A troca perdeu dois comportamentos que a suíte da versão 1 cobria** (#329 e #330). A categoria sugerida
+  deixou de aparecer como sugestão e não podia ser confirmada, e o histórico do cadastro não recarregava
+  quando só o contato mudava. A suíte nova foi conferida **por requisito**: cada um tinha o seu teste, e nenhum
+  cobria estes dois comportamentos. Depois, a interface atual foi comparada com a `interface-v1`, pelos
+  valores e pelos campos da API que cada uma usa, e não apareceu mais nenhum defeito. Numa próxima troca,
+  compare também os comportamentos da suíte antiga, um a um.
+
 ---
 
 ## 6. Ambiente de desenvolvimento
@@ -1224,7 +1259,7 @@ restante do sistema não pode ficar bloqueado pelo hardware de um integrante.
 ## 7. Estrutura de diretórios
 
 ```
-growth-intelligence-hub/
+gih-fabrica-de-software/
 ├── api/                    # FastAPI
 │   ├── app/                # regras de negócio, serviços e segurança
 │   │   ├── rotas/          # uma rota por recurso
