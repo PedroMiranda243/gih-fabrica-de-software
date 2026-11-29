@@ -218,8 +218,9 @@ def _limpar_periodo(s: Session, periodo_id: int) -> None:
     apoiada em número que não existe mais — e continua parecendo correto, que é
     a forma mais cara de errar neste domínio.
 
-    O recálculo é de quem calcula (segmentação na Sprint 7, previsão na 8).
-    Aqui a responsabilidade é não deixar resíduo.
+    O recálculo é de quem calcula: a segmentação roda no fim da gravação, e as
+    previsões voltam com o próximo treino. Aqui a responsabilidade é não deixar
+    resíduo.
 
     A `Importacao` anterior **permanece**: o que se apaga é o dado, não o
     rastro de quem o trouxe e quando.

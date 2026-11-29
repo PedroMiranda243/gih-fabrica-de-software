@@ -34,7 +34,7 @@ from app import servico_otimizacao, servico_previsao
 from app.calculos import ticket_medio as _ticket
 from app.calculos import variacao_percentual as _variacao
 from app.dependencias import Banco, exigir
-from app.desempenho import serie_historica
+from app.desempenho import periodo_anterior, serie_historica
 from app.esquemas import (
     CampanhaNoPainel,
     CategoriaResposta,
@@ -109,21 +109,6 @@ def _periodo_alvo(s: Session, periodo_id: int | None) -> Periodo | None:
 
     return s.scalar(
         select(Periodo).order_by(Periodo.data_inicio.desc(), Periodo.id.desc()).limit(1)
-    )
-
-
-def _periodo_anterior(s: Session, alvo: Periodo) -> Periodo | None:
-    """O período imediatamente anterior, pela data de início.
-
-    Comparar por `data_inicio`, e não por id, é o que mantém a resposta correta
-    quando um período antigo é importado depois de um recente — o id segue a
-    ordem de digitação, não a do calendário.
-    """
-    return s.scalar(
-        select(Periodo)
-        .where(Periodo.data_inicio < alvo.data_inicio)
-        .order_by(Periodo.data_inicio.desc(), Periodo.id.desc())
-        .limit(1)
     )
 
 
@@ -257,7 +242,7 @@ def indicadores(
         )
 
     faturamento, pedidos, parceiros = _totais(s, alvo.id, categoria)
-    anterior = _periodo_anterior(s, alvo)
+    anterior = periodo_anterior(s, alvo)
 
     em_risco = None
     risco_agora = _contar_segmento(s, alvo.id, Segmento.EM_RISCO, categoria)
@@ -354,7 +339,7 @@ def ranking(
         .limit(tamanho)
     ).all()
 
-    anterior = _periodo_anterior(s, alvo)
+    anterior = periodo_anterior(s, alvo)
     antes: dict[int, tuple[int, Decimal]] = {}
     if anterior is not None and linhas:
         passado = posicoes(anterior.id).subquery("anterior")
@@ -529,7 +514,7 @@ def mobilidade(
             periodo=None, periodo_anterior=None, top_n=n, entradas=[], saidas=[]
         )
 
-    anterior = _periodo_anterior(s, alvo)
+    anterior = periodo_anterior(s, alvo)
     if anterior is None:
         # UC05, A2 — período único. Ninguém entrou nem saiu de lugar nenhum
         # quando não há de onde sair; listar o Top N inteiro como "entradas"

@@ -347,7 +347,8 @@ def _proteger_ultimo_administrador(
     usuários — e o RF03 vira impossível de cumprir sem mexer no banco à mão.
 
     **Não é regra de negócio de `docs/`, é trava de segurança.** Está registrada
-    na issue da H15 para a equipe confirmar ou remover.
+    na issue da H15 (#21), pedindo o aval da equipe, que ainda não foi dado lá
+    (28/11/2026).
     """
     perdendo = usuario.perfil == Perfil.ADMINISTRADOR and usuario.ativo
     continuando = perfil_novo == Perfil.ADMINISTRADOR and ativo_novo
