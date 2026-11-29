@@ -45,6 +45,7 @@ const EQUIPE = [
 // identificada — a orientação da disciplina não aceita diagrama sem legenda.
 const LEGENDAS = {
   'arquitetura-geral': 'Arquitetura geral: as camadas e o que cada uma faz',
+  'fluxo-entre-modulos': 'O dado entre os módulos: do relatório importado ao plano de campanha',
   'mer-conceitual': 'Modelo entidade-relacionamento: o domínio do sistema',
   'mer-previsao': 'Modelo entidade-relacionamento: o treino e as previsões',
   'mer-acesso': 'Modelo entidade-relacionamento: o acesso',
@@ -74,7 +75,7 @@ const MEDICOES = [
   'docs/medicoes/otimizador.md',
   'docs/medicoes/modelo.md',
   'docs/medicoes/assistente.md',
-  // As capturas das vinte telas ficam no repositório: no documento, o resultado.
+  // As capturas das telas ficam no repositório: no documento, o resultado.
   { arquivo: 'docs/medicoes/acessibilidade.md', parar: (t) => t === 'As capturas' },
 ];
 
@@ -141,7 +142,9 @@ function sobre({ commit }) {
   ]));
   c.push(p(
     'Os requisitos, os casos de uso, o backlog, o cronograma e o processo estão nas entregas da disciplina '
-    + '(docs/entregas/) e em docs/01 a docs/06; o sistema visual, em docs/09.',
+    + '(docs/entregas/) e em docs/01 a docs/06; o sistema visual, em docs/09; a rastreabilidade, em '
+    + 'docs/11; o plano de testes, em docs/12; cada rota da API, em docs/13; o guia de operação, em '
+    + 'docs/14; e os manuais do usuário e técnico, em docs/15 e docs/16.',
     { color: '5A6B7E', size: 19 },
   ));
   return c;
