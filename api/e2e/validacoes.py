@@ -173,7 +173,7 @@ def importacao(c: httpx.Client, periodo: dict, marca: str, confere: Conferencias
 
     print("\nRN03 — sem o período, a importação é recusada e diz por quê:")
     confere("período ausente", troca(c, "POST", "/api/importacoes", {"texto": texto}),
-            422, "periodo_inicio", "periodo_fim", "RN03")
+            422, "periodo_inicio", "periodo_fim", "linha do tempo")
 
     print("\nPeríodo com o fim antes do início:")
     invertido = {"periodo_inicio": periodo["periodo_fim"], "periodo_fim": periodo["periodo_inicio"]}
