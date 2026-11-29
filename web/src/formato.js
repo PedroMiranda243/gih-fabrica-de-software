@@ -27,14 +27,27 @@ export function partesDoDinheiro(valor) {
   return { sinal: n < 0 ? "−" : "", inteiros, centavos };
 }
 
-/** Dinheiro curto para eixo de gráfico: "1,84 mi", "820 mil", "R$ 950". */
-export function comoDinheiroCurto(valor) {
+/** Quantas casas decimais um número precisa para aparecer inteiro na unidade dada. */
+function casasDoPasso(passo, unidade) {
+  if (!(passo > 0)) return 0;
+  let casas = 0;
+  for (let v = passo / unidade; casas < 6 && Math.abs(v - Math.round(v)) > 1e-6; v *= 10) casas += 1;
+  return casas;
+}
+
+/**
+ * Dinheiro curto para eixo de gráfico: "1,84 mi", "820 mil", "950".
+ * `passo` é a distância entre as marcas do eixo. Com as casas que ela pede, marcas
+ * diferentes não saem com o mesmo texto: o milhar inteiro transformava 3.500 e
+ * 4.000 em "4 mil" (#336).
+ */
+export function comoDinheiroCurto(valor, passo) {
   const n = numero(valor);
   if (Number.isNaN(n)) return TRACO;
   const abs = Math.abs(n);
-  if (abs >= 1e6) return `${decimal(2).format(n / 1e6)} mi`;
-  if (abs >= 1e3) return `${inteiro.format(Math.round(n / 1e3))} mil`;
-  return inteiro.format(Math.round(n));
+  if (abs >= 1e6) return `${decimal(Math.max(2, casasDoPasso(passo, 1e6))).format(n / 1e6)} mi`;
+  if (abs >= 1e3) return `${decimal(casasDoPasso(passo, 1e3)).format(n / 1e3)} mil`;
+  return decimal(casasDoPasso(passo, 1)).format(n);
 }
 
 export function comoInteiro(valor) {

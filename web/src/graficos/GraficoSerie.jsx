@@ -28,6 +28,8 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
   // A folga não leva o eixo abaixo de zero: faturamento não é negativo (#331).
   const piso = minV < 0 ? minV - folga : Math.max(0, minV - folga);
   const ticks = marcas(piso, maxV + folga, 4);
+  // A distância entre as marcas decide as casas do texto, no eixo e nos valores ao lado dos pontos (#336).
+  const textoDoEixo = (v) => formatoEixo(v, ticks[1] - ticks[0]);
   const y = escalaLinear([ticks[0], ticks[ticks.length - 1]], [altura - MARGEM.base, MARGEM.topo]);
   const passo = (largura - MARGEM.esquerda - MARGEM.direita) / Math.max(n - 1, 1);
   const x = (i) => MARGEM.esquerda + i * passo;
@@ -80,7 +82,7 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
             <g key={t}>
               <line x1={MARGEM.esquerda} x2={largura - MARGEM.direita} y1={y(t)} y2={y(t)} />
               <text x={MARGEM.esquerda - 10} y={y(t)} dy="0.32em" textAnchor="end">
-                {formatoEixo(t)}
+                {textoDoEixo(t)}
               </text>
             </g>
           ))}
@@ -120,12 +122,12 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
         {estimativa && <circle className="grafico__estacao-est" cx={xEst} cy={yEst} r={7} />}
         {ultimo && destacarUltimo && (
           <text className="grafico__valor-atual" x={x(ultimoIdx) - (estimativa ? 0 : 14)} y={dados[ultimoIdx - 1]?.v != null && dados[ultimoIdx - 1].v > ultimo.v ? Math.min(y(ultimo.v) + 28, altura - MARGEM.base - 6) : y(ultimo.v) - 16} textAnchor={estimativa ? "middle" : "end"}>
-            {formatoEixo(ultimo.v)}
+            {textoDoEixo(ultimo.v)}
           </text>
         )}
         {estimativa && (
           <text className="grafico__valor-est" x={Math.min(xEst, largura - 26)} y={estimativaSobe ? yEst - 16 : Math.min(yEst + 26, altura - MARGEM.base - 6)} textAnchor="middle">
-            {formatoEixo(estimativa.valor)}
+            {textoDoEixo(estimativa.valor)}
           </text>
         )}
       </svg>

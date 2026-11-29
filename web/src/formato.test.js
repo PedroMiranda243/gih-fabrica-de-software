@@ -78,6 +78,18 @@ describe("dinheiro chega como texto", () => {
     expect(comoDinheiroCurto("950")).toBe("950");
   });
 
+  it("no eixo, usa as casas que a distância entre as marcas pede (#336)", () => {
+    const eixo = (passo, ...marcas) => marcas.map((m) => comoDinheiroCurto(m, passo));
+    expect(eixo(500, 3000, 3500, 4000)).toEqual(["3,0 mil", "3,5 mil", "4,0 mil"]);
+    expect(eixo(250, 750, 1000, 1250)).toEqual(["750", "1,00 mil", "1,25 mil"]);
+    expect(eixo(2500, 100000, 102500)).toEqual(["100,0 mil", "102,5 mil"]);
+    expect(eixo(2500, 1000000, 1002500)).toEqual(["1,0000 mi", "1,0025 mi"]);
+    expect(eixo(0.5, 0, 0.5)).toEqual(["0,0", "0,5"]);
+    // Quando o milhar inteiro basta, nada muda.
+    expect(eixo(10000, 70000, 80000)).toEqual(["70 mil", "80 mil"]);
+    expect(eixo(100000, 1700000, 1800000)).toEqual(["1,70 mi", "1,80 mi"]);
+  });
+
   it("lê o que a pessoa digitou e devolve no formato da API, sem validar", () => {
     expect(lerReais("R$ 12.000,50")).toBe("12000.50");
     expect(lerReais("abc")).toBe("abc");

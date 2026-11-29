@@ -60,6 +60,27 @@ describe("a série histórica (RF19)", () => {
     expect(eixo.filter((t) => /^[-−]/.test(t))).toEqual([]);
   });
 
+  it.each([
+    ["valores próximos", "1003.15", "1265.03"],
+    ["alguns milhares", "3190.74", "4291.72"],
+    ["dezenas de milhares", "84310.00", "105200.00"],
+    ["milhões", "1802000.00", "1806500.00"],
+  ])("as marcas do eixo nunca repetem o texto: %s (#336)", (_, menor, maior) => {
+    const pontos = [P(1, "2026-09-07", "2026-09-13", menor), P(2, "2026-09-14", "2026-09-20", maior)];
+    const { container } = render(<Serie pontos={pontos} rotulo="Faturamento do parceiro" />);
+
+    const eixo = [...container.querySelectorAll(".grafico__grade text")].map((t) => t.textContent);
+    expect(eixo.length).toBeGreaterThan(2);
+    expect(new Set(eixo).size).toBe(eixo.length);
+  });
+
+  it("o valor ao lado do ponto usa as mesmas casas do eixo (#336)", () => {
+    const pontos = [P(1, "2026-09-07", "2026-09-13", "3190.74"), P(2, "2026-09-14", "2026-09-20", "3480.50")];
+    const { container } = render(<Serie pontos={pontos} rotulo="Faturamento do parceiro" />);
+
+    expect(container.querySelector(".grafico__valor-atual")).toHaveTextContent("3,5 mil");
+  });
+
   it("com um período só, não desenha linha: diz que a série vem com mais períodos", () => {
     render(<Serie pontos={[PONTOS[0]]} rotulo="Faturamento da rede" />);
 
