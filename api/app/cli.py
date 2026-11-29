@@ -2,7 +2,7 @@
 
 Uso:
     python -m app.cli criar-admin        # só cria se não houver nenhum administrador
-    python -m app.cli criar-usuario --login pedro --nome "Pedro" --perfil GESTOR
+    python -m app.cli criar-usuario --login gestor.exemplo --nome "Gestor Exemplo" --perfil GESTOR
     python -m app.cli redefinir-senha --login admin
     python -m app.cli treinar-modelo
     python -m app.cli popular-demonstracao                 # a base de demonstração, numa base vazia
@@ -25,12 +25,14 @@ import secrets
 import sys
 from pathlib import Path
 
+from pydantic import ValidationError
 from sqlalchemy import func, select
 
 from app import auditoria, servico_previsao, sessoes
 from app.auditoria import Acao
 from app.config import config
 from app.db import Sessao
+from app.erros import mensagem_de, nome_do_campo
 from app.esquemas import LimiaresSegmentacao, NovoUsuario
 from app.modelos import (
     AcaoComercial,
@@ -43,6 +45,7 @@ from app.modelos import (
     TreinoModelo,
     Usuario,
 )
+from app.registro import sem_dados_do_banco
 from app.seguranca import SenhaFraca, gerar_hash, validar_forca
 from app.servico_segmentacao import (
     Limiares,
@@ -95,7 +98,8 @@ def criar_admin() -> int:
         return 0
     except Exception as e:
         s.rollback()
-        print(f"Falhou: {e}", file=sys.stderr)
+        # O erro do banco pode repetir a linha recusada, com o hash da senha (#311).
+        print(f"Falhou: {sem_dados_do_banco(str(e))}", file=sys.stderr)
         return 1
     finally:
         s.close()
@@ -149,9 +153,13 @@ def criar_usuario(argumentos: list[str]) -> int:
         senha = _ler_senha(a.login)
         dados = NovoUsuario(login=a.login, nome=a.nome, senha=senha, perfil=Perfil(a.perfil))
         validar_forca(dados.senha, dados.login)
+    except ValidationError as e:
+        # As mensagens da tela, uma por campo. O texto do Pydantic sairia em inglês e
+        # repetiria o que foi digitado, inclusive parte da senha (#318).
+        for erro in e.errors():
+            print(f"Recusado: {nome_do_campo(erro['loc'])}: {mensagem_de(erro)}", file=sys.stderr)
+        return 1
     except (ValueError, SenhaFraca) as e:
-        # `ValidationError` do Pydantic é um `ValueError`; a mensagem dele lista
-        # o campo e o motivo.
         print(f"Recusado: {e}", file=sys.stderr)
         return 1
 
@@ -215,16 +223,25 @@ def redefinir_senha(argumentos: list[str]) -> int:
             return 1
 
         usuario.senha_hash = gerar_hash(senha)
-        derrubadas = sessoes.revogar_do_usuario(s, usuario.id, "senha_redefinida_no_terminal")
+        derrubadas = sessoes.revogar_do_usuario(
+            s, usuario.id, sessoes.Motivo.SENHA_REDEFINIDA
+        )
         s.commit()
         usuario_id = usuario.id
     finally:
         s.close()
 
+    # `SENHA_REDEFINIDA`, e sem autor: quem escolheu a senha não foi a dona da conta, e
+    # o terminal não sabe quem está nele. Antes saía `SENHA_ALTERADA` com ela como
+    # autora, e a trilha dizia que a própria pessoa trocou a senha (#315).
     auditoria.registrar(
-        Acao.SENHA_ALTERADA,
-        usuario_id=usuario_id,
-        detalhes={"via": "cli", "sessoes_encerradas": derrubadas},
+        Acao.SENHA_REDEFINIDA,
+        detalhes={
+            "alvo": usuario_id,
+            "login": a.login,
+            "sessoes_encerradas": derrubadas,
+            "via": "cli",
+        },
         origem="cli",
     )
     print(f"Senha redefinida para {a.login}. Sessões encerradas: {derrubadas}.")

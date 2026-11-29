@@ -19,7 +19,7 @@ nasce pendente.
 """
 from __future__ import annotations
 
-from datetime import date, datetime, time, timedelta
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, status
@@ -27,7 +27,14 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, aliased
 
-from app import auditoria, planilha, redator, servico_aprovacao, servico_mensagens
+from app import (
+    auditoria,
+    planilha,
+    redator,
+    servico_aprovacao,
+    servico_auditoria,
+    servico_mensagens,
+)
 from app.auditoria import Acao
 from app.dependencias import Banco, UsuarioAtual, exigir
 from app.desempenho import ROTULO_SEGMENTO
@@ -256,12 +263,6 @@ def refazer(
 
 
 # --------------------------------------------- a fila e o histórico (H61, H64)
-def _inicio_do_dia(dia: date) -> datetime:
-    """Meia-noite daquele dia no fuso do servidor — o mesmo critério da auditoria
-    (`rotas/auditoria.py`): quem filtra "hoje" espera o dia do relógio dele."""
-    return datetime.combine(dia, time.min).astimezone()
-
-
 def _filtros(
     estado: EstadoMensagem,
     segmento: Segmento | None,
@@ -276,9 +277,9 @@ def _filtros(
         filtros.append(Mensagem.lote_id == lote_id)
     # O período é o da decisão: a pendente não tem, e o filtro a deixa de fora.
     if de is not None:
-        filtros.append(Mensagem.decidida_em >= _inicio_do_dia(de))
+        filtros.append(Mensagem.decidida_em >= servico_auditoria.inicio_do_dia(de))
     if ate is not None:
-        filtros.append(Mensagem.decidida_em < _inicio_do_dia(ate + timedelta(days=1)))
+        filtros.append(Mensagem.decidida_em < servico_auditoria.fim_do_dia(ate))
     return filtros
 
 

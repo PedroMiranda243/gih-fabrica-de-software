@@ -304,3 +304,42 @@ def test_a_exportacao_nao_mexe_no_texto_comum_nem_no_numero(clientes):
     assert texto("\t=1+1") == "'\t=1+1" and texto("\r=1+1") == "'\r=1+1"
     # A variação negativa é número de verdade: com apóstrofo, a planilha não a somaria.
     assert numero(Decimal("-12.5")) == "-12,5"
+
+
+# ============================================ RNF09 · nada preso na memória (#310)
+def test_nenhum_modulo_guarda_uma_excecao_pronta():
+    """Uma exceção criada no módulo e relançada acumula o traceback de cada pedido.
+
+    Com ele ficam presas as variáveis dos frames: na recusa do login, a senha
+    digitada. O teste olha todos os módulos, para o defeito não voltar em outro.
+    """
+    import importlib
+    import pkgutil
+
+    import app as pacote
+
+    prontas = []
+    for modulo in pkgutil.walk_packages(pacote.__path__, "app."):
+        for nome, valor in vars(importlib.import_module(modulo.name)).items():
+            if isinstance(valor, BaseException):
+                prontas.append(f"{modulo.name}.{nome}")
+
+    assert prontas == []
+
+
+def test_a_senha_recusada_nao_fica_na_memoria(cliente, criar_usuario):
+    """Pelo login de verdade: as credenciais de um pedido recusado não sobrevivem a ele."""
+    import gc
+
+    from app.esquemas import Credenciais
+
+    criar_usuario(login="fulana")
+    for i in range(4):
+        r = cliente.post("/api/sessao", json={"login": "fulana", "senha": f"errada-{i}"})
+        assert r.status_code == 401
+    # A thread que atende guarda os argumentos da última chamada até a seguinte.
+    cliente.get("/api/health")
+    gc.collect()
+
+    vivas = [o for o in gc.get_objects() if isinstance(o, Credenciais)]
+    assert len(vivas) <= 1, f"{len(vivas)} credenciais ainda na memória"

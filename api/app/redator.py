@@ -54,6 +54,14 @@ SEM_MODELO = "O modelo {modelo} ainda não foi baixado no serviço do modelo de 
 ILEGIVEL = "O modelo de linguagem respondeu num formato inesperado."
 
 
+def _corpo_do_erro(erro: urllib.error.HTTPError) -> str:
+    """O começo do corpo do erro, para o log. A leitura dele também pode ser cortada."""
+    try:
+        return erro.read()[:300].decode("utf-8", "replace")
+    except (OSError, http.client.HTTPException) as corte:
+        return f"corpo ilegível ({corte!r})"
+
+
 class FalhaDoRedator(Exception):
     """O modelo não entregou: fora do ar, lento demais ou com resposta que não se lê.
 
@@ -89,7 +97,7 @@ class Redator:
             with urllib.request.urlopen(pedido, timeout=tempo_limite_s) as resposta:
                 bruto = resposta.read()
         except urllib.error.HTTPError as erro:
-            detalhe = erro.read()[:300].decode("utf-8", "replace")
+            detalhe = _corpo_do_erro(erro)
             log.warning("redator: %s respondeu %s: %s", caminho, erro.code, detalhe)
             # O Ollama responde 404 quando o modelo pedido não está baixado.
             if erro.code == 404:

@@ -13,7 +13,7 @@ agenda a busca para depois da resposta. A tela acompanha pelo `GET` da execuçã
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, status
@@ -31,6 +31,7 @@ from app import (
     servico_previsao,
 )
 from app.auditoria import Acao
+from app.db import restricao_violada
 from app.dependencias import Banco, UsuarioAtual, exigir
 from app.desempenho import ROTULO_SEGMENTO
 from app.esquemas import (
@@ -334,7 +335,7 @@ def listar(
     if ate is not None:
         filtros.append(
             ExecucaoOtimizador.iniciada_em
-            < servico_auditoria.inicio_do_dia(ate + timedelta(days=1))
+            < servico_auditoria.fim_do_dia(ate)
         )
 
     total = s.scalar(select(func.count()).select_from(ExecucaoOtimizador).where(*filtros))
@@ -470,6 +471,10 @@ def exportar_plano(execucao_id: int, s: Banco) -> StreamingResponse:
 
 
 # ------------------------------------------------------------ o catálogo
+# O nome que o PostgreSQL dá à unicidade de `acao_comercial.nome`.
+RESTRICAO_DO_NOME = "acao_comercial_nome_key"
+
+
 def _nome_em_uso(nome: str) -> HTTPException:
     return HTTPException(
         status.HTTP_409_CONFLICT,
@@ -503,10 +508,12 @@ def criar_acao(
     s.add(acao)
     try:
         s.flush()
-    except IntegrityError:
+    except IntegrityError as e:
         # O nome é único no banco: deixar o banco recusar é o único jeito sem
         # corrida entre a conferência e a gravação.
         s.rollback()
+        if restricao_violada(e) != RESTRICAO_DO_NOME:
+            raise
         raise _nome_em_uso(dados.nome) from None
     auditoria.registrar(
         Acao.ACAO_COMERCIAL_CRIADA,
@@ -530,8 +537,10 @@ def editar_acao(
             setattr(acao, campo, valor)
     try:
         s.flush()
-    except IntegrityError:
+    except IntegrityError as e:
         s.rollback()
+        if restricao_violada(e) != RESTRICAO_DO_NOME:
+            raise
         raise _nome_em_uso(dados.nome) from None
     auditoria.registrar(
         Acao.ACAO_COMERCIAL_EDITADA,

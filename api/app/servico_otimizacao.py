@@ -163,6 +163,11 @@ def bloqueio(s: Session) -> OtimizacaoRecusada | None:
     return None
 
 
+def _em_texto(valor: Decimal | None) -> str | None:
+    """O valor para a trilha. Zero é um valor, e não a falta dele (#318)."""
+    return None if valor is None else str(valor)
+
+
 # ------------------------------------------------------------ o modo (RF32)
 @dataclass(frozen=True)
 class Disponibilidade:
@@ -727,8 +732,8 @@ def executar(execucao_id: int, *, origem: str | None = None) -> None:
                 "parametros": execucao.parametros,
                 "viavel": execucao.viavel,
                 "restricao_violada": execucao.restricao_violada,
-                "uplift_total": str(execucao.uplift_total) if execucao.uplift_total else None,
-                "custo_total": str(execucao.custo_total) if execucao.custo_total else None,
+                "uplift_total": _em_texto(execucao.uplift_total),
+                "custo_total": _em_texto(execucao.custo_total),
                 "tempo_ms": execucao.tempo_ms,
             }
         auditoria.registrar(
