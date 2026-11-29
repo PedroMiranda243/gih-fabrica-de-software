@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.2 — 28/11/2026 · o processo como ele é: o que a proteção da `main` exige, como os Pull Requests entram, as revisões que faltam e o acompanhamento por issues e marcos (2.1 — 26/10/2026, a estratégia de testes no `docs/12`, e a trilha do núcleo como de fato andou; 2.0 — 15/09/2026)
+**Versão:** 2.3 — 29/11/2026 · sete Pull Requests de setembro entraram sem revisão pedida (2.2 — 28/11/2026, o processo como ele é: o que a proteção da `main` exige, como os Pull Requests entram, as revisões que faltam e o acompanhamento por issues e marcos; 2.1 — 26/10/2026, a estratégia de testes no `docs/12`, e a trilha do núcleo como de fato andou; 2.0 — 15/09/2026)
 
 ---
 
@@ -93,8 +93,9 @@ Uma história só é considerada concluída quando **todos** os itens abaixo for
 - [ ] A funcionalidade foi demonstrada rodando, e não apenas descrita
 - [ ] A *issue* correspondente foi fechada, com o Pull Request que a entregou
 
-> **O que falta cumprir.** Até 28/11, os 123 Pull Requests mesclados tiveram revisão pedida, mas **nenhum
-> tem a aprovação de outro integrante registrada no GitHub**. A regra continua valendo, e a pendência está no
+> **O que falta cumprir.** Até 28/11, 116 dos 123 Pull Requests mesclados tiveram revisão pedida, mas **nenhum
+> tem a aprovação de outro integrante registrada no GitHub**. Sete, de setembro, entraram sem o pedido:
+> #45, #46, #61, #67, #72, #76 e #114. A regra continua valendo, e a pendência está no
 > RNF25 ([11 — Rastreabilidade](11-rastreabilidade.md)). O documento de cada entrega traz os números
 > daquele momento.
 
