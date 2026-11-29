@@ -644,6 +644,7 @@ frente com alguma, a resposta já está aqui.
 | Desenvolver, testar, medir, administrar pelo terminal e gerar as entregas | [`docs/14-guia-de-operacao.md`](docs/14-guia-de-operacao.md) |
 | Usar o sistema, tela por tela | [`docs/15-manual-do-usuario.md`](docs/15-manual-do-usuario.md) |
 | Instalar, configurar, fazer backup e manter o sistema | [`docs/16-manual-tecnico.md`](docs/16-manual-tecnico.md) |
+| O que a revisão do código corrigiu, e o que ficou e por quê | [`docs/17-revisao-do-codigo.md`](docs/17-revisao-do-codigo.md) |
 | Ramos, commits, Pull Requests | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 **Este arquivo é vivo.** Decisão de arquitetura ou convenção nova entra aqui, no mesmo Pull Request que a
