@@ -20,9 +20,9 @@ from app.rotulos import rotulo
 # Explicação de RN03, num lugar só. Repetir o texto nos dois campos faria as
 # duas cópias divergirem na primeira vez que alguém reescrevesse uma delas.
 POR_QUE_O_PERIODO = (
-    "Sem o período, as métricas ficam órfãs na linha do tempo e a segmentação por tendência "
-    "classifica errado sem emitir erro (RN03). Não existe valor padrão: informe a data inicial "
-    "e a data final do relatório."
+    "Sem o período, os números não têm lugar na linha do tempo, e os segmentos saem errados "
+    "sem nenhum aviso. Não existe valor padrão: informe a data inicial e a data final do "
+    "relatório."
 )
 
 AJUDA_POR_CAMPO = {

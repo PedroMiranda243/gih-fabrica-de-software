@@ -735,6 +735,11 @@
   border-top: 1.5px dashed var(--fio);
 }
 
+/* A pergunta da substituição vem depois do formulário, que só espaça o que está dentro dele (#337). */
+.bloco--formulario > .confirmacao {
+  margin-top: var(--e-5);
+}
+
 .previa:focus-visible {
   outline-offset: 8px;
 }
