@@ -50,6 +50,16 @@ describe("a série histórica (RF19)", () => {
     expect(tabela).toHaveTextContent("Próximo período (estimativa do modelo)R$ 1.600,00");
   });
 
+  it("perto de zero, o eixo não passa do zero: faturamento não é negativo (#331)", () => {
+    const caindo = [P(1, "2026-09-07", "2026-09-13", "1000.00"), P(2, "2026-09-14", "2026-09-20", "300.00"), P(3, "2026-09-21", "2026-09-27", "0.00", 0)];
+    const { container } = render(<Serie pontos={caindo} rotulo="Faturamento do parceiro" />);
+
+    const eixo = [...container.querySelectorAll(".grafico__grade text")].map((t) => t.textContent);
+    expect(eixo.length).toBeGreaterThan(2);
+    expect(eixo[0]).toBe("0");
+    expect(eixo.filter((t) => /^[-−]/.test(t))).toEqual([]);
+  });
+
   it("com um período só, não desenha linha: diz que a série vem com mais períodos", () => {
     render(<Serie pontos={[PONTOS[0]]} rotulo="Faturamento da rede" />);
 

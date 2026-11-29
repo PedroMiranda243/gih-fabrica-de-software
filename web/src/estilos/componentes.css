@@ -666,6 +666,18 @@ textarea.entrada {
   border-style: dashed;
 }
 
+/* A categoria e o selo "sugerida": sem espaço na linha, o selo desce alinhado ao nome. */
+.categoria {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--e-2);
+}
+
+.categoria .selo-texto {
+  margin-left: 0;
+}
+
 .selo-texto--neutro {
   background: transparent;
 }
