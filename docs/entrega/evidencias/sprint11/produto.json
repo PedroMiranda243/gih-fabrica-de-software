@@ -1,11 +1,11 @@
 {
-  "commit": "fbf3db19333f8397d50c56fd1c5f8d4f87734c4c",
+  "commit": "b7deecd88036e0677615ce00dac5f91aa795c871",
   "versao": "1.0.0-rc.2",
   "criterio": "arquivos versionados do sistema, sem textos (.md e README), sem o spike e sem os testes",
   "grupos": {
     "api/app": {
       "arquivos": 60,
-      "sha256": "1e9c691ead32cf3ab615640110a572ef06b5b03e55f87d2402b08220b5b9cfc8"
+      "sha256": "654af9ba81a5e123bb0564f3061c764d6e0afabfb79cac277311170284ab8785"
     },
     "api/migrations": {
       "arquivos": 11,
@@ -13,7 +13,7 @@
     },
     "api (imagem e dependências)": {
       "arquivos": 4,
-      "sha256": "ec27b1f03f2ae42f03b6e1c18d26ccebbee39476b3398959b906c6324a3ab42d"
+      "sha256": "84b8ce63aca9f056553468b77c16472d01a04caf8c5f361d18be17d5176aa450"
     },
     "web": {
       "arquivos": 80,

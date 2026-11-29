@@ -1,7 +1,7 @@
 {
   "navegador": "Google Chrome 158.0.8127.38",
   "web": "http://localhost:5173",
-  "executado_em": "2026-11-29T11:29",
+  "executado_em": "2026-11-29T19:47",
   "casos": [
     {
       "id": "CT-N01",
@@ -13,7 +13,7 @@
       "obtido": "9 itens, todos abriram a tela com título: Painel → /, Importação → /importacao, Modelo → /modelo, Execuções → /execucoes, Benchmark → /benchmark, Usuários → /usuarios, Auditoria → /auditoria, Operações → /relatorios/operacoes, Configuração → /configuracao",
       "situacao": "ok",
       "captura": "CT-N01.png",
-      "segundos": 1.7,
+      "segundos": 1.8,
       "tipo": "navegação"
     },
     {
@@ -39,7 +39,7 @@
       "obtido": "9 itens, todos abriram a tela com título: Painel → /, Importação → /importacao, Parceiros → /parceiros, Assistente → /assistente, Relatórios → /relatorios, Campanha → /campanha, Execuções → /execucoes, Mensagens → /mensagens, Aprovação → /aprovacao",
       "situacao": "ok",
       "captura": "CT-N03.png",
-      "segundos": 1.5,
+      "segundos": 1.6,
       "tipo": "navegação"
     },
     {
@@ -140,7 +140,7 @@
       "perfil": "Gestor",
       "passos": "Na execução de um plano, clicar em \"Gerar mensagens para este plano\"",
       "esperado": "Abre Mensagens com o plano e a prévia do público já carregada",
-      "obtido": "da execução 32, 'Gerar mensagens para este plano' abriu /mensagens?plano=32 com a prévia do público já carregada",
+      "obtido": "da execução 47, 'Gerar mensagens para este plano' abriu /mensagens?plano=47 com a prévia do público já carregada",
       "situacao": "ok",
       "captura": "CT-N10.png",
       "segundos": 5.8,
@@ -156,7 +156,7 @@
       "obtido": "o cabeçalho diz 'Área: Análise Parceiros'; 'Voltar para a lista' levou a /parceiros",
       "situacao": "ok",
       "captura": "CT-N16.png",
-      "segundos": 1.6,
+      "segundos": 1.7,
       "tipo": "navegação"
     },
     {

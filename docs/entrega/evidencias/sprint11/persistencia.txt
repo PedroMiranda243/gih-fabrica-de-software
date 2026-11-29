@@ -8,38 +8,38 @@ Preparação — um analista, que gerencia parceiros (UC04), e um gestor, que ca
 
 $ POST /api/usuarios
   > {
-  >   "login": "t05293.analista",
+  >   "login": "t95818.analista",
   >   "nome": "Analista da Evidência",
   >   "senha": "********",
   >   "perfil": "ANALISTA"
   > }
   201 Created
   < {
-  <   "id": 156,
-  <   "login": "t05293.analista",
+  <   "id": 197,
+  <   "login": "t95818.analista",
   <   "nome": "Analista da Evidência",
   <   "perfil": "ANALISTA",
   <   "ativo": true,
   <   "parceiro_id": null,
-  <   "criado_em": "2026-11-29T14:37:59.716020Z"
+  <   "criado_em": "2026-11-29T22:55:24.557697Z"
   < }
 
 $ POST /api/usuarios
   > {
-  >   "login": "t05293.gestor",
+  >   "login": "t95818.gestor",
   >   "nome": "Gestor da Evidência",
   >   "senha": "********",
   >   "perfil": "GESTOR"
   > }
   201 Created
   < {
-  <   "id": 157,
-  <   "login": "t05293.gestor",
+  <   "id": 198,
+  <   "login": "t95818.gestor",
   <   "nome": "Gestor da Evidência",
   <   "perfil": "GESTOR",
   <   "ativo": true,
   <   "parceiro_id": null,
-  <   "criado_em": "2026-11-29T14:37:59.773169Z"
+  <   "criado_em": "2026-11-29T22:55:24.616304Z"
   < }
 
 ==============================================================================
@@ -48,19 +48,19 @@ $ POST /api/usuarios
 
 $ POST /api/sessao
   > {
-  >   "login": "t05293.analista",
+  >   "login": "t95818.analista",
   >   "senha": "********"
   > }
   201 Created
   < {
   <   "usuario": {
-  <     "id": 156,
-  <     "login": "t05293.analista",
+  <     "id": 197,
+  <     "login": "t95818.analista",
   <     "nome": "Analista da Evidência",
   <     "perfil": "ANALISTA",
   <     "ativo": true,
   <     "parceiro_id": null,
-  <     "criado_em": "2026-11-29T14:37:59.716020Z",
+  <     "criado_em": "2026-11-29T22:55:24.557697Z",
   <     "telas": [
   <       "painel",
   <       "painel_decisao",
@@ -77,57 +77,57 @@ $ POST /api/sessao
   <       "ajuda_regras"
   <     ]
   <   },
-  <   "expira_em": "2026-11-29T22:38:02.154108Z"
+  <   "expira_em": "2026-11-30T06:55:27.003406Z"
   < }
 
 $ POST /api/categorias
   > {
-  >   "nome": "Categoria t05293"
+  >   "nome": "Categoria t95818"
   > }
   201 Created
   < {
-  <   "id": 19,
-  <   "nome": "Categoria t05293",
+  <   "id": 23,
+  <   "nome": "Categoria t95818",
   <   "ativa": true
   < }
 
 $ POST /api/parceiros
   > {
-  >   "nome": "Comércio t05293",
+  >   "nome": "Comércio t95818",
   >   "status": "PROSPECCAO"
   > }
   201 Created
   < {
-  <   "id": 547,
-  <   "nome": "Comércio t05293",
+  <   "id": 571,
+  <   "nome": "Comércio t95818",
   <   "categoria": null,
   <   "origem_categoria": null,
   <   "status": "PROSPECCAO",
   <   "contato": null,
   <   "ativo": true,
-  <   "criado_em": "2026-11-29T14:38:02.173184Z"
+  <   "criado_em": "2026-11-29T22:55:27.022643Z"
   < }
 
-$ PATCH /api/parceiros/547
+$ PATCH /api/parceiros/571
   > {
   >   "status": "ATIVO",
-  >   "categoria_id": 19,
+  >   "categoria_id": 23,
   >   "contato": "contato@exemplo.test"
   > }
   200 OK
   < {
-  <   "id": 547,
-  <   "nome": "Comércio t05293",
+  <   "id": 571,
+  <   "nome": "Comércio t95818",
   <   "categoria": {
-  <     "id": 19,
-  <     "nome": "Categoria t05293",
+  <     "id": 23,
+  <     "nome": "Categoria t95818",
   <     "ativa": true
   <   },
   <   "origem_categoria": "MANUAL",
   <   "status": "ATIVO",
   <   "contato": "contato@exemplo.test",
   <   "ativo": true,
-  <   "criado_em": "2026-11-29T14:38:02.173184Z"
+  <   "criado_em": "2026-11-29T22:55:27.022643Z"
   < }
 
 O gestor calcula um plano de campanha, que roda em segundo plano (ADR-011):
@@ -142,13 +142,13 @@ $ POST /api/otimizacoes
   > }
   202 Accepted
   < {
-  <   "id": 39,
+  <   "id": 54,
   <   "situacao": "EM_ANDAMENTO",
   <   "autor": "Gestor da Evidência",
   <   "modo": "GPU",
   <   "substituicao": null,
   <   "threads": null,
-  <   "iniciada_em": "2026-11-29T14:38:04.523293Z",
+  <   "iniciada_em": "2026-11-29T22:55:29.381621Z",
   <   "concluida_em": null,
   <   "parametros": {
   <     "orcamento": "5000.00",
@@ -186,23 +186,23 @@ $ POST /api/otimizacoes
   ... o plano terminou em 1.0 s, com 23 ações
 
 O estado anotado para comparar depois:
-  parceiro           Comércio t05293 · ATIVO · contato@exemplo.test · Categoria t05293
+  parceiro           Comércio t95818 · ATIVO · contato@exemplo.test · Categoria t95818
   parceiros na base  501
   painel             2026-11-16 a 2026-11-22 · faturamento 1839707.96 · 41974 pedidos
   limiares           Top 15 · tendência em 2 períodos · recém-chegado até 3
   modelo em uso      rede-1 (treino 1) · MAPE 0.0922 · Brier 0.1051
   previsão           R$ 84818.53 · risco 0.2355 · rede-1
-  plano de campanha  execução 39 · CONCLUIDA · 23 ações · custo R$ 5000.00 · ganho R$ 114527.81
-  no cadastro        Campanha de categoria · custo R$ 480.00 · plano 39
+  plano de campanha  execução 54 · CONCLUIDA · 23 ações · custo R$ 5000.00 · ganho R$ 114527.81
+  no cadastro        Campanha de categoria · custo R$ 480.00 · plano 54
   histórico          3 eventos no cadastro do parceiro: Parceiro cadastrado, Categoria de parceiro alterada, Cadastro de parceiro editado
-  trilha             3 registros do parceiro na auditoria, o último em 2026-11-29T14:38:02.187819Z
+  trilha             3 registros do parceiro na auditoria, o último em 2026-11-29T22:55:27.038340Z
   relatórios         desempenho: 10 categorias, total R$ 1839707.96 · campanha: 23 ações, custo R$ 5000.00
 
 Contêineres em execução:
-  api        773cbabb0073
-  ollama     c1bd5df6bc99
-  postgres   a28693fe7f18
-  web        f73620016c3f
+  api        b52eb2739969
+  ollama     a5307c742e92
+  postgres   081e536e8dec
+  web        1531923717df
 
 Volume do banco: growth-intelligence-hub_dados_postgres, criado em 2026-09-15T20:18:27Z
 
@@ -211,8 +211,8 @@ Volume do banco: growth-intelligence-hub_dados_postgres, criado em 2026-09-15T20
 ==============================================================================
 
 $ docker compose down
-   Container growth-intelligence-hub-ollama-modelo-1 Stopping 
    Container growth-intelligence-hub-web-1 Stopping 
+   Container growth-intelligence-hub-ollama-modelo-1 Stopping 
    Container growth-intelligence-hub-ollama-modelo-1 Stopped 
    Container growth-intelligence-hub-ollama-modelo-1 Removing 
    Container growth-intelligence-hub-ollama-modelo-1 Removed 
@@ -258,27 +258,27 @@ $ docker compose up -d
    Container growth-intelligence-hub-api-1 Created 
    Container growth-intelligence-hub-web-1 Creating 
    Container growth-intelligence-hub-web-1 Created 
-   Container growth-intelligence-hub-postgres-1 Starting 
    Container growth-intelligence-hub-ollama-1 Starting 
-   Container growth-intelligence-hub-postgres-1 Started 
-   Container growth-intelligence-hub-postgres-1 Waiting 
+   Container growth-intelligence-hub-postgres-1 Starting 
    Container growth-intelligence-hub-ollama-1 Started 
    Container growth-intelligence-hub-ollama-1 Waiting 
+   Container growth-intelligence-hub-postgres-1 Started 
+   Container growth-intelligence-hub-postgres-1 Waiting 
+   Container growth-intelligence-hub-ollama-1 Healthy 
+   Container growth-intelligence-hub-ollama-modelo-1 Starting 
+   Container growth-intelligence-hub-ollama-modelo-1 Started 
    Container growth-intelligence-hub-postgres-1 Healthy 
    Container growth-intelligence-hub-api-1 Starting 
    Container growth-intelligence-hub-api-1 Started 
    Container growth-intelligence-hub-web-1 Starting 
    Container growth-intelligence-hub-web-1 Started 
-   Container growth-intelligence-hub-ollama-1 Healthy 
-   Container growth-intelligence-hub-ollama-modelo-1 Starting 
-   Container growth-intelligence-hub-ollama-modelo-1 Started 
 
 A API voltou a responder em 2 s.
 Contêineres novos:
-  api        f86a74298bd0
-  ollama     a5307c742e92
-  postgres   081e536e8dec
-  web        1531923717df
+  api        ac8b582e0943
+  ollama     bd7efe26be91
+  postgres   ba4d67583c29
+  web        889dea3db325
 
 ==============================================================================
 [4/4] Depois de religar — o mesmo cookie de antes, sem novo login
@@ -287,13 +287,13 @@ Contêineres novos:
 $ GET /api/sessao/atual
   200 OK
   < {
-  <   "id": 156,
-  <   "login": "t05293.analista",
+  <   "id": 197,
+  <   "login": "t95818.analista",
   <   "nome": "Analista da Evidência",
   <   "perfil": "ANALISTA",
   <   "ativo": true,
   <   "parceiro_id": null,
-  <   "criado_em": "2026-11-29T14:37:59.716020Z",
+  <   "criado_em": "2026-11-29T22:55:24.557697Z",
   <   "telas": [
   <     "painel",
   <     "painel_decisao",
@@ -311,21 +311,21 @@ $ GET /api/sessao/atual
   <   ]
   < }
 
-$ GET /api/parceiros/547
+$ GET /api/parceiros/571
   200 OK
   < {
-  <   "id": 547,
-  <   "nome": "Comércio t05293",
+  <   "id": 571,
+  <   "nome": "Comércio t95818",
   <   "categoria": {
-  <     "id": 19,
-  <     "nome": "Categoria t05293",
+  <     "id": 23,
+  <     "nome": "Categoria t95818",
   <     "ativa": true
   <   },
   <   "origem_categoria": "MANUAL",
   <   "status": "ATIVO",
   <   "contato": "contato@exemplo.test",
   <   "ativo": true,
-  <   "criado_em": "2026-11-29T14:38:02.173184Z",
+  <   "criado_em": "2026-11-29T22:55:27.022643Z",
   <   "desempenho": {
   <     "segmento": null,
   <     "faturamento": null,
@@ -337,16 +337,16 @@ $ GET /api/parceiros/547
   < }
 
 O estado lido agora:
-  parceiro           Comércio t05293 · ATIVO · contato@exemplo.test · Categoria t05293
+  parceiro           Comércio t95818 · ATIVO · contato@exemplo.test · Categoria t95818
   parceiros na base  501
   painel             2026-11-16 a 2026-11-22 · faturamento 1839707.96 · 41974 pedidos
   limiares           Top 15 · tendência em 2 períodos · recém-chegado até 3
   modelo em uso      rede-1 (treino 1) · MAPE 0.0922 · Brier 0.1051
   previsão           R$ 84818.53 · risco 0.2355 · rede-1
-  plano de campanha  execução 39 · CONCLUIDA · 23 ações · custo R$ 5000.00 · ganho R$ 114527.81
-  no cadastro        Campanha de categoria · custo R$ 480.00 · plano 39
+  plano de campanha  execução 54 · CONCLUIDA · 23 ações · custo R$ 5000.00 · ganho R$ 114527.81
+  no cadastro        Campanha de categoria · custo R$ 480.00 · plano 54
   histórico          3 eventos no cadastro do parceiro: Parceiro cadastrado, Categoria de parceiro alterada, Cadastro de parceiro editado
-  trilha             3 registros do parceiro na auditoria, o último em 2026-11-29T14:38:02.187819Z
+  trilha             3 registros do parceiro na auditoria, o último em 2026-11-29T22:55:27.038340Z
   relatórios         desempenho: 10 categorias, total R$ 1839707.96 · campanha: 23 ações, custo R$ 5000.00
 
 Conferências:

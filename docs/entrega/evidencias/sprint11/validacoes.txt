@@ -7,38 +7,38 @@ Preparação — um analista e um gestor
 
 $ POST /api/usuarios
   > {
-  >   "login": "t14319.analista",
+  >   "login": "t60033.analista",
   >   "nome": "Analista da Evidência",
   >   "senha": "********",
   >   "perfil": "ANALISTA"
   > }
   201 Created
   < {
-  <   "id": 163,
-  <   "login": "t14319.analista",
+  <   "id": 185,
+  <   "login": "t60033.analista",
   <   "nome": "Analista da Evidência",
   <   "perfil": "ANALISTA",
   <   "ativo": true,
   <   "parceiro_id": null,
-  <   "criado_em": "2026-11-29T14:43:18.323933Z"
+  <   "criado_em": "2026-11-29T22:50:12.428093Z"
   < }
 
 $ POST /api/usuarios
   > {
-  >   "login": "t14319.gestor",
+  >   "login": "t60033.gestor",
   >   "nome": "Gestor da Evidência",
   >   "senha": "********",
   >   "perfil": "GESTOR"
   > }
   201 Created
   < {
-  <   "id": 164,
-  <   "login": "t14319.gestor",
+  <   "id": 186,
+  <   "login": "t60033.gestor",
   <   "nome": "Gestor da Evidência",
   <   "perfil": "GESTOR",
   <   "ativo": true,
   <   "parceiro_id": null,
-  <   "criado_em": "2026-11-29T14:43:18.381364Z"
+  <   "criado_em": "2026-11-29T22:50:12.487639Z"
   < }
 
 ==============================================================================
@@ -184,13 +184,13 @@ $ POST /api/otimizacoes
   > }
   202 Accepted
   < {
-  <   "id": 43,
+  <   "id": 51,
   <   "situacao": "EM_ANDAMENTO",
   <   "autor": "Gestor da Evidência",
   <   "modo": "GPU",
   <   "substituicao": null,
   <   "threads": null,
-  <   "iniciada_em": "2026-11-29T14:43:23.119429Z",
+  <   "iniciada_em": "2026-11-29T22:50:17.224630Z",
   <   "concluida_em": null,
   <   "parametros": {
   <     "orcamento": "100.00",
@@ -225,17 +225,17 @@ $ POST /api/otimizacoes
   <   "itens": null
   < }
 
-$ GET /api/otimizacoes/43
+$ GET /api/otimizacoes/51
   200 OK
   < {
-  <   "id": 43,
+  <   "id": 51,
   <   "situacao": "CONCLUIDA",
   <   "autor": "Gestor da Evidência",
   <   "modo": "GPU",
   <   "substituicao": null,
   <   "threads": null,
-  <   "iniciada_em": "2026-11-29T14:43:23.119429Z",
-  <   "concluida_em": "2026-11-29T14:43:23.204927Z",
+  <   "iniciada_em": "2026-11-29T22:50:17.224630Z",
+  <   "concluida_em": "2026-11-29T22:50:17.315168Z",
   <   "parametros": {
   <     "orcamento": "100.00",
   <     "maximo_acoes": 30,
@@ -257,7 +257,7 @@ $ GET /api/otimizacoes/43
   <   "ajuda": "Mesmo com a ação mais barata para cada parceiro que as cotas exigem, o orçamento não paga. Aumente o orçamento ou reduza as cotas mínimas.",
   <   "uplift_total": null,
   <   "custo_total": null,
-  <   "tempo_ms": 16,
+  <   "tempo_ms": 18,
   <   "parcial": null,
   <   "acoes": null,
   <   "elegiveis": 469,
@@ -402,17 +402,17 @@ $ GET /api/painel/series?parceiro_id=1&categoria_id=1
 O relatório da campanha é de um plano calculado. A execução inviável da seção
 anterior não tem plano, e nem o que exportar:
 
-$ GET /api/relatorios/campanha?execucao_id=43
+$ GET /api/relatorios/campanha?execucao_id=51
   409 Conflict
   < {
   <   "detail": {
-  <     "erro": "A execução 43 não tem plano: terminou sem plano viável.",
+  <     "erro": "A execução 51 não tem plano: terminou sem plano viável.",
   <     "ajuda": "O relatório é de um plano calculado. Escolha uma execução viável."
   <   }
   < }
-  ok    esperado: 409 com 'A execução 43 não tem plano: terminou sem plano viável.', 'Escolha uma execução viável.'
+  ok    esperado: 409 com 'A execução 51 não tem plano: terminou sem plano viável.', 'Escolha uma execução viável.'
 
-$ GET /api/otimizacoes/43/exportacao.csv
+$ GET /api/otimizacoes/51/exportacao.csv
   409 Conflict
   < {
   <   "detail": {
@@ -486,26 +486,26 @@ Preparação — um parceiro com faturamento importado, num período longe no fu
 
 $ POST /api/importacoes
   > {
-  >   "periodo_inicio": "2034-03-13",
-  >   "periodo_fim": "2034-03-19",
-  >   "texto": "Parceiro;Faturamento;Pedidos\nComércio t14319 hist;12500,40;312\n"
+  >   "periodo_inicio": "2060-10-11",
+  >   "periodo_fim": "2060-10-17",
+  >   "texto": "Parceiro;Faturamento;Pedidos\nComércio t60033 hist;12500,40;312\n"
   > }
   201 Created
   < {
-  <   "id": 41,
+  <   "id": 49,
   <   "periodo": {
-  <     "id": 34,
-  <     "data_inicio": "2034-03-13",
-  <     "data_fim": "2034-03-19"
+  <     "id": 40,
+  <     "data_inicio": "2060-10-11",
+  <     "data_fim": "2060-10-17"
   <   },
   <   "autor": {
-  <     "id": 163,
+  <     "id": 185,
   <     "nome": "Analista da Evidência"
   <   },
   <   "origem": "TEXTO",
   <   "total_gravado": 1,
   <   "total_rejeitado": 0,
-  <   "enviado_em": "2026-11-29T14:43:28.382805Z",
+  <   "enviado_em": "2026-11-29T22:50:22.485536Z",
   <   "metricas_vigentes": 0
   < }
 
@@ -541,8 +541,8 @@ Período com o fim antes do início:
 
 $ POST /api/importacoes
   > {
-  >   "periodo_inicio": "2034-03-19",
-  >   "periodo_fim": "2034-03-13",
+  >   "periodo_inicio": "2060-10-17",
+  >   "periodo_fim": "2060-10-11",
   >   "texto": "Parceiro;Faturamento;Pedidos\nComércio Alfa;12500,40;312\n"
   > }
   422 Unprocessable Entity
@@ -562,7 +562,7 @@ Data fora do formato:
 $ POST /api/importacoes
   > {
   >   "periodo_inicio": "31/12/2026",
-  >   "periodo_fim": "2034-03-19",
+  >   "periodo_fim": "2060-10-17",
   >   "texto": "Parceiro;Faturamento;Pedidos\nComércio Alfa;12500,40;312\n"
   > }
   422 Unprocessable Entity
@@ -582,16 +582,16 @@ Uma linha ruim não derruba as outras — a prévia mostra cada rejeição com o
 
 $ POST /api/importacoes/previa
   > {
-  >   "periodo_inicio": "2034-03-13",
-  >   "periodo_fim": "2034-03-19",
+  >   "periodo_inicio": "2060-10-11",
+  >   "periodo_fim": "2060-10-17",
   >   "texto": "Parceiro;Faturamento;Pedidos\nComércio Alfa;12500,40;312\n;900,00;10\nComércio Beta;abacaxi;20\nComércio Gama;100,00;muitos\n"
   > }
   200 OK
   < {
   <   "periodo": {
   <     "id": null,
-  <     "data_inicio": "2034-03-13",
-  <     "data_fim": "2034-03-19"
+  <     "data_inicio": "2060-10-11",
+  <     "data_fim": "2060-10-17"
   <   },
   <   "reconhecidos": [
   <     {
@@ -631,8 +631,8 @@ Nenhuma linha aproveitável: nada é gravado.
 
 $ POST /api/importacoes
   > {
-  >   "periodo_inicio": "2034-03-20",
-  >   "periodo_fim": "2034-03-26",
+  >   "periodo_inicio": "2060-10-18",
+  >   "periodo_fim": "2060-10-24",
   >   "texto": "Parceiro;Faturamento;Pedidos\nComércio Alfa;abacaxi;312\n"
   > }
   422 Unprocessable Entity
@@ -645,8 +645,8 @@ Planilha do Excel enviada no lugar do CSV:
 
 $ POST /api/importacoes/arquivo/previa  (formulário com arquivo)
   > arquivo: relatorio.xlsx, 64 bytes, começando por b'PK\x03\x04'
-  > periodo_inicio: 2034-03-13
-  > periodo_fim: 2034-03-19
+  > periodo_inicio: 2060-10-11
+  > periodo_fim: 2060-10-17
   422 Unprocessable Entity
   < {
   <   "detail": {
@@ -661,9 +661,9 @@ apagado antes de oferecer a substituição:
 
 $ POST /api/importacoes
   > {
-  >   "periodo_inicio": "2034-03-13",
-  >   "periodo_fim": "2034-03-19",
-  >   "texto": "Parceiro;Faturamento;Pedidos\nComércio t14319 hist;12500,40;312\n"
+  >   "periodo_inicio": "2060-10-11",
+  >   "periodo_fim": "2060-10-17",
+  >   "texto": "Parceiro;Faturamento;Pedidos\nComércio t60033 hist;12500,40;312\n"
   > }
   409 Conflict
   < {
@@ -671,9 +671,9 @@ $ POST /api/importacoes
   <     "erro": "Este período já foi importado.",
   <     "ajuda": "O padrão é cancelar, para não duplicar nem apagar dados sem querer. Para trocar o conteúdo do período, substitua a importação anterior: as métricas atuais deste período serão apagadas antes da gravação.",
   <     "ja_existe": {
-  <       "importacao": 41,
+  <       "importacao": 49,
   <       "autor": "Analista da Evidência",
-  <       "enviado_em": "2026-11-29T14:43:28.382805+00:00",
+  <       "enviado_em": "2026-11-29T22:50:22.485536+00:00",
   <       "metricas_que_serao_apagadas": 1
   <     }
   <   }
@@ -724,7 +724,7 @@ Contato longo:
 
 $ POST /api/parceiros
   > {
-  >   "nome": "Comércio t14319",
+  >   "nome": "Comércio t60033",
   >   "contato": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
   > }
   422 Unprocessable Entity
@@ -743,7 +743,7 @@ Situação comercial fora da lista:
 
 $ POST /api/parceiros
   > {
-  >   "nome": "Comércio t14319",
+  >   "nome": "Comércio t60033",
   >   "status": "VIP"
   > }
   422 Unprocessable Entity
@@ -762,7 +762,7 @@ Categoria que não existe — erro do campo, e não conflito de nome:
 
 $ POST /api/parceiros
   > {
-  >   "nome": "Comércio t14319",
+  >   "nome": "Comércio t60033",
   >   "categoria_id": 999999
   > }
   422 Unprocessable Entity
@@ -781,30 +781,30 @@ UC04-E1 — nome em uso: a recusa aponta o parceiro que já o usa:
 
 $ POST /api/parceiros
   > {
-  >   "nome": "Comércio t14319 hist"
+  >   "nome": "Comércio t60033 hist"
   > }
   409 Conflict
   < {Limpeza — removidos do banco: 1 período, 1 importação, 1 métrica, 1 parceiro, 1 treino, 1 otimização; analista desativado.
 
   <   "detail": {
-  <     "erro": "Já existe um parceiro com o nome 'Comércio t14319 hist'.",
+  <     "erro": "Já existe um parceiro com o nome 'Comércio t60033 hist'.",
   <     "ajuda": "Corrija o nome, ou abra o cadastro existente e edite-o em vez de criar outro.",
   <     "existente": {
-  <       "id": 555,
-  <       "nome": "Comércio t14319 hist"
+  <       "id": 568,
+  <       "nome": "Comércio t60033 hist"
   <     }
   <   }
   < }
-  ok    esperado: 409 com '"existente"', '555'
+  ok    esperado: 409 com '"existente"', '568'
 
 Excluir parceiro com faturamento importado apagaria números de períodos já
 fechados. A recusa diz o que impede e aponta a saída — desativar:
 
-$ DELETE /api/parceiros/555
+$ DELETE /api/parceiros/568
   409 Conflict
   < {
   <   "detail": {
-  <     "erro": "O parceiro 'Comércio t14319 hist' tem histórico e não pode ser excluído.",
+  <     "erro": "O parceiro 'Comércio t60033 hist' tem histórico e não pode ser excluído.",
   <     "ajuda": "Excluir apagaria registros que outros períodos já contabilizam. Para tirá-lo de circulação sem perder o histórico, desative o parceiro.",
   <     "vinculos": {
   <       "metricas": 1,
@@ -896,7 +896,7 @@ iguais — duas mensagens diferentes entregariam a lista de logins válidos.
 
 $ POST /api/sessao
   > {
-  >   "login": "t14319.analista",
+  >   "login": "t60033.analista",
   >   "senha": "********"
   > }
   401 Unauthorized
@@ -955,15 +955,15 @@ primeiro ainda rodando:
 $ POST /api/modelo/treinos
   202 Accepted
   < {
-  <   "id": 19,
+  <   "id": 24,
   <   "situacao": "EM_ANDAMENTO",
   <   "autor": "Gestor da Evidência",
-  <   "iniciado_em": "2026-11-29T14:43:33.322270Z",
+  <   "iniciado_em": "2026-11-29T22:50:27.424395Z",
   <   "concluido_em": null,
   <   "periodo_base": {
-  <     "id": 34,
-  <     "data_inicio": "2034-03-13",
-  <     "data_fim": "2034-03-19"
+  <     "id": 40,
+  <     "data_inicio": "2060-10-11",
+  <     "data_fim": "2060-10-17"
   <   },
   <   "volume": {
   <     "parceiros": null,
@@ -984,7 +984,7 @@ $ POST /api/modelo/treinos
   <   "curva": [],
   <   "segundos": null,
   <   "promovido": null,
-  <   "versao": "rede-19",
+  <   "versao": "rede-24",
   <   "versao_em_uso": null,
   <   "motivo": null
   < }
@@ -995,7 +995,7 @@ $ POST /api/modelo/treinos
   <   "detail": {
   <     "erro": "Já existe um treino em andamento.",
   <     "ajuda": "Acompanhe o treino atual; quando ele terminar, você pode disparar outro.",
-  <     "em_andamento": 19
+  <     "em_andamento": 24
   <   }
   < }
   ok    esperado: 409 com 'Já existe um treino em andamento.', 'Acompanhe o treino atual'
@@ -1012,18 +1012,18 @@ $ GET /api/modelo/treinos/999999
 Um parceiro recém-chegado, com menos períodos que a janela da RN09: o cadastro
 não inventa previsão, e diz por quê.
 
-$ GET /api/parceiros/555/previsao
+$ GET /api/parceiros/568/previsao
   200 OK
   < {
   <   "disponivel": false,
   <   "faturamento_previsto": null,
   <   "probabilidade_queda": null,
   <   "periodo_base": {
-  <     "id": 34,
-  <     "data_inicio": "2034-03-13",
-  <     "data_fim": "2034-03-19"
+  <     "id": 40,
+  <     "data_inicio": "2060-10-11",
+  <     "data_fim": "2060-10-17"
   <   },
-  <   "modelo_versao": "rede-19",
+  <   "modelo_versao": "rede-24",
   <   "origem": null,
   <   "gerada_em": null,
   <   "desatualizada": false,
@@ -1038,20 +1038,20 @@ $ GET /api/parceiros/555/previsao
 
 $ POST /api/usuarios
   > {
-  >   "login": "t14319.conta",
+  >   "login": "t60033.conta",
   >   "nome": "Conta da Evidência",
   >   "senha": "********",
   >   "perfil": "ANALISTA"
   > }
   201 Created
   < {
-  <   "id": 165,
-  <   "login": "t14319.conta",
+  <   "id": 187,
+  <   "login": "t60033.conta",
   <   "nome": "Conta da Evidência",
   <   "perfil": "ANALISTA",
   <   "ativo": true,
   <   "parceiro_id": null,
-  <   "criado_em": "2026-11-29T14:43:36.464333Z"
+  <   "criado_em": "2026-11-29T22:50:30.745644Z"
   < }
 
 A pessoa troca a própria senha, e erra a atual. O erro volta no campo, e não
@@ -1095,7 +1095,7 @@ $ POST /api/sessao/senha
 
 O administrador redefine a senha de quem a esqueceu — com uma fraca:
 
-$ POST /api/usuarios/165/senha
+$ POST /api/usuarios/187/senha
   > {
   >   "senha_nova": "********"
   > }
@@ -1128,7 +1128,7 @@ $ POST /api/usuarios/2/senha
 
 O analista, que não gerencia usuários, tenta redefinir a senha de alguém:
 
-$ POST /api/usuarios/165/senha
+$ POST /api/usuarios/187/senha
   > {
   >   "senha_nova": "********"
   > }
@@ -1142,7 +1142,7 @@ A conta de perfil Parceiro precisa do parceiro dela. Sem nenhum:
 
 $ POST /api/usuarios
   > {
-  >   "login": "t14319.semvinculo",
+  >   "login": "t60033.semvinculo",
   >   "nome": "Sem Vínculo",
   >   "senha": "********",
   >   "perfil": "PARCEIRO"
@@ -1164,7 +1164,7 @@ usuário com o login" — com um login que ninguém usava (#227):
 
 $ POST /api/usuarios
   > {
-  >   "login": "t14319.orfa",
+  >   "login": "t60033.orfa",
   >   "nome": "Conta Órfã",
   >   "senha": "********",
   >   "perfil": "PARCEIRO",
@@ -1224,13 +1224,13 @@ $ GET /api/parceiros?tamanho=1
   500 Internal Server Error
   < {
   <   "erro": "Não foi possível concluir a operação.",
-  <   "correlacao": "1f76a9eb5bd9"
+  <   "correlacao": "29ef7a83eefb"
   < }
   ok    esperado: 500 com 'Não foi possível concluir a operação.', 'correlacao'
   ok    a resposta não mostra nada do servidor
 
-$ docker compose logs api  (só o que tem 1f76a9eb5bd9)
-  2026-11-29T11:43:51-0300 ERROR gih: [1f76a9eb5bd9] GET /api/parceiros
+$ docker compose logs api  (só o que tem 29ef7a83eefb)
+  2026-11-29T19:50:45-0300 ERROR gih: [29ef7a83eefb] GET /api/parceiros
   sqlalchemy.exc.OperationalError: (psycopg.OperationalError) [Errno -2] Name or service not known
   ok    o mesmo identificador está no log, com a exceção que ficou fora da resposta
 
@@ -1272,18 +1272,18 @@ $ GET /api/parceiros?tamanho=1
   <   "pagina": 1,
   <   "tamanho": 1,
   <   "risco": {
-  <     "modelo_versao": "rede-19",
+  <     "modelo_versao": "rede-24",
   <     "periodo_base": {
-  <       "id": 34,
-  <       "data_inicio": "2034-03-13",
-  <       "data_fim": "2034-03-19"
+  <       "id": 40,
+  <       "data_inicio": "2060-10-11",
+  <       "data_fim": "2060-10-17"
   <     },
   <     "desatualizada": false
   <   },
   <   "periodo": {
-  <     "id": 34,
-  <     "data_inicio": "2034-03-13",
-  <     "data_fim": "2034-03-19"
+  <     "id": 40,
+  <     "data_inicio": "2060-10-11",
+  <     "data_fim": "2060-10-17"
   <   }
   < }
   ok    esperado: 200

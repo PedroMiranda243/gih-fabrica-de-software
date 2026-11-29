@@ -4,12 +4,12 @@ Dados sintéticos; nenhum nome real de empresa ou pessoa. Nenhuma senha na trans
 ==============================================================================
 Preparação — uma conta por perfil, criadas pelo administrador (UC02)
 ==============================================================================
-  201  t49352.adm             ADMINISTRADOR
-  201  t49352.gestor          GESTOR
-  201  t49352.analista        ANALISTA
-  201  t49352.reserva         ANALISTA
-  201  t49352.parceiro        PARCEIRO
-  201  t49352.parceirob       PARCEIRO
+  201  t87649.adm             ADMINISTRADOR
+  201  t87649.gestor          GESTOR
+  201  t87649.analista        ANALISTA
+  201  t87649.reserva         ANALISTA
+  201  t87649.parceiro        PARCEIRO
+  201  t87649.parceirob       PARCEIRO
 
   ADM entra: 201, e a sessão lhe dá 10 áreas
   GES entra: 201, e a sessão lhe dá 17 áreas
@@ -136,9 +136,9 @@ UC08 Configurar e executar otimização — e UC11 Aprovar mensagem: na parte 3,
   capacidade, que é onde os dois se decidem.
 
 UC02 Gerenciar usuários e perfis
-  permitido ADM  GET   /api/usuarios?busca=t49352                   200
+  permitido ADM  GET   /api/usuarios?busca=t87649                   200
                  6 contas desta execução
-  negado    GES  GET   /api/usuarios?busca=t49352                   403
+  negado    GES  GET   /api/usuarios?busca=t87649                   403
   ok    UC02: o permitido passou e o negado foi recusado
 
 UC03 Importar relatório de desempenho
@@ -151,9 +151,9 @@ UC03 Importar relatório de desempenho
 
 UC04 Gerenciar parceiros e categorias
   permitido ANL  POST  /api/parceiros                               201
-                 cadastrou Comércio t49352
+                 cadastrou Comércio t87649
   negado    ADM  POST  /api/parceiros                               403
-  permitido ADM  GET   /api/usuarios/parceiros?busca=t49352         200
+  permitido ADM  GET   /api/usuarios/parceiros?busca=t87649         200
                  só o nome e a situação: ['ativo', 'id', 'nome'] (RF56)
   ok    UC04: o permitido passou e o negado foi recusado
 
@@ -204,7 +204,7 @@ UC13 Consultar meu desempenho
 
 UC14 Auditar ações do sistema
   permitido ADM  GET   /api/auditoria?tamanho=1                     200
-                 2064 registros na trilha
+                 2900 registros na trilha
   negado    GES  GET   /api/auditoria?tamanho=1                     403
   ok    UC14: o permitido passou e o negado foi recusado
 

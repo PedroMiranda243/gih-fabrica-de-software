@@ -1,5 +1,5 @@
 Casos de teste pela tela — gerado por scripts/testar_na_tela.py
-Executado em 29/11/2026 11:29, contra http://localhost:5173, no Google Chrome 158.0.8127.38
+Executado em 29/11/2026 19:47, contra http://localhost:5173, no Google Chrome 158.0.8127.38
 Catálogo: docs/12-plano-de-testes.md (78 casos; 16 executados)
 
 CT-N01  Menus e permissões · RF05 · Administrador
@@ -65,7 +65,7 @@ CT-N09  Links entre telas · RF23 · Gestor
 CT-N10  Links entre telas · RF36 · Gestor
     passos:    Na execução de um plano, clicar em "Gerar mensagens para este plano"
     esperado:  Abre Mensagens com o plano e a prévia do público já carregada
-    obtido:    da execução 32, 'Gerar mensagens para este plano' abriu /mensagens?plano=32 com a prévia do público já carregada
+    obtido:    da execução 47, 'Gerar mensagens para este plano' abriu /mensagens?plano=47 com a prévia do público já carregada
     situação:  ok (6 s)  — captura CT-N10.png
 
 CT-N16  Links entre telas · RNF20 · Gestor

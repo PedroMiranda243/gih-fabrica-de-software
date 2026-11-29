@@ -1,5 +1,5 @@
 Casos de teste pela tela — gerado por scripts/testar_na_tela.py
-Executado em 29/11/2026 11:28, contra http://localhost:5173, no Microsoft Edge 158.0.4370.45
+Executado em 29/11/2026 19:45, contra http://localhost:5173, no Microsoft Edge 158.0.4370.45
 Catálogo: docs/12-plano-de-testes.md (78 casos; 78 executados)
 
 CT-F01  Autenticação · RF01 · Gestor
@@ -23,19 +23,19 @@ CT-F03  Autenticação · RF07 · Gestor
 CT-F04  Usuários · RF03 · Administrador
     passos:    Em Usuários › Novo, preencher login, nome, senha inicial e perfil Analista, e clicar em "Criar usuário"
     esperado:  A conta é criada e aparece na lista de usuários
-    obtido:    criou t09431.novo (201); a lista mostra 'Teste Novo Analista t09431.novo Analista Ativa'
+    obtido:    criou t40431.novo (201); a lista mostra 'Teste Novo Analista t40431.novo Analista Ativa'
     situação:  ok (2 s)  — captura CT-F04.png
 
 CT-F05  Usuários · RF52 · Administrador
     passos:    Na lista de usuários, buscar pelo login da conta criada
     esperado:  A lista mostra só ela; o endereço guarda a busca
-    obtido:    a busca por 't09431.novo' mostra 1 linha, a dele; o endereço guarda a busca (/usuarios?busca=t09431.novo)
+    obtido:    a busca por 't40431.novo' mostra 1 linha, a dele; o endereço guarda a busca (/usuarios?busca=t40431.novo)
     situação:  ok (2 s)  — captura CT-F05.png
 
 CT-F06  Usuários · RF04 · Administrador
     passos:    Abrir a conta, trocar o perfil de Analista para Gestor e salvar
     esperado:  A alteração é salva e a lista mostra o perfil novo
-    obtido:    perfil de Analista para Gestor (200); a lista mostra 'Teste Novo Analista t09431.novo Gestor Ativa'
+    obtido:    perfil de Analista para Gestor (200); a lista mostra 'Teste Novo Analista t40431.novo Gestor Ativa'
     situação:  ok (2 s)  — captura CT-F06.png
 
 CT-F07  Usuários · RF03 · Administrador
@@ -59,7 +59,7 @@ CT-F09  Usuários · RF54 · Administrador
 CT-F10  Parceiros · RF14, RF15 · Gestor
     passos:    Em Parceiros › Novo, digitar o nome, aceitar a categoria sugerida, informar o contato e clicar em "Cadastrar parceiro"
     esperado:  O parceiro é cadastrado e o cadastro dele abre com "Parceiro cadastrado."
-    obtido:    'Pelo nome, parece Padaria. Usar Padaria'; cadastrado (201), abriu /parceiros/533 com 'Parceiro cadastrado.'
+    obtido:    'Pelo nome, parece Padaria. Usar Padaria'; cadastrado (201), abriu /parceiros/557 com 'Parceiro cadastrado.'
     situação:  ok (2 s)  — captura CT-F10.png
 
 CT-F11  Parceiros · RF23 · Gestor
@@ -95,7 +95,7 @@ CT-F15  Parceiros · RF14 · Gestor
 CT-F39  Parceiros · RF14 · Gestor
     passos:    Em Parceiros › Novo, clicar em "Nova categoria", digitar o nome e clicar em "Criar categoria"
     esperado:  A categoria é criada e já fica escolhida no campo Categoria; o parceiro continua por salvar
-    obtido:    'Categoria Doceria t09431 criada e escolhida. Salve o cadastro para gravar a escolha.'; a categoria 17 ficou escolhida no campo, e o parceiro continua por salvar
+    obtido:    'Categoria Doceria t40431 criada e escolhida. Salve o cadastro para gravar a escolha.'; a categoria 21 ficou escolhida no campo, e o parceiro continua por salvar
     situação:  ok (2 s)  — captura CT-F39.png
 
 CT-F19  Painel · RF17, RF18 · Gestor
@@ -113,44 +113,44 @@ CT-F20  Painel · RF17 · Gestor
 CT-F21  Modelo · RF27 · Gestor
     passos:    Em Modelo, clicar em Treinar e confirmar
     esperado:  O treino é disparado, acompanhado na tela até o fim, e termina
-    obtido:    treino 11 disparado (202) e acompanhado até o fim: CONCLUIDO
+    obtido:    treino 20 disparado (202) e acompanhado até o fim: CONCLUIDO
     situação:  ok (8 s)  — captura CT-F21.png
 
 CT-F22  Campanha · RF29, RF30 · Gestor
     passos:    Em Campanha, informar orçamento e máximo de ações, clicar em "Calcular plano" e confirmar
     esperado:  O plano é calculado e acompanhado na tela até ficar pronto
-    obtido:    plano 29 calculado no modo GPU: 8 ações, custo R$ 3450.00, ganho esperado R$ 76170.28, em 316 ms
+    obtido:    plano 44 calculado no modo GPU: 8 ações, custo R$ 3450.00, ganho esperado R$ 76170.28, em 317 ms
     situação:  ok (6 s)  — captura CT-F22.png
 
 CT-F23  Campanha · RF35 · Gestor
     passos:    Abrir a comparação de dois planos calculados
     esperado:  A comparação lado a lado abre
-    obtido:    a comparação dos planos 29 e 30 abriu ('Comparação de dois planos')
+    obtido:    a comparação dos planos 44 e 45 abriu ('Comparação de dois planos')
     situação:  ok (7 s)  — captura CT-F23.png
 
 CT-F24  Campanha · RF53 · Gestor
     passos:    Na execução de um plano, clicar no link do CSV
     esperado:  Um CSV com as ações do plano
-    obtido:    /api/otimizacoes/29/exportacao.csv → 200 text/csv, 9 ações; cabeçalho 'Parceiro;Categoria;Segmento;Cauda longa;Ação;Custo;Ganho esperado'
+    obtido:    /api/otimizacoes/44/exportacao.csv → 200 text/csv, 9 ações; cabeçalho 'Parceiro;Categoria;Segmento;Cauda longa;Ação;Custo;Ganho esperado'
     situação:  ok (2 s)  — captura CT-F24.png
 
 CT-F25  Campanha · RF29 · Gestor
     passos:    No catálogo de ações, criar uma ação nova; depois, editar o custo e desmarcar "Ativa"
     esperado:  A ação é criada, editada e fica inativa no catálogo
-    obtido:    criada (201), editada e desativada (200); a linha do catálogo: 'Cupom t09431 R$ 40,00 4% 2% Inativa Editar'
+    obtido:    criada (201), editada e desativada (200); a linha do catálogo: 'Cupom t40431 R$ 40,00 4% 2% Inativa Editar'
     situação:  ok (2 s)  — captura CT-F25.png
 
 CT-F26  Benchmark · RF33 · Gestor
     passos:    Em Benchmark, pedir 500 parceiros e 1 repetição, e clicar em "Rodar benchmark"
     esperado:  O benchmark roda, é acompanhado na tela e termina com os modos medidos
-    obtido:    benchmark 6 concluído; PYTHON MEDIDA 6.424 s; CPP_SERIAL MEDIDA 0.080 s; OPENMP MEDIDA 0.014 s; GPU MEDIDA 0.195 s
+    obtido:    benchmark 9 concluído; PYTHON MEDIDA 6.425 s; CPP_SERIAL MEDIDA 0.082 s; OPENMP MEDIDA 0.015 s; GPU MEDIDA 0.190 s
     situação:  ok (12 s)  — captura CT-F26.png
 
 CT-F27  Mensagens e aprovação · RF36 · Gestor
     passos:    Abrir Mensagens a partir de um plano e clicar em "Gerar N mensagens"
     esperado:  O público do plano aparece sozinho; as mensagens são geradas, com o link para a fila de aprovação
-    obtido:    'Gerar 8 mensagens' (202); lote 6 pronto: {"situacao": "CONCLUIDA", "autor": "Teste Gestor", "descricao": "Plano de campanha de 23/11/2026 a 29/11/2026", "iniciado_em": "2026-11-29T14:25:22.923030Z", "c
-    situação:  ok (33 s)  — captura CT-F27.png
+    obtido:    'Gerar 8 mensagens' (202); lote 9 pronto: {"situacao": "CONCLUIDA", "autor": "Teste Gestor", "descricao": "Plano de campanha de 23/11/2026 a 29/11/2026", "iniciado_em": "2026-11-29T22:42:43.282510Z", "c
+    situação:  ok (35 s)  — captura CT-F27.png
 
 CT-F28  Mensagens e aprovação · RF37, RF38, RN06 · Gestor
     passos:    Na fila de aprovação daquela geração, aprovar uma mensagem
@@ -173,13 +173,13 @@ CT-F30  Mensagens e aprovação · RF38, RF40 · Gestor
 CT-F31  Assistente · RF41, RF42 · Gestor
     passos:    Perguntar o faturamento total da rede na última semana
     esperado:  A resposta vem com a fonte (o período de origem)
-    obtido:    RESPONDIDA, redigida por MODELO; na tela: 'Qual foi o faturamento total da rede na última semana? 29/11/2026 às 11:26 O faturamento total da rede na última semana, de 16/11/2026 a 22/11/2026, foi de R$ 1.839.707,96, representando uma queda de 0,12% em comparação '
+    obtido:    RESPONDIDA, redigida por MODELO; na tela: 'Qual foi o faturamento total da rede na última semana? 29/11/2026 às 19:43 O faturamento total da rede na última semana, de 16/11/2026 a 22/11/2026, foi de R$ 1.839.707,96, representando uma queda de 0,12% em comparação '
     situação:  ok (6 s)  — captura CT-F31.png
 
 CT-F32  Assistente · RF42, RF43, RN08 · Gestor
     passos:    Perguntar a cotação do dólar amanhã
     esperado:  O assistente se abstém: diz que não tem base para responder, sem inventar número
-    obtido:    ABSTENCAO; na tela: 'Qual vai ser a cotação do dólar amanhã? 29/11/2026 às 11:26 Sem base para responder Essa pergunta está fora do que o assistente sabe responder. Ele responde sobre o desempenho, a evolução, a posição, o segmento e a previ'
+    obtido:    ABSTENCAO; na tela: 'Qual vai ser a cotação do dólar amanhã? 29/11/2026 às 19:43 Sem base para responder Essa pergunta está fora do que o assistente sabe responder. Ele responde sobre o desempenho, a evolução, a posição, o segmento e a previ'
     situação:  ok (3 s)  — captura CT-F32.png
 
 CT-F33  Relatórios · RF44, RF45, RF46 · Gestor
@@ -203,7 +203,7 @@ CT-F35  Relatórios · RF47 · Administrador
 CT-F36  Auditoria · RF08, RF49 · Administrador
     passos:    Na trilha de auditoria, buscar pela marca da execução
     esperado:  Aparecem os registros das ações da execução
-    obtido:    a busca por 't09431' trouxe 50 registros; o primeiro: '29/11/2026 às 11:26 Teste Administrador (t09431.adm) Entrada no sistema — 172.19.0.6 O que foi gravado'
+    obtido:    a busca por 't40431' trouxe 50 registros; o primeiro: '29/11/2026 às 19:43 Teste Administrador (t40431.adm) Entrada no sistema — 172.19.0.5 O que foi gravado'
     situação:  ok (2 s)  — captura CT-F36.png
 
 CT-F37  Configuração · RF21, RN01 · Administrador
@@ -234,7 +234,7 @@ CT-V18  Entrada e senha · RF07 · Analista
     passos:    Em Minha conta, trocar a senha informando a senha atual errada
     esperado:  A recusa aparece embaixo do campo Senha atual
     obtido:    senha atual errada: 'A senha atual está incorreta.'
-    situação:  ok (3 s)  — captura CT-V18.png
+    situação:  ok (4 s)  — captura CT-V18.png
 
 CT-V19  Entrada e senha · RF07 · Analista
     passos:    Em Minha conta, digitar a senha nova diferente nas duas vezes
@@ -263,7 +263,7 @@ CT-V05  Usuários · RF03 · Administrador
 CT-V06  Usuários · RF03 · Administrador
     passos:    Criar um usuário com um login que já existe
     esperado:  A recusa diz que o login já é usado e leva à conta que o usa
-    obtido:    'Já existe um usuário com o login 't09431.gestor'. Escolha outro login. Se a conta é da mesma pessoa e está desativada, reative-a em vez de criar outra. Abrir a conta que já usa este login (Teste Gestor)'
+    obtido:    'Já existe um usuário com o login 't40431.gestor'. Escolha outro login. Se a conta é da mesma pessoa e está desativada, reative-a em vez de criar outra. Abrir a conta que já usa este login (Teste Gestor)'
     situação:  ok (1 s)  — captura CT-V06.png
 
 CT-V17  Usuários · RF54 · Administrador
@@ -287,7 +287,7 @@ CT-V08  Parceiros · RF14 · Gestor
 CT-V09  Parceiros · RF14 · Gestor
     passos:    Excluir um parceiro que tem histórico
     esperado:  A exclusão é recusada, com o motivo: o histórico dele sustenta os períodos fechados
-    obtido:    recusada (409): 'O parceiro 'Ponto Azul 2' tem histórico e não pode ser excluído. Excluir apagaria registros que outros períodos já contabilizam. Para tirá-lo de circulação sem perder o histórico, desative o parceiro. 12 métricas 12 segmentos 2 previsões 2 itens de plano 1 mensagens 16 usuários Desativar em vez de excluir'
+    obtido:    recusada (409): 'O parceiro 'Ponto Azul 2' tem histórico e não pode ser excluído. Excluir apagaria registros que outros períodos já contabilizam. Para tirá-lo de circulação sem perder o histórico, desative o parceiro. 12 métricas 12 segmentos 2 previsões 2 itens de plano 1 mensagens 23 usuários Desativar em vez de excluir'
     situação:  ok (2 s)  — captura CT-V09.png
 
 CT-V21  Parceiros · RF28, RN09 · Gestor
@@ -419,7 +419,7 @@ CT-N09  Links entre telas · RF23 · Gestor
 CT-N10  Links entre telas · RF36 · Gestor
     passos:    Na execução de um plano, clicar em "Gerar mensagens para este plano"
     esperado:  Abre Mensagens com o plano e a prévia do público já carregada
-    obtido:    da execução 29, 'Gerar mensagens para este plano' abriu /mensagens?plano=29 com a prévia do público já carregada
+    obtido:    da execução 44, 'Gerar mensagens para este plano' abriu /mensagens?plano=44 com a prévia do público já carregada
     situação:  ok (2 s)  — captura CT-N10.png
 
 CT-N16  Links entre telas · RNF20 · Gestor
@@ -461,13 +461,13 @@ CT-F16  Importação · RF09, RF11 · Gestor
 CT-F17  Importação · RF09, RF13 · Gestor
     passos:    Depois da prévia, clicar em Gravar
     esperado:  A importação é gravada e o período aparece em "Importações anteriores"
-    obtido:    gravado (201): o período 2118-06-06 a 2118-06-12 aparece em 'Importações anteriores'
+    obtido:    gravado (201): o período 2099-04-06 a 2099-04-12 aparece em 'Importações anteriores'
     situação:  ok (4 s)  — captura CT-F17.png
 
 CT-F18  Importação · RF12 · Gestor
     passos:    Importar de novo o mesmo período e escolher "Substituir mesmo assim"
     esperado:  O período repetido é recusado e explicado; a substituição só acontece com a confirmação
-    obtido:    o mesmo período foi recusado (409) com 'Este período já foi importado. Já existem 2 registros deste período, importados por Teste Gestor em 29/11/2026 às 11:27. O padrão é cancelar'; 'Substituir mesmo assim' gravou (201)
+    obtido:    o mesmo período foi recusado (409) com 'Este período já foi importado. Já existem 2 registros deste período, importados por Teste Gestor em 29/11/2026 às 19:45. O padrão é cancelar'; 'Substituir mesmo assim' gravou (201)
     situação:  ok (6 s)  — captura CT-F18.png
 
 Resultado: 78 de 78 casos como esperado.
