@@ -173,13 +173,15 @@ def _catalogo_editado(d: dict) -> str:
 
 
 def _categoria_trocada(d: dict) -> str:
-    """De que categoria para qual, pelo nome que tinham na hora.
+    """De que categoria para qual, pelo nome que tinham na hora — ou a confirmada.
 
     Registro de antes da H90 só tem os identificadores, e identificador não se
     lê: a frase fica vazia, e o que foi gravado continua na linha da auditoria.
     """
     if "de_nome" not in d and "para_nome" not in d:
         return ""
+    if d.get("confirmada"):
+        return f"categoria {d.get('para_nome')} confirmada; antes era só sugestão"
     de, para = (d.get(k) or "sem categoria" for k in ("de_nome", "para_nome"))
     return f"categoria de {de} para {para}"
 

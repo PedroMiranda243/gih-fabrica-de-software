@@ -25,7 +25,9 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
   const minV = Math.min(...valores);
   const maxV = Math.max(...valores);
   const folga = (maxV - minV) * 0.12 || maxV * 0.05 || 1;
-  const ticks = marcas(minV - folga, maxV + folga, 4);
+  // A folga não leva o eixo abaixo de zero: faturamento não é negativo (#331).
+  const piso = minV < 0 ? minV - folga : Math.max(0, minV - folga);
+  const ticks = marcas(piso, maxV + folga, 4);
   const y = escalaLinear([ticks[0], ticks[ticks.length - 1]], [altura - MARGEM.base, MARGEM.topo]);
   const passo = (largura - MARGEM.esquerda - MARGEM.direita) / Math.max(n - 1, 1);
   const x = (i) => MARGEM.esquerda + i * passo;
