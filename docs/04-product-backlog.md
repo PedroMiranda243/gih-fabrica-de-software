@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.7 — 25/11/2026 · as histórias da Sprint 10 acadêmica, a Release Candidate; o E9 e o total dos épicos com as histórias da Sprint 09, que a 2.6 não somou (2.6 — 26/10/2026, as histórias da Sprint 09 acadêmica, de testes e documentação; 2.5 — 22/10/2026, a H103, da interface refeita; 2.4 — 04/10/2026, a H102, do acesso remoto por rede privada; 2.3 — 02/10/2026, as histórias da Sprint 08 acadêmica; 2.2 — 01/10/2026, as da Sprint 07; 2.1 — 30/09/2026, as da Sprint 06; 2.0 — 15/09/2026, sprints semanais)
+**Versão:** 2.8 — 28/11/2026 · as histórias da Sprint 11 acadêmica, de documentação e organização, e uma nota sobre os critérios que são da Sprint 1 (2.7 — 25/11/2026, as histórias da Sprint 10 acadêmica, a Release Candidate, e o E9 e o total dos épicos com as da Sprint 09, que a 2.6 não somou; 2.6 — 26/10/2026, as histórias da Sprint 09 acadêmica, de testes e documentação; 2.5 — 22/10/2026, a H103, da interface refeita; 2.4 — 04/10/2026, a H102, do acesso remoto por rede privada; 2.3 — 02/10/2026, as histórias da Sprint 08 acadêmica; 2.2 — 01/10/2026, as da Sprint 07; 2.1 — 30/09/2026, as da Sprint 06; 2.0 — 15/09/2026, sprints semanais)
 
 ---
 
@@ -23,11 +23,13 @@ aproximadamente a meia sessão de trabalho de um integrante. Histórias de 13 po
 quebra durante o planejamento da sprint.
 
 **Velocidade planejada:** ~40 pontos por sprint **semanal** (5 integrantes × ~8 pontos). Referência de
-capacidade; será recalibrada ao fim da Sprint 3, com duas semanas de execução medidas.
+capacidade do planejamento. O plano previa recalibrá-la ao fim da Sprint 3, mas as histórias fecharam antes
+do calendário ([05 — Cronograma](05-cronograma.md), seção 3), e a recalibração não foi registrada.
 
-**Este backlog é vivo.** A versão de referência para execução são as *issues* do GitHub, organizadas no
-board do projeto. Esta tabela começou como o retrato aprovado na Sprint 1, e cada história que entrou depois
-veio com a nota da data e do porquê, no fim da seção 4.
+**Este backlog é vivo.** A versão de referência para execução são as *issues* do GitHub, organizadas por
+marcos e etiquetas ([06 — Equipe e processo](06-equipe-e-processo.md), seção 6). Esta tabela começou como o
+retrato aprovado na Sprint 1, e cada história que entrou depois veio com a nota da data e do porquê, depois da
+tabela da *Distribuição por sprint*.
 
 ---
 
@@ -43,8 +45,8 @@ veio com a nota da data e do porquê, no fim da seção 4.
 | **E6** | Otimização, paralelismo e GPU | 88 | 3–11, S07 |
 | **E7** | Central de comunicação | 26 | 12 |
 | **E8** | Assistente analítico | 21 | 12–13 |
-| **E9** | Qualidade, documentação e entrega | 108 | 2–13, S06, S08, pós-S08, S09, S10 |
-| | **Total** | **511** | |
+| **E9** | Qualidade, documentação e entrega | 137 | 2–13, S06, S08, pós-S08, S09, S10, S11 |
+| | **Total** | **540** | |
 
 ---
 
@@ -62,6 +64,12 @@ veio com a nota da data e do porquê, no fim da seção 4.
 | **H08** | Como equipe, quero um protótipo navegável das telas principais, para validar a interface antes de codificar. | **M** | 5 | 3 | Protótipo cobrindo painel, importação, campanha e aprovação; paleta, tipografia e cor por segmento definidas; **aprovado pela equipe antes de existir qualquer CSS** |
 | **H09** | Como desenvolvedor, quero o ambiente subindo com um comando, para eliminar divergência entre máquinas. | M | 5 | 2 | `docker compose up` sobe API, banco e interface a partir de um clone limpo |
 | **H10** | Como equipe, quero integração contínua no repositório, para não integrar código quebrado. | M | 2 | 2 | Fluxo executa análise estática e testes a cada Pull Request e bloqueia a mesclagem se falhar |
+
+> **Critérios que ficaram como foram aprovados.** Os números da H02, da H03 e da H05 são os da Sprint 1. Hoje
+> são 56 RF e 30 RNF ([02](02-requisitos.md)), 16 casos de uso detalhados ([03](03-casos-de-uso.md)) e 13
+> sprints semanais ([05](05-cronograma.md)). Da H06, o board parou na Sprint 1, e o acompanhamento é por
+> issues e marcos. Da H10, a integração contínua roda em cada Pull Request, mas a proteção da `main` não exige
+> que ela passe. As duas coisas estão em [06 — Equipe e processo](06-equipe-e-processo.md).
 
 ## E2 — Autenticação, perfis e auditoria
 
@@ -207,6 +215,11 @@ veio com a nota da data e do porquê, no fim da seção 4.
 | **H108** | Como banca e equipe, quero o banco de dados final descrito e conferido contra as migrações, para confiar que o documento é o banco. | M | 3 | S10 | O `docs/08` com as 20 tabelas, as cardinalidades da chave e a política de exclusão; `test_modelo_de_dados.py` com o `compare_metadata` e as contagens do catálogo; `scripts/descrever_banco.py`, que descreve o banco no ar |
 | **H109** | Como avaliador, quero um README com os nove itens do enunciado, para instalar e usar o sistema sem ajuda. | M | 3 | S10 | Os nove itens, na ordem do enunciado; a tabela de cada variável do `.env`; o que só a equipe usa no `docs/14`; nenhum comando de antes perdido; a validação por quem não o escreveu é a H72 |
 | **H110** | Como equipe, quero a versão 1.0.0-rc.1 marcada e verificada do zero, para entregar uma Release Candidate estável. | M | 5 | S10 | A tag e o Release no GitHub; a instalação do zero pelo README num clone novo (`scripts/instalar_do_zero.py`); a persistência; a Parte X do documento, lida das evidências |
+| **H111** | Como pessoa que não participou do desenvolvimento, quero um manual com as telas e o passo a passo de cada fluxo, para usar o sistema sem ajuda de quem o construiu. | M | 8 | S11 | RNF20; os itens do enunciado; capturas atuais, em que a imagem mostra o que a legenda diz; um teste na CI compara o manual com as telas, os perfis e as mensagens; alguém que não participou do desenvolvimento segue dois fluxos só com o manual, e o resultado é registrado |
+| **H112** | Como pessoa que vai manter o sistema, quero um manual técnico completo, da arquitetura à manutenção, para instalar, operar e continuar o desenvolvimento. | M | 5 | S11 | RNF07, RNF27; os itens do enunciado; as dependências com versão e licença, e nenhuma credencial; o backup e a restauração descritos são os que foram executados; um teste na CI compara o manual com as variáveis, os comandos e as versões |
+| **H113** | Como avaliador, quero que os documentos digam o que o sistema faz hoje, para confiar neles. | M | 5 | S11 | Cada contradição e cada trecho vencido corrigido, registrado como pendência ou descartado com o motivo; cada número conferido no código ou nas evidências; ADR com adendo, e não reescrita; links e âncoras válidos |
+| **H114** | Como equipe, quero o código revisado, sem sobras, e com os problemas corrigidos, para entregar uma versão final estável. | M | 8 | S11 | RNF09, RNF12, RNF18, RNF19, RNF25; cada defeito corrigido com a sua issue e o seu teste, e o que não foi corrigido, com o motivo; o código sem uso removido; a versão 1.0.0-rc.2 verificada por inteiro e instalada do zero; `docs/17-revisao-do-codigo.md` |
+| **H115** | Como avaliador, quero o repositório organizado e sem sobras, para entender, executar e avaliar o projeto. | S | 3 | S11 | RNF25; os direitos autorais e a orientação de segurança em arquivos próprios; o README com os manuais e as entregas em dia; os ramos já mesclados apagados, com a lista salva antes; os marcos concluídos fechados; o processo descrito como ele é |
 
 ---
 
@@ -236,9 +249,11 @@ Detalhamento e datas em [05 — Cronograma](05-cronograma.md).
 | **pós-S08** | Depois da Sprint 08 acadêmica — o acesso remoto por rede privada e a interface refeita | H102, H103 | 11 |
 | **S09** | Sprint 09 acadêmica — testes funcionais, de validação e de navegação, e a documentação atualizada | H104, H105, H106 | 11 |
 | **S10** | Sprint 10 acadêmica — a Release Candidate: a API documentada, o banco final, o README e a versão verificada do zero | H107, H108, H109, H110 | 16 |
-| | | **Total** | **511** |
+| **S11** | Sprint 11 acadêmica — os manuais, a documentação coerente, a revisão do código e o GitHub organizado | H111, H112, H113, H114, H115 | 29 |
+| | | **Total** | **540** |
 
-> A média é de **30,2 pontos por semana**, contra uma capacidade nominal de ~40. A folga é pequena, e a
+> Nas 12 sprints de construção, da 2 à 13, a média planejada é de **30,2 pontos por semana** (362 pontos),
+> contra uma capacidade nominal de ~40. A folga é pequena, e a
 > Sprint 13 está deliberadamente acima da média — ver a seção *A semana que não fecha* no cronograma.
 
 > **Replanejamento de 27/09/2026.** A H39 não entrou na Sprint 9 e passa para a 12. A H68 vai para a 13,
@@ -283,6 +298,12 @@ Detalhamento e datas em [05 — Cronograma](05-cronograma.md).
 > README, e a H110 marca a versão e a instala do zero. A Sprint 09 e a 10 saem no mesmo PDF. O escopo passa de
 > 495 para 511 pontos — e a tabela dos épicos, que na 2.6 tinha ficado com o E9 sem as histórias da Sprint 09,
 > volta a somar o que as histórias somam.
+
+> **Sprint 11 acadêmica, 28/11/2026.** O enunciado pede os dois manuais, a documentação final coerente com o
+> sistema, a revisão completa do código e o GitHub organizado. Nenhuma das cinco histórias traz funcionalidade
+> nova: a H114 corrige o que a revisão achou, cada defeito com a sua issue e o seu teste, e o que precisa de
+> regra ou traz risco vira pendência no marco da Sprint 13. Os pontos são uma proposta, que a equipe confirma
+> na revisão deste documento. Com eles, o escopo passa de 511 para 540 pontos.
 
 ## Primeiro corte, se o prazo apertar
 
