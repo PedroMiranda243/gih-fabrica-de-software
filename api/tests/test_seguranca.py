@@ -25,8 +25,10 @@ dela —, e não escrita rota a rota:
 from __future__ import annotations
 
 import ast
+import asyncio
 import csv
 import io
+import json
 from decimal import Decimal
 from pathlib import Path
 from urllib.parse import quote
@@ -37,7 +39,7 @@ from sqlalchemy import func, select
 
 from app.db import Sessao
 from app.main import app
-from app.modelos import Categoria, Parceiro, Perfil, Usuario
+from app.modelos import Auditoria, Categoria, Parceiro, Perfil, Usuario
 from app.planilha import numero, texto
 from tests.conftest import SENHA_PADRAO
 from tests.test_autorizacao import PERMISSOES, PUBLICO, concretizar, rotas_da_aplicacao
@@ -343,3 +345,99 @@ def test_a_senha_recusada_nao_fica_na_memoria(cliente, criar_usuario):
 
     vivas = [o for o in gc.get_objects() if isinstance(o, Credenciais)]
     assert len(vivas) <= 1, f"{len(vivas)} credenciais ainda na memória"
+
+
+# ========================================= o corpo lido antes da sessão (#340)
+IMPORTAR_ARQUIVO = "/api/importacoes/arquivo/previa"
+
+
+@pytest.mark.parametrize("tipo", [
+    "application/x-www-form-urlencoded",
+    "application/x-www-form-urlencoded; charset=utf-8",
+    "Application/X-WWW-Form-Urlencoded",
+])
+@pytest.mark.parametrize("caminho", [IMPORTAR_ARQUIVO, "/api/importacoes/arquivo", "/api/sessao"])
+def test_o_formulario_simples_e_recusado_sem_ler_o_corpo(caminho, tipo):
+    """Nenhuma rota usa este tipo, e o Starlette em uso não limita os campos dele.
+
+    A rota do arquivo lê o formulário antes de conferir a sessão: um pedido pequeno,
+    sem login, prendia a API por segundos. O teste chama a aplicação direto, para
+    provar que o corpo nem chega a ser lido.
+    """
+    enviadas = []
+
+    async def receber():
+        raise AssertionError("o corpo foi lido")
+
+    async def enviar(mensagem):
+        enviadas.append(mensagem)
+
+    asyncio.run(app(
+        {
+            "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1",
+            "method": "POST", "scheme": "http", "path": caminho, "raw_path": caminho.encode(),
+            "query_string": b"", "root_path": "", "client": ("127.0.0.1", 1),
+            "server": ("127.0.0.1", 8000),
+            "headers": [(b"host", b"localhost"), (b"content-type", tipo.encode())],
+        },
+        receber,
+        enviar,
+    ))
+
+    assert enviadas[0]["status"] == 415
+    assert (b"x-content-type-options", b"nosniff") in enviadas[0]["headers"]
+    assert "JSON" in json.loads(enviadas[1]["body"])["detail"]
+
+
+def test_a_rota_do_arquivo_continua_lendo_o_envio_de_arquivo(cliente):
+    """O tipo que a tela usa passa por esta conferência e chega até a da sessão."""
+    r = cliente.post(
+        IMPORTAR_ARQUIVO,
+        files={"arquivo": ("relatorio.csv", b"Parceiro;Faturamento;Pedidos\n", "text/csv")},
+        data={"periodo_inicio": "2026-11-16", "periodo_fim": "2026-11-22"},
+    )
+    assert r.status_code == 401
+
+
+@pytest.mark.parametrize("cabecalhos", [
+    b"X-A: " + b"a" * 100_000,
+    b"a: b\r\n" * 10_000,
+], ids=["um cabecalho enorme", "cabecalhos demais"])
+def test_a_parte_com_cabecalhos_sem_fim_e_recusada(cliente, cabecalhos):
+    """O leitor de formulários limita os cabeçalhos de cada parte.
+
+    O limite vem da versão da biblioteca. Na 0.0.20 ele não existia, e o tempo
+    crescia com o tamanho, sem login. Se a versão voltar atrás, este teste reprova.
+    """
+    r = cliente.post(
+        IMPORTAR_ARQUIVO,
+        content=b"--limite\r\n" + cabecalhos,
+        headers={"Content-Type": "multipart/form-data; boundary=limite"},
+    )
+    assert r.status_code == 400
+
+
+# ======================================== o caminho que vai para a trilha (#341)
+def test_a_trilha_guarda_o_caminho_pedido_e_nao_o_do_cabecalho(criar_usuario, autenticar):
+    """O `Host` vem de quem pede, e o Starlette em uso monta `request.url` com ele."""
+    criar_usuario(login="analista", perfil=Perfil.ANALISTA)
+    r = autenticar("analista").get("/api/usuarios", headers={"Host": "localhost/api/ajuda?x="})
+
+    assert r.status_code == 403
+    with Sessao() as s:
+        negado = s.scalars(select(Auditoria).where(Auditoria.acao == "ACESSO_NEGADO")).one()
+    assert negado.detalhes["caminho"] == "/api/usuarios"
+
+
+def test_nenhum_modulo_le_o_caminho_de_request_url():
+    """`request.url` usa o `Host`, que é de quem pede. O caminho está em `scope["path"]`."""
+    usos = [
+        f"{arquivo.relative_to(APP.parent).as_posix()}:{no.lineno}"
+        for arquivo in APP.rglob("*.py")
+        for no in ast.walk(ast.parse(arquivo.read_text(encoding="utf-8")))
+        if isinstance(no, ast.Attribute)
+        and no.attr in {"url", "base_url"}
+        and isinstance(no.value, ast.Name)
+        and no.value.id == "request"
+    ]
+    assert usos == []

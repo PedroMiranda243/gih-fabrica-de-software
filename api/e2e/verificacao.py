@@ -404,7 +404,7 @@ def item_ingestao(r: Relatorio, url: str, criados: dict[str, str], marca: str) -
         r.checar("importação sem período é recusada", sem_periodo.status_code == 422, "RN03")
         r.checar(
             "a recusa explica por que o período é obrigatório",
-            "RN03" in sem_periodo.text,
+            "linha do tempo" in sem_periodo.text,
         )
 
         previa = c.post("/api/importacoes/previa", json={**periodo, "texto": relatorio})

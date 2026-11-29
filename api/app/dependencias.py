@@ -94,7 +94,8 @@ def exigir(*perfis: Perfil):
                 Acao.ACESSO_NEGADO,
                 usuario_id=usuario.id,
                 detalhes={
-                    "caminho": request.url.path,
+                    # Não `request.url`: ele usa o `Host`, que vem de quem pede (#341).
+                    "caminho": request.scope["path"],
                     "metodo": request.method,
                     "perfil": str(usuario.perfil),
                 },

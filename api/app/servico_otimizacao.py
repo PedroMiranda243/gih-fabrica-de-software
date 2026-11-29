@@ -149,8 +149,8 @@ def bloqueio(s: Session) -> OtimizacaoRecusada | None:
     if servico_previsao.ultimo_concluido(s) is None:
         return OtimizacaoRecusada(
             "O modelo ainda não foi treinado.",
-            "O ganho de cada ação sai da previsão do parceiro (RN10). Treine o modelo na tela "
-            "Modelo e volte.",
+            "O ganho de cada ação sai da previsão do parceiro. Treine o modelo na tela Modelo "
+            "e volte.",
         )
     if s.scalar(select(func.count()).where(AcaoComercial.ativa.is_(True))) == 0:
         return OtimizacaoRecusada(
@@ -470,7 +470,7 @@ def texto_da_recusa(motivo: v.Inviabilidade, m: Montagem) -> tuple[str, str]:
             f"{nome} tem {_parceiros(motivo.disponivel)}, e a cota mínima exige "
             f"{_acoes(motivo.exigido)}: faltam {motivo.falta}.",
             f"Reduza a cota mínima de {nome}. Entra na campanha quem está ativo, tem previsão e "
-            "tem a categoria confirmada (RN11).",
+            "tem a categoria confirmada.",
         )
     if motivo.restricao == v.CAUDA_LONGA:
         return (
