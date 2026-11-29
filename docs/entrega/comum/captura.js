@@ -59,13 +59,13 @@ function quebrar(texto, recuo, largura = 94) {
 }
 
 // ------------------------------------------------------------ API, pelo Node
-async function sessaoAdmin() {
+async function sessaoDe(login, senha, quem) {
   const r = await fetch(`${API}/api/sessao`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ login: ADMIN, senha: SENHA_ADMIN }),
+    body: JSON.stringify({ login, senha }),
   });
-  if (r.status !== 201) throw new Error(`O administrador não autenticou (${r.status}).`);
+  if (r.status !== 201) throw new Error(`${quem} não autenticou (${r.status}).`);
   const cookie = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
   const pedir = (metodo, caminho, corpo) =>
     fetch(`${API}${caminho}`, {
@@ -80,6 +80,8 @@ async function sessaoAdmin() {
   return (metodo, caminho, corpo) =>
     pedir(metodo, caminho, corpo).catch(() => pedir(metodo, caminho, corpo));
 }
+
+const sessaoAdmin = () => sessaoDe(ADMIN, SENHA_ADMIN, 'O administrador');
 
 function python() {
   for (const p of [path.join(RAIZ_API, '.venv', 'Scripts', 'python.exe'),
@@ -224,11 +226,18 @@ async function calcularPlano(pagina, parametros = PARAMETROS) {
 /**
  * Roda a etapa pedida na linha de comando, com as três pessoas descartáveis, e
  * desfaz tudo no fim — mesmo se a etapa estourar.
- * @param {{visor?: object, qualidade?: number, destino?: string}} [opcoes] a janela, a
- *   qualidade do JPEG e a pasta que a mensagem do fim mostra. Sem elas, tudo sai como
- *   sempre saiu: a janela de `VISOR`, em PNG, na pasta da entrega
+ * @param {object} [opcoes] sem elas, tudo sai como sempre saiu: a janela de `VISOR`, em
+ *   PNG, na pasta da entrega
+ * @param {object} [opcoes.visor] a janela
+ * @param {number} [opcoes.qualidade] a qualidade do JPEG
+ * @param {string} [opcoes.destino] a pasta que a mensagem do fim mostra
+ * @param {string} [opcoes.sobrenome] o que vem depois do papel no nome das pessoas
+ * @param {(pessoas: object) => Promise<void>} [opcoes.depoisDaLimpeza] o que a limpeza não
+ *   alcança; roda antes de as pessoas serem desativadas
  */
-async function executar(etapas, saida, entrega, { visor = VISOR, qualidade, destino } = {}) {
+async function executar(etapas, saida, entrega, {
+  visor = VISOR, qualidade, destino, sobrenome = 'da Captura', depoisDaLimpeza,
+} = {}) {
   const etapa = process.argv[2];
   if (!etapas[etapa]) throw new Error(`Informe a etapa: ${Object.keys(etapas).join(', ')}.`);
   if (!SENHA_ADMIN) throw new Error('Informe GIH_ADMIN_SENHA — ver o cabeçalho de comum/captura.js.');
@@ -242,7 +251,7 @@ async function executar(etapas, saida, entrega, { visor = VISOR, qualidade, dest
     const login = `${marca}.${perfil.toLowerCase()}`;
     const senha = crypto.randomBytes(18).toString('base64url');
     const criado = await admin('POST', '/api/usuarios', {
-      login, nome: `${nomes[perfil]} da Captura`, senha, perfil,
+      login, nome: `${nomes[perfil]} ${sobrenome}`, senha, perfil,
     });
     if (criado.status !== 201) throw new Error(`Não criei o ${perfil} (${criado.status}).`);
     pessoas[perfil] = { login, senha, id: (await criado.json()).id };
@@ -279,8 +288,12 @@ async function executar(etapas, saida, entrega, { visor = VISOR, qualidade, dest
   } finally {
     await navegador.close();
     console.log(`\nlimpeza: ${limparExecucao(marca)}`);
-    for (const { id } of Object.values(pessoas)) {
-      await admin('PATCH', `/api/usuarios/${id}`, { ativo: false });
+    try {
+      if (depoisDaLimpeza) await depoisDaLimpeza(pessoas);
+    } finally {
+      for (const { id } of Object.values(pessoas)) {
+        await admin('PATCH', `/api/usuarios/${id}`, { ativo: false });
+      }
     }
     console.log('usuários da captura desativados');
   }
@@ -297,4 +310,6 @@ function principal(etapas, saida, entrega, opcoes) {
   });
 }
 
-module.exports = { WEB, PARAMETROS, VISOR, esperar, quebrar, ir, pelaApi, calcularPlano, principal };
+module.exports = {
+  WEB, PARAMETROS, VISOR, RAIZ_API, esperar, quebrar, ir, pelaApi, calcularPlano, python, sessaoDe, executar, principal,
+};
