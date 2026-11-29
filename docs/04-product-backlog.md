@@ -23,8 +23,8 @@ aproximadamente a meia sessão de trabalho de um integrante. Histórias de 13 po
 quebra durante o planejamento da sprint.
 
 **Velocidade planejada:** ~40 pontos por sprint **semanal** (5 integrantes × ~8 pontos). Referência de
-capacidade do planejamento. O plano previa recalibrá-la ao fim da Sprint 3, mas as histórias fecharam antes
-do calendário ([05 — Cronograma](05-cronograma.md), seção 3), e a recalibração não foi registrada.
+capacidade do planejamento. O plano previa recalibrá-la ao fim da Sprint 3; a velocidade real ficou muito
+acima dela ([05 — Cronograma](05-cronograma.md), seção 8).
 
 **Este backlog é vivo.** A versão de referência para execução são as *issues* do GitHub, organizadas por
 marcos e etiquetas ([06 — Equipe e processo](06-equipe-e-processo.md), seção 6). Esta tabela começou como o
