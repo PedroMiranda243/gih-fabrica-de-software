@@ -609,6 +609,11 @@ frente com alguma, a resposta já está aqui.
   resumo em `app/documentacao_api.py`, sem descrição ou sem exemplo do corpo — e o exemplo que o próprio
   esquema recusaria. Depois de mudar uma rota, `python scripts/exportar_api.py` gera de novo o
   `docs/api/openapi.json` e o `docs/13-api.md`; o mesmo teste reprova os dois quando ficam velhos.
+- **Os manuais acompanham o sistema.** O `test_manuais.py` compara os dois com o código. No do usuário, confere os
+  endereços, quem abre cada tela, os nomes do menu e as mensagens citadas. No técnico, as variáveis, o padrão
+  delas e o repasse pelo Compose, as dependências e as imagens com a versão, as tabelas, os comandos e os grupos
+  da API. Também confere os links de todos os documentos vivos. Mudou algum desses itens? Atualize o manual no
+  mesmo Pull Request. Se uma tela mudou de aparência, refaça a captura dela (`docs/14`, *As telas dos manuais*).
 
 - **A parte entregue do documento lê a cópia da entrega, nunca o arquivo vivo.** A Parte VI lia a medição das
   telas direto de `docs/medicoes/`, e na geração da Sprint 07 passou a dizer 26 telas onde o PDF entregue diz
@@ -637,6 +642,8 @@ frente com alguma, a resposta já está aqui.
 | Como se testa, e os casos executados pela tela | [`docs/12-plano-de-testes.md`](docs/12-plano-de-testes.md) |
 | Os números medidos, e como refazer cada medição | [`docs/medicoes/`](docs/medicoes/README.md) |
 | Desenvolver, testar, medir, administrar pelo terminal e gerar as entregas | [`docs/14-guia-de-operacao.md`](docs/14-guia-de-operacao.md) |
+| Usar o sistema, tela por tela | [`docs/15-manual-do-usuario.md`](docs/15-manual-do-usuario.md) |
+| Instalar, configurar, fazer backup e manter o sistema | [`docs/16-manual-tecnico.md`](docs/16-manual-tecnico.md) |
 | Ramos, commits, Pull Requests | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 **Este arquivo é vivo.** Decisão de arquitetura ou convenção nova entra aqui, no mesmo Pull Request que a

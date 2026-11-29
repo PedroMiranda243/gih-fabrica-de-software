@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.2 — 29/11/2026 · como conferir o PDF antes de entregar e como testar o gerador (1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
+**Versão:** 1.3 — 29/11/2026 · como refazer as telas dos manuais (1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -378,3 +378,24 @@ Em `--entregue` vai o último PDF enviado; em `--miniaturas`, a parte nova, em r
 **Mudou o conversor de Markdown** (`docs/entrega/comum/`)? Rode `npm ci` e `npm test` em `docs/entrega/`. Depois
 gere a última entrega antes e depois da mudança e compare os dois `.docx` por dentro: só o
 `docProps/core.xml`, que guarda a data, pode mudar.
+
+### As telas dos manuais
+
+O [Manual do Usuário](15-manual-do-usuario.md) usa as capturas de `docs/manual/telas/`. Quando uma tela mudar,
+refaça a etapa dela. O sistema precisa estar no ar com a GPU, o assistente e uma base de demonstração:
+
+```bash
+GIH_ADMIN_SENHA=... node docs/entrega/capturar_manual.js otimizacao
+```
+
+As etapas, nesta ordem, são `otimizacao`, `acesso`, `analise`, `comunicacao`, `administracao` e `importacao`. A
+primeira roda o benchmark, que precisa da placa livre. Por isso, ela vem antes das que usam o modelo de
+linguagem. A última importa uma semana nova.
+
+**Faça um backup antes** (veja o [Manual Técnico](16-manual-tecnico.md#backup-e-restauração)). O roteiro usa contas
+descartáveis, apaga o que gravou e compara as contagens da base antes e depois. Se sobrar alguma coisa, ele
+reprova. Só ficam os registros de segurança, como a auditoria, e as contas desativadas.
+
+**Depois, olhe cada imagem.** O roteiro confere se algumas partes da tela aparecem, mas não julga o resultado.
+Olhando as imagens, a equipe achou valores repetidos no eixo do gráfico (#336), códigos internos em mensagens
+(#337) e textos encobertos no gráfico (#338).
