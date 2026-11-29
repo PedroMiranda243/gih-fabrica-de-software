@@ -1,7 +1,7 @@
 # 07 — Arquitetura
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 2.4 — 26/10/2026, a versão do Node e as operações da API contadas (2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
+**Versão:** 2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura (2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
 
 > **O sistema como está, e as decisões que o trouxeram até aqui.** Este documento começou como a arquitetura
 > preliminar da Sprint 1. Cada decisão tomada na construção entrou como uma ADR, na seção 5, com a data e o
@@ -563,6 +563,25 @@ Acentuação e caixa são ignoradas. Colunas extras são ignoradas. O valor mone
 exceção: ponto sem vírgula, seguido de grupos de exatamente três dígitos, é milhar. Dinheiro tem no máximo dois
 dígitos de centavos, então `12.500` só pode ser doze mil e quinhentos; lido como decimal, ele gravava R$ 12,50
 em silêncio, e foi achado na campanha manual da Sprint 09 (#293).
+
+**Adendo de 28/11/2026 — o formato é conferido inteiro (#320, #321).** Até aqui, o leitor apagava o que não era
+dígito nem separador, e o resto virava número **sem aviso**: "10,00" pedidos eram 1.000, "12 mil" era 12,
+"1,23E+05" era 1,2305, e "(1.500,00)", o negativo da contabilidade, virava positivo. É a mesma classe da #293,
+e contraria "recuse e explique". A regra do último separador foi substituída por esta:
+
+| Em | Vale | Recusa a linha, com o motivo |
+|---|---|---|
+| Faturamento e pedidos | `12500`, milhar com ponto (`12.500`, `1.234.567`), casas decimais com vírgula ou com ponto, e o formato em inglês quando ele tem os dois separadores (`1,234.56`) | letras no meio, notação científica, parênteses, porcentagem, separadores fora de lugar, e **vírgula com exatamente três dígitos depois de até três** (`10,000`), que pode ser 10 ou 10.000: a recusa diz os dois sentidos |
+| Faturamento | `R$` antes e `reais` depois | qualquer outra palavra ou moeda, como em `12 mil` e `US$ 10` |
+| Pedidos | `pedidos` depois; casas decimais **só com zeros** (`10,00` e `10.00` são 10) | `12,5`: não existe meio pedido |
+
+A lista do que pode vir em volta do número é curta de propósito: com qualquer palavra aceita, "12 mil"
+voltaria a ser 12. O tratamento dos pedidos e dos casos ambíguos foi decidido pelo Pedro em 28/11.
+
+**Os limites do banco também valem na leitura:** nome de até 160 caracteres, faturamento de até
+R$ 9.999.999.999,99 e pedidos até 2.147.483.647. Antes, a prévia aceitava a linha e a gravação falhava inteira,
+com erro 500. Agora só a linha é recusada. Um teste compara os limites com os das colunas. Uma coluna maior que
+o limite do leitor de CSV do Python recusa a linha, ou o arquivo, se estiver no cabeçalho.
 
 **Consequências:**
 
