@@ -73,6 +73,8 @@ router = APIRouter(
 # O mesmo teto do ranking: página maior que isto é download disfarçado de
 # consulta, e para isso existe a exportação.
 TAMANHO_MAXIMO_PAGINA = 200
+# O tamanho do nome: um trecho maior que ele não acha ninguém (RNF15, #318).
+BUSCA_MAXIMA = 160
 
 ROTULO_STATUS = {
     StatusComercial.ATIVO: "Ativo",
@@ -222,7 +224,10 @@ def listar(
     s: Banco,
     busca: Annotated[
         str | None,
-        Query(description="Trecho do nome. Ignora maiúsculas e acentuação."),
+        Query(
+            max_length=BUSCA_MAXIMA,
+            description="Trecho do nome. Ignora maiúsculas e acentuação.",
+        ),
     ] = None,
     categoria_id: Annotated[int | None, Query()] = None,
     status_comercial: Annotated[StatusComercial | None, Query(alias="status")] = None,
@@ -291,7 +296,7 @@ def listar(
 @router.get("/exportacao.csv", response_class=StreamingResponse)
 def exportar(
     s: Banco,
-    busca: Annotated[str | None, Query()] = None,
+    busca: Annotated[str | None, Query(max_length=BUSCA_MAXIMA)] = None,
     categoria_id: Annotated[int | None, Query()] = None,
     status_comercial: Annotated[StatusComercial | None, Query(alias="status")] = None,
     ativo: Annotated[bool | None, Query()] = None,

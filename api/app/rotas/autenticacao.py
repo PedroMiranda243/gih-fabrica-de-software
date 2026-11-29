@@ -28,13 +28,22 @@ from app.sessoes import Motivo
 
 router = APIRouter(prefix="/api/sessao", tags=["autenticação"])
 
-# Resposta única para credencial inválida. O RNF11 exige que login inexistente e
-# senha errada sejam indistinguíveis — mesma mensagem, mesmo código. Duas
-# mensagens diferentes entregam a lista de logins válidos de graça.
-CREDENCIAL_INVALIDA = HTTPException(
-    status_code=status.HTTP_401_UNAUTHORIZED,
-    detail="Login ou senha inválidos.",
-)
+
+def credencial_invalida() -> HTTPException:
+    """Resposta única para credencial inválida.
+
+    O RNF11 exige que login inexistente e senha errada sejam indistinguíveis —
+    mesma mensagem, mesmo código. Duas mensagens diferentes entregam a lista de
+    logins válidos de graça.
+
+    A **resposta** é única, mas a exceção é nova a cada vez: compartilhada, ela
+    guardava na memória o pedido recusado, com a senha digitada (#310; ver
+    `dependencias.nao_autenticado`).
+    """
+    return HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Login ou senha inválidos.",
+    )
 
 
 def _gravar_cookie(resposta: Response, token: str) -> None:
@@ -124,7 +133,7 @@ def _recusar(login: str, origem: str, *, usuario_id: int | None) -> NoReturn:
         detalhes={"login": login},
         origem=origem,
     )
-    raise CREDENCIAL_INVALIDA
+    raise credencial_invalida()
 
 
 @router.delete("", status_code=status.HTTP_204_NO_CONTENT)

@@ -184,3 +184,11 @@ def test_falha_inesperada_responde_generico_com_correlacao(cliente, rota_que_fal
     registro = next(x for x in caplog.records if corpo["correlacao"] in x.getMessage())
     assert rota_que_falha in registro.getMessage()
     assert registro.exc_info and "detalhe interno" in str(registro.exc_info[1])
+
+
+def test_a_resposta_500_tambem_tem_nosniff(cliente, rota_que_falha):
+    """Ela é montada por fora da camada que põe o cabeçalho nas outras (RNF12, #318)."""
+    r = cliente.get(rota_que_falha)
+
+    assert r.status_code == 500
+    assert r.headers.get_list("x-content-type-options") == ["nosniff"]

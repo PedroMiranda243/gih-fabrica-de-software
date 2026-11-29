@@ -24,10 +24,19 @@ from app.config import config
 from app.db import sessao as transacao
 from app.modelos import Perfil, SessaoAcesso, Usuario
 
-NAO_AUTENTICADO = HTTPException(
-    status_code=status.HTTP_401_UNAUTHORIZED,
-    detail="Sessão inválida ou expirada.",
-)
+
+def nao_autenticado() -> HTTPException:
+    """O 401 de quem chega sem sessão válida — **uma exceção nova a cada vez**.
+
+    Uma constante do módulo, relançada, parece igual e não é: o Python pendura o
+    traceback na própria exceção, e a cada `raise` acrescenta os frames do
+    pedido, com as variáveis deles. Com a exceção compartilhada, a memória
+    crescia a cada 401 e guardava dados de todo pedido recusado (#310).
+    """
+    return HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Sessão inválida ou expirada.",
+    )
 
 
 def banco() -> Iterator[Session]:
@@ -45,7 +54,7 @@ def sessao_atual(
 ) -> SessaoAcesso:
     sessao = sessoes.validar(s, gih_sessao)
     if sessao is None:
-        raise NAO_AUTENTICADO
+        raise nao_autenticado()
     return sessao
 
 
@@ -62,7 +71,7 @@ def usuario_atual(sessao: SessaoAtual) -> Usuario:
     """
     usuario = sessao.usuario
     if usuario is None or not usuario.ativo:
-        raise NAO_AUTENTICADO
+        raise nao_autenticado()
     return usuario
 
 

@@ -111,9 +111,10 @@ def senha(monkeypatch):
 
 def test_cria_usuario_que_consegue_entrar(senha, cliente):
     """O teste que importa: o usuário criado passa do login."""
-    assert cli.criar_usuario(["--login", "pedro", "--nome", "Pedro", "--perfil", "GESTOR"]) == 0
+    argumentos = ["--login", "gestor.exemplo", "--nome", "Gestor Exemplo", "--perfil", "GESTOR"]
+    assert cli.criar_usuario(argumentos) == 0
 
-    r = cliente.post("/api/sessao", json={"login": "pedro", "senha": SENHA_BOA})
+    r = cliente.post("/api/sessao", json={"login": "gestor.exemplo", "senha": SENHA_BOA})
 
     assert r.status_code == 201
     assert r.json()["usuario"]["perfil"] == "GESTOR"
@@ -397,3 +398,59 @@ def test_popular_demonstracao_substitui_e_recria_o_administrador(
 def test_popular_demonstracao_recusa_historico_curto_para_o_treino(treinos):
     with pytest.raises(SystemExit):
         cli.popular_demonstracao(["--periodos", "4"])
+
+def test_redefinir_pelo_terminal_nao_aponta_a_dona_da_conta_como_autora(senha, criar_usuario):
+    """A trilha dizia que a própria pessoa tinha trocado a senha (#315)."""
+    conta = criar_usuario(login="investigada")
+
+    assert cli.redefinir_senha(["--login", "investigada"]) == 0
+
+    with Sessao() as s:
+        [registro] = s.scalars(select(Auditoria)).all()
+    assert registro.acao == "SENHA_REDEFINIDA"
+    assert registro.usuario_id is None
+    assert registro.origem == "cli"
+    assert registro.detalhes["alvo"] == conta
+    assert registro.detalhes["login"] == "investigada"
+
+
+def test_a_redefinicao_pelo_terminal_aparece_como_tal_na_auditoria(
+    senha, criar_usuario, autenticar, cliente
+):
+    criar_usuario(login="adm", perfil=Perfil.ADMINISTRADOR)
+    criar_usuario(login="investigada")
+    autenticar("investigada")
+    cli.redefinir_senha(["--login", "investigada"])
+    autenticar("adm")
+
+    r = cliente.get("/api/auditoria", params={"acao": "SENHA_REDEFINIDA"})
+
+    [registro] = r.json()["itens"]
+    assert registro["autor"] is None
+    assert registro["resumo"] == "investigada: 1 sessão(ões) encerrada(s), pelo terminal"
+
+
+def test_a_sessao_derrubada_guarda_um_motivo_conhecido(senha, criar_usuario, autenticar):
+    from app.sessoes import Motivo
+
+    criar_usuario(login="comprometido")
+    autenticar("comprometido")
+    cli.redefinir_senha(["--login", "comprometido"])
+
+    with Sessao() as s:
+        [motivo] = s.scalars(select(SessaoAcesso.motivo_revogacao)).all()
+    assert motivo == Motivo.SENHA_REDEFINIDA
+
+
+def test_dado_invalido_sai_em_portugues_e_sem_o_que_foi_digitado(senha, capsys):
+    """O texto do Pydantic vinha em inglês e repetia parte da senha longa demais (#318)."""
+    senha("segredo-digitado-" * 20)
+
+    assert cli.criar_usuario(["--login", "Com Espaco", "--nome", "X"]) == 1
+
+    saida = capsys.readouterr().err
+    assert "Recusado: login: " in saida
+    assert "Recusado: nome: " in saida
+    assert "Recusado: senha: " in saida
+    assert "segredo-digitado" not in saida and "Com Espaco" not in saida
+    assert "input_value" not in saida and "should" not in saida

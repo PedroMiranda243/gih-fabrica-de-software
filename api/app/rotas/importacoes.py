@@ -10,7 +10,7 @@ ninguém testaria.
 """
 from __future__ import annotations
 
-from datetime import date, datetime, time, timedelta
+from datetime import date
 from typing import Annotated
 
 from fastapi import (
@@ -29,7 +29,7 @@ from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from app import auditoria, servico_importacao
+from app import auditoria, servico_auditoria, servico_importacao
 from app.auditoria import Acao
 from app.config import config
 from app.dependencias import Banco, UsuarioAtual, exigir
@@ -348,11 +348,11 @@ def historico(
     if autor is not None:
         condicoes.append(Importacao.usuario_id == autor)
     if de is not None:
-        condicoes.append(Importacao.enviado_em >= _inicio_do_dia(de))
+        condicoes.append(Importacao.enviado_em >= servico_auditoria.inicio_do_dia(de))
     if ate is not None:
         # Fim do dia, não início — mesmo raciocínio da auditoria: quem filtra
         # "até 15/09" espera o dia 15 inteiro.
-        condicoes.append(Importacao.enviado_em < _inicio_do_dia(ate + timedelta(days=1)))
+        condicoes.append(Importacao.enviado_em < servico_auditoria.fim_do_dia(ate))
 
     total = s.scalar(select(func.count()).select_from(Importacao).where(*condicoes)) or 0
 
@@ -384,12 +384,3 @@ def historico(
         tamanho=tamanho,
     )
 
-
-def _inicio_do_dia(dia: date) -> datetime:
-    """Meia-noite daquele dia no fuso do servidor.
-
-    Mesma razão descrita em `rotas/auditoria.py`: comparar em UTC faz o filtro
-    "hoje" perder o que acabou de acontecer, porque às 23h em Brasília já é o
-    dia seguinte em Greenwich.
-    """
-    return datetime.combine(dia, time.min).astimezone()

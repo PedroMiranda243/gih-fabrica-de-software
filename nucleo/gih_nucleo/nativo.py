@@ -37,6 +37,11 @@ from gih_nucleo.serial import GERACOES, MUTACOES_POR_FILHO, PARTIDAS, POPULACAO,
 from gih_nucleo.viabilidade import Inviabilidade, Inviavel
 
 FORMATO = "GIH-NUCLEO 1"
+# `versao` responde em milissegundos, mais a fração de segundo de iniciar o driver da
+# placa. Passou disto, ele travou — e sem limite as telas que perguntam esperariam
+# para sempre (#317). O cálculo do plano não tem este limite: a folga de que a GPU
+# precisa tem de ser medida antes.
+TEMPO_DA_VERSAO_S = 10
 MODOS = ("serial", "openmp", "cuda")
 
 # Onde o `construir.bat` e o comando de Linux deixam o executável.
@@ -124,9 +129,19 @@ def _executavel(executavel: str | None) -> str:
 
 def capacidades(executavel: str | None = None) -> Capacidades:
     """Pergunta ao executável (`gih-nucleo versao`) quais modos ele tem."""
-    r = subprocess.run(
-        [_executavel(executavel), "versao"], capture_output=True, text=True, encoding="utf-8"
-    )
+    caminho = _executavel(executavel)
+    try:
+        r = subprocess.run(
+            [caminho, "versao"],
+            capture_output=True, text=True, encoding="utf-8", timeout=TEMPO_DA_VERSAO_S,
+        )
+    except subprocess.TimeoutExpired as erro:
+        raise NucleoFalhou(
+            f"O núcleo não respondeu à versão em {TEMPO_DA_VERSAO_S} s."
+        ) from erro
+    except OSError as erro:
+        # O caminho de `GIH_NUCLEO` não existe, ou não é um programa.
+        raise NucleoIndisponivel(f"O núcleo não pôde ser executado: {caminho}") from erro
     linhas = r.stdout.splitlines()
     if r.returncode != 0 or not linhas or linhas[0].strip() != FORMATO:
         resposta = r.stderr.strip() or r.stdout[:80]

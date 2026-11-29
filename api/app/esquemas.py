@@ -13,8 +13,16 @@ from __future__ import annotations
 import enum
 from datetime import date, datetime
 from decimal import Decimal
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 from app.config import config
 from app.modelos import (
@@ -42,8 +50,33 @@ LOGIN = Field(
 )
 
 
+class Entrada(BaseModel):
+    """A base de tudo o que o cliente manda no corpo do pedido.
+
+    O PostgreSQL não grava o caractere nulo (`\\u0000`) em texto. Sem esta
+    conferência, ele só era recusado na gravação, com erro 500 — inclusive no
+    login, que é público (#313). Aqui, a recusa diz qual é o campo.
+    """
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def sem_caractere_nulo(cls, valor):
+        if isinstance(valor, str) and "\x00" in valor:
+            raise ValueError("O texto tem um caractere que não é aceito. Digite de novo.")
+        return valor
+
+
+def _aparar(valor):
+    return valor.strip() if isinstance(valor, str) else valor
+
+
+# Sem os espaços das pontas, e **antes** de conferir o tamanho: depois dele, um nome
+# só de espaços passava pelo mínimo e era gravado vazio (#314).
+Aparado = BeforeValidator(_aparar)
+
+
 # --------------------------------------------------------------------- sessão
-class Credenciais(BaseModel):
+class Credenciais(Entrada):
     login: str = Field(min_length=1, max_length=60)
     senha: str = Field(min_length=1, max_length=SENHA_MAXIMA)
 
@@ -98,7 +131,7 @@ class SessaoResposta(BaseModel):
 
 
 # -------------------------------------------------------------------- usuários
-class _PerfilComParceiro(BaseModel):
+class _PerfilComParceiro(Entrada):
     """Regra compartilhada: só o perfil Parceiro se vincula a um parceiro.
 
     O banco já garante isso por CHECK, mas violar lá vira erro 500 genérico.
@@ -121,15 +154,10 @@ class _PerfilComParceiro(BaseModel):
 
 class NovoUsuario(_PerfilComParceiro):
     login: str = LOGIN
-    nome: str = Field(min_length=2, max_length=120)
+    nome: Annotated[str, Aparado] = Field(min_length=2, max_length=120)
     senha: str = Field(min_length=1, max_length=SENHA_MAXIMA)
     perfil: Perfil
     parceiro_id: int | None = None
-
-    @field_validator("nome")
-    @classmethod
-    def sem_espaco_sobrando(cls, v: str) -> str:
-        return v.strip()
 
 
 class EdicaoUsuario(_PerfilComParceiro):
@@ -140,7 +168,7 @@ class EdicaoUsuario(_PerfilComParceiro):
     e tem rota própria (RF54, H93). A troca da própria é a do RF07 (H19).
     """
 
-    nome: str | None = Field(default=None, min_length=2, max_length=120)
+    nome: Annotated[str | None, Aparado] = Field(default=None, min_length=2, max_length=120)
     perfil: Perfil | None = None
     parceiro_id: int | None = None
     ativo: bool | None = None
@@ -155,12 +183,12 @@ class EdicaoUsuario(_PerfilComParceiro):
         return self
 
 
-class TrocaSenha(BaseModel):
+class TrocaSenha(Entrada):
     senha_atual: str = Field(min_length=1, max_length=SENHA_MAXIMA)
     senha_nova: str = Field(min_length=1, max_length=SENHA_MAXIMA)
 
 
-class RedefinicaoSenha(BaseModel):
+class RedefinicaoSenha(Entrada):
     """A senha nova que o Administrador dá a outra conta (RF54). Sem a atual: ele não a sabe."""
 
     senha_nova: str = Field(min_length=1, max_length=SENHA_MAXIMA)
@@ -213,7 +241,7 @@ class PaginaAuditoria(BaseModel):
 
 
 # ------------------------------------------------------------------ importação
-class PedidoImportacao(BaseModel):
+class PedidoImportacao(Entrada):
     """Entrada da prévia e da gravação.
 
     `periodo_inicio` e `periodo_fim` são **obrigatórios e sem valor padrão**
@@ -327,13 +355,8 @@ class PaginaImportacoes(BaseModel):
 
 
 # ------------------------------------------------------- parceiros e categorias
-class NovaCategoria(BaseModel):
-    nome: str = Field(min_length=2, max_length=60)
-
-    @field_validator("nome")
-    @classmethod
-    def sem_espaco_sobrando(cls, v: str) -> str:
-        return v.strip()
+class NovaCategoria(Entrada):
+    nome: Annotated[str, Aparado] = Field(min_length=2, max_length=60)
 
 
 class CategoriaResposta(BaseModel):
@@ -350,7 +373,7 @@ class SugestaoCategoria(BaseModel):
     categoria: CategoriaResposta | None
 
 
-class NovoParceiro(BaseModel):
+class NovoParceiro(Entrada):
     """Cadastro de parceiro (RF14).
 
     **`origem_categoria` não entra aqui de propósito.** Quem cadastra pela API é
@@ -359,18 +382,13 @@ class NovoParceiro(BaseModel):
     uma classificação que ninguém confirmou, que é exatamente o que a RN05 impede.
     """
 
-    nome: str = Field(min_length=2, max_length=160)
+    nome: Annotated[str, Aparado] = Field(min_length=2, max_length=160)
     categoria_id: int | None = None
     status: StatusComercial = StatusComercial.ATIVO
-    contato: str | None = Field(default=None, max_length=120)
-
-    @field_validator("nome", "contato")
-    @classmethod
-    def sem_espaco_sobrando(cls, v: str | None) -> str | None:
-        return v.strip() if v else v
+    contato: Annotated[str | None, Aparado] = Field(default=None, max_length=120)
 
 
-class EdicaoParceiro(BaseModel):
+class EdicaoParceiro(Entrada):
     """Tudo opcional: o que não vier fica como está.
 
     `categoria_id` aceita nulo **explicitamente** para permitir desclassificar um
@@ -378,10 +396,10 @@ class EdicaoParceiro(BaseModel):
     ver `campos_informados` abaixo.
     """
 
-    nome: str | None = Field(default=None, min_length=2, max_length=160)
+    nome: Annotated[str | None, Aparado] = Field(default=None, min_length=2, max_length=160)
     categoria_id: int | None = None
     status: StatusComercial | None = None
-    contato: str | None = Field(default=None, max_length=120)
+    contato: Annotated[str | None, Aparado] = Field(default=None, max_length=120)
     ativo: bool | None = None
 
     @model_validator(mode="after")
@@ -744,7 +762,7 @@ class MobilidadeTopN(BaseModel):
     saidas: list[MovimentoTopN]
 
 
-class LimiaresSegmentacao(BaseModel):
+class LimiaresSegmentacao(Entrada):
     """Os limiares de RN01, configuráveis sem alterar código (RF21, H34).
 
     Os mínimos não são preciosismo: Top 0 não tem ninguém dentro, e tendência de
@@ -986,10 +1004,14 @@ def _fracao(descricao: str, obrigatoria: bool = True):
     )
 
 
-class AcaoComercialEntrada(BaseModel):
+# O nome da ação também perde os espaços repetidos no meio, na criação e na edição.
+SemSobra = BeforeValidator(lambda v: " ".join(v.split()) if isinstance(v, str) else v)
+
+
+class AcaoComercialEntrada(Entrada):
     """Uma ação do catálogo (RF29), com os dois efeitos da RN10."""
 
-    nome: str = Field(min_length=2, max_length=80)
+    nome: Annotated[str, SemSobra] = Field(min_length=2, max_length=80)
     custo_unitario: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
     efeito_crescimento: Decimal = _fracao(
         "Fração do faturamento previsto que a ação acrescenta. 0,14 é 14%."
@@ -999,16 +1021,11 @@ class AcaoComercialEntrada(BaseModel):
     )
     ativa: bool = True
 
-    @field_validator("nome")
-    @classmethod
-    def nome_sem_sobra(cls, valor: str) -> str:
-        return " ".join(valor.split())
 
-
-class AcaoComercialEdicao(BaseModel):
+class AcaoComercialEdicao(Entrada):
     """Só os campos enviados mudam."""
 
-    nome: str | None = Field(default=None, min_length=2, max_length=80)
+    nome: Annotated[str | None, SemSobra] = Field(default=None, min_length=2, max_length=80)
     custo_unitario: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
     efeito_crescimento: Decimal | None = _fracao("Fração, de 0 a 1.", obrigatoria=False)
     efeito_retencao: Decimal | None = _fracao("Fração, de 0 a 1.", obrigatoria=False)
@@ -1026,7 +1043,7 @@ class AcaoComercialResposta(BaseModel):
     ativa: bool
 
 
-class CotaCategoria(BaseModel):
+class CotaCategoria(Entrada):
     """Mínimo e máximo de ações para uma categoria, em fração do máximo de ações (RN11)."""
 
     categoria_id: int
@@ -1042,7 +1059,7 @@ class CotaCategoria(BaseModel):
         return self
 
 
-class ParametrosCampanha(BaseModel):
+class ParametrosCampanha(Entrada):
     """As restrições da campanha e o modo de execução (RF29, RF32, UC08 passos 2 a 4).
 
     As cotas são frações do **máximo de ações**, e viram contagem: o mínimo
@@ -1297,7 +1314,7 @@ class SituacaoColuna(enum.StrEnum):
     FALHOU = "FALHOU"  # o modo existia e falhou durante a medição (UC09-E1)
 
 
-class ParametrosBenchmark(BaseModel):
+class ParametrosBenchmark(Entrada):
     """O cenário do benchmark (UC09, passo 2): o tamanho do problema e as repetições."""
 
     parceiros: int = Field(ge=100, le=10000, description="Parceiros elegíveis do cenário (RF16).")
@@ -1435,7 +1452,7 @@ class TipoPublico(enum.StrEnum):
     SELECAO = "SELECAO"
 
 
-class PublicoMensagens(BaseModel):
+class PublicoMensagens(Entrada):
     """Para quem as mensagens vão (UC10, passo 1).
 
     - `FILTRO`: um segmento, uma categoria, ou os dois juntos;
@@ -1548,7 +1565,7 @@ class PaginaMensagens(BaseModel):
     tamanho: int
 
 
-class EdicaoMensagem(BaseModel):
+class EdicaoMensagem(Entrada):
     texto: str = Field(min_length=1, max_length=2000, description="O texto que o gestor deixou.")
 
     @field_validator("texto")
@@ -1559,13 +1576,13 @@ class EdicaoMensagem(BaseModel):
         return texto
 
 
-class RejeicaoMensagem(BaseModel):
+class RejeicaoMensagem(Entrada):
     motivo: str | None = Field(
         default=None, max_length=240, description="Por que a mensagem não serve (UC11-A2)."
     )
 
 
-class AprovacaoEmLote(BaseModel):
+class AprovacaoEmLote(Entrada):
     ids: list[int] = Field(min_length=1, max_length=200)
 
 
@@ -1646,7 +1663,7 @@ class SituacaoResposta(enum.StrEnum):
     INDISPONIVEL = "INDISPONIVEL"
 
 
-class PerguntaAssistente(BaseModel):
+class PerguntaAssistente(Entrada):
     texto: str = Field(min_length=1, max_length=config.tamanho_maximo_pergunta)
 
     @field_validator("texto")
