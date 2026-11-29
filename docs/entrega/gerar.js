@@ -35,6 +35,7 @@ const sprint07 = require('./secoes/sprint07');
 const sprint08 = require('./secoes/sprint08');
 const sprint09 = require('./secoes/sprint09');
 const sprint10 = require('./secoes/sprint10');
+const sprint11 = require('./secoes/sprint11');
 
 const GRUPO = '18';
 const PROJETO = 'GROWTH INTELLIGENCE HUB (GIH)';
@@ -43,9 +44,9 @@ const PROJETO = 'GROWTH INTELLIGENCE HUB (GIH)';
 // as anteriores e a atual, então acrescentar uma sprint é acrescentar um módulo
 // em `secoes/` e uma linha aqui.
 const SPRINT = {
-  numero: '10',
-  titulo: 'RELEASE CANDIDATE',
-  anteriores: 'Documento acumulado: inclui as Sprints 01 a 09',
+  numero: '11',
+  titulo: 'DOCUMENTAÇÃO E ORGANIZAÇÃO',
+  anteriores: 'Documento acumulado: inclui as Sprints 01 a 10',
 };
 const SAIDA = path.join(
   __dirname, '..', 'entregas', `GRUPO-${GRUPO}-GIH-SPRINT-${SPRINT.numero}.docx`,
@@ -59,6 +60,14 @@ const EQUIPE = [
   ['Pedro Miranda', '01607408'],
   ['Thiago José Falcão de Freitas', '01597267'],
 ];
+
+// Com nove itens, o sumário ganha uma página, e as partes já entregues mudam de lugar.
+const ITENS_DA_PARTE_XI = [
+  '1. Manual do Usuário', '2. Manual Técnico', '3. Documentação final', '4. Revisão do código',
+  '5. Organização do GitHub', '6. Correções e melhorias', '7. Repositório',
+  '8. Pendências e próximos passos',
+];
+if (ITENS_DA_PARTE_XI.length > 8) throw new Error('O sumário da Parte XI só comporta 8 itens.');
 
 function capa() {
   const c = [];
@@ -181,6 +190,9 @@ function sumario() {
     '9. Pendências e próximos passos',
   ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
 
+  c.push(p('PARTE XI — SPRINT 11 · DOCUMENTAÇÃO E ORGANIZAÇÃO', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
+  ITENS_DA_PARTE_XI.forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+
   c.push(espaco(300));
   c.push(rich([
     { t: 'Documentação completa e versionada em: ', s: 19, c: '5A6B7E' },
@@ -204,6 +216,7 @@ function main() {
     ...sprint08.montar(),
     ...sprint09.montar(),
     ...sprint10.montar(),
+    ...sprint11.montar(),
   ];
 
   const doc = new Document({
