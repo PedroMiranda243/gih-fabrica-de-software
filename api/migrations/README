@@ -1,1 +1,24 @@
-Generic single-database configuration.
+As migrações do banco (Alembic)
+
+A estrutura do banco vem só daqui. A API aplica as migrações sozinha a cada
+subida; não há script SQL para rodar à mão. As tabelas estão descritas em
+docs/08-modelo-de-dados.md.
+
+Para criar uma migração, com o ambiente de desenvolvimento pronto
+(docs/14-guia-de-operacao.md) e o banco no ar, de dentro de api/:
+
+    alembic revision --autogenerate -m "o que muda"
+    alembic upgrade head
+    alembic downgrade -1
+    alembic upgrade head
+
+Volte e aplique de novo, como acima: é assim que o erro da volta aparece.
+
+As regras da equipe:
+
+- Uma migração por Pull Request. Duas em paralelo conflitam na sequência.
+- Leia o arquivo gerado antes de aplicar: o autogenerate não vê tudo. Ele não
+  remove os tipos ENUM na volta, e é preciso escrever o DROP TYPE à mão.
+- Nunca mude uma migração que já está na main. Crie outra.
+- A migração, o modelo (app/modelos.py) e o docs/08 mudam no mesmo Pull
+  Request. O teste tests/test_modelo_de_dados.py compara os três.
