@@ -9,7 +9,7 @@ import { api, ErroDaApi } from "../api/cliente";
 import { useAcompanhar, useCarregar, useFiltros } from "../api/ganchos";
 import Confirmacao from "../componentes/Confirmacao";
 import { Ausente } from "../componentes/Dados";
-import { Carregando, ErroDaAcao, ErroDaTela, Nota, Sucesso, Vazio } from "../componentes/Estados";
+import { Carregando, ErroDaAcao, ErroDaTela, Nota, SemContato, Sucesso, Vazio } from "../componentes/Estados";
 import Icone from "../componentes/Icone";
 import Lacre from "../componentes/Lacre";
 import { CaixaDeTabela, Paginacao } from "../componentes/Lista";
@@ -46,7 +46,7 @@ export default function Modelo() {
   if (estado.carregando) return <Carregando rotulo="Carregando o modelo" linhas={8} />;
   if (estado.erro) return <ErroDaTela erro={estado.erro} />;
   const m = estado.dados;
-  const rodando = treino.atual?.situacao === "EM_ANDAMENTO" || (idEmAndamento !== null && !treino.atual);
+  const rodando = !treino.perdida && (treino.atual?.situacao === "EM_ANDAMENTO" || (idEmAndamento !== null && !treino.atual));
 
   async function treinar() {
     setDisparando(true);
@@ -198,8 +198,10 @@ export default function Modelo() {
             <p>
               <strong>Treinando{treino.atual ? ` a versão ${treino.atual.versao}` : ""}…</strong> Iniciado {treino.atual ? comoDataHora(treino.atual.iniciado_em) : "agora"}. A tela acompanha a cada 2 segundos.
             </p>
+            <SemContato erro={treino.erro} operacao="o treino" />
           </div>
         )}
+        {treino.perdida && <SemContato erro={treino.erro} operacao="o treino" papel="status" />}
         {resultado && resultado.situacao === "CONCLUIDO" && (
           <Sucesso foco>
             <p>{textoDoResultado(resultado)}</p>

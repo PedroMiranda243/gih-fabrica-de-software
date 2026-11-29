@@ -127,7 +127,10 @@ export function useAcompanhar(id, buscar, aoTerminar) {
   }, [id]);
 
   const desta = id !== null && id !== undefined && estado.id === id;
-  return { atual: desta ? estado.atual : null, erro: desta ? estado.erro : null };
+  const erro = desta ? estado.erro : null;
+  /* `perdida`: o servidor não conhece a operação. A consulta para, e a tela não pode
+     continuar dizendo que ela está em andamento (#324). */
+  return { atual: desta ? estado.atual : null, erro, perdida: erro?.status === 404 };
 }
 
 /** Espera a digitação parar antes de consultar. */

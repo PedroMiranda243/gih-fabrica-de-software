@@ -74,3 +74,40 @@ describe("o cliente da API", () => {
     expect(ouvinte).not.toHaveBeenCalled();
   });
 });
+
+/* Um sucesso que não se lê virava `null`, e a tela quebrava ao usá-lo (#325). */
+describe("a resposta que não é JSON", () => {
+  const responder = (corpo, status) => vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(corpo, { status }));
+
+  it.each([
+    ["<!doctype html><title>outra página</title>", 200],
+    ["", 200],
+    ["{\"cortado", 201],
+  ])("no sucesso, é erro, e não dado vazio: %j (%i)", async (corpo, status) => {
+    responder(corpo, status);
+    const erro = await api.get("/api/parceiros").catch((e) => e);
+    expect(erro).toBeInstanceOf(ErroDaApi);
+    expect(erro.status).toBe(status);
+    expect(erro.message).toMatch(/num formato que esta tela não lê/);
+  });
+
+  it("no erro, continua valendo o código da resposta", async () => {
+    responder("<h1>502 Bad Gateway</h1>", 502);
+    const erro = await api.get("/api/parceiros").catch((e) => e);
+    expect(erro.status).toBe(502);
+    expect(erro.message).toMatch(/código 502/);
+  });
+
+  it("o 204 continua sendo sucesso sem corpo, e o `null` do JSON é um dado", async () => {
+    responder(null, 204);
+    expect(await api.delete("/api/sessao")).toBeNull();
+    responder("null", 200);
+    expect(await api.get("/api/parceiros")).toBeNull();
+  });
+
+  it("a leitura cancelada continua sendo cancelamento, e não erro da API", async () => {
+    const cancelada = Object.assign(new Error("cancelada"), { name: "AbortError" });
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({ status: 200, ok: true, json: () => Promise.reject(cancelada) });
+    expect(await api.get("/api/parceiros").catch((e) => e)).toBe(cancelada);
+  });
+});

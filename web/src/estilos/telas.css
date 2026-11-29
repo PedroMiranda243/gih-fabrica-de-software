@@ -1936,6 +1936,13 @@
   background: var(--chao);
 }
 
+/* A tela que quebrou é erro, e erro é vermelho; "Sem acesso" e "Página não
+   encontrada" não são, e continuam neutras (docs/09). */
+.aviso-pagina__icone--erro {
+  background: var(--erro-fundo);
+  color: var(--erro);
+}
+
 .aviso-pagina__titulo {
   font-size: var(--t-24);
   font-weight: 750;

@@ -12,16 +12,19 @@ import "./estilos/impressao.css";
 
 import { ProvedorDeSessao } from "./api/sessao";
 import App from "./App";
+import LimiteDeErro from "./componentes/LimiteDeErro";
 import { aplicarTemaInicial } from "./tema";
 
 aplicarTemaInicial();
 
 createRoot(document.getElementById("raiz")).render(
   <StrictMode>
-    <BrowserRouter>
-      <ProvedorDeSessao>
-        <App />
-      </ProvedorDeSessao>
-    </BrowserRouter>
+    <LimiteDeErro inteira>
+      <BrowserRouter>
+        <ProvedorDeSessao>
+          <App />
+        </ProvedorDeSessao>
+      </BrowserRouter>
+    </LimiteDeErro>
   </StrictMode>,
 );

@@ -14,6 +14,7 @@ import { ROTULO_PERFIL } from "../formato";
 import { grupoDe, itemAtivo, MENU } from "../navegacao/telas";
 import { useTema } from "../tema";
 import Icone from "./Icone";
+import LimiteDeErro from "./LimiteDeErro";
 import Marca from "./Marca";
 import { ContextoTitulo } from "./Titulo";
 
@@ -175,7 +176,9 @@ export default function Casca() {
             </div>
           </header>
           <main id="conteudo" className="conteudo" tabIndex={-1}>
-            <Outlet />
+            <LimiteDeErro chave={pathname}>
+              <Outlet />
+            </LimiteDeErro>
           </main>
         </div>
       </div>
