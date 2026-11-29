@@ -273,7 +273,7 @@ def reprocessar(
     return distribuicao
 
 
-def reprocessar_desde(s: Session, periodo_id: int, limiares: Limiares | None = None) -> int:
+def reprocessar_desde(s: Session, periodo_id: int) -> int:
     """Reprocessa o período e **todos os posteriores**, devolvendo quantos foram.
 
     Importar um período antigo muda o histórico de todos os que vieram depois:
@@ -281,7 +281,7 @@ def reprocessar_desde(s: Session, periodo_id: int, limiares: Limiares | None = N
     seguida. Recalcular só o período importado deixaria o painel mostrando
     classificação de um histórico que não existe mais — e, pior, sem avisar.
     """
-    limiares = limiares or limiares_vigentes(s)
+    limiares = limiares_vigentes(s)
     base = s.get(Periodo, periodo_id)
     if base is None:
         raise ValueError(f"Período {periodo_id} não existe.")

@@ -1,7 +1,7 @@
 # 13 — Referência da API
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão da API:** 1.0.0-rc.1 · **Gerado por** `scripts/exportar_api.py` — não edite à mão
+**Versão da API:** 1.0.0-rc.2 · **Gerado por** `scripts/exportar_api.py` — não edite à mão
 
 > **Este documento sai da própria API.** O `app.openapi()` — o mesmo documento do Swagger, em
 > `/api/docs` com o sistema no ar — é exportado para `docs/api/openapi.json` e convertido aqui,

@@ -31,9 +31,6 @@ from sqlalchemy.orm import Session
 
 from app.modelos import EstadoMensagem, Mensagem, Usuario
 
-# O tamanho da aprovação em lote: uma tela cheia de mensagens de um segmento.
-MAXIMO_EM_LOTE = 200
-
 
 class DecisaoRecusada(Exception):
     """A mensagem não pode ser decidida: não existe, ou já foi decidida por alguém."""

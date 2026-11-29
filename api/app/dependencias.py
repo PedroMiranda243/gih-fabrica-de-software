@@ -6,8 +6,8 @@ de acesso. Por isso a checagem de perfil mora aqui, como dependência declarada
 na rota — e não espalhada em `if` dentro de cada função, onde esquecer um é
 silencioso.
 
-A cobertura sistemática disso — cada endpoint contra cada perfil — é a H17, na
-Sprint 5. O que existe aqui é o mecanismo que ela vai exercitar.
+A cobertura sistemática disso — cada endpoint contra cada perfil — está em
+`tests/test_autorizacao.py` (H17).
 """
 from __future__ import annotations
 

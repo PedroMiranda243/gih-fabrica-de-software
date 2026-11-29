@@ -31,7 +31,7 @@ def restricao_violada(erro: IntegrityError) -> str | None:
 
 
 class Base(DeclarativeBase):
-    """Base das entidades. O modelo de dados entra na história H07."""
+    """Base das entidades, que estão em `app/modelos.py`."""
 
 
 @contextmanager

@@ -5,7 +5,7 @@ palavra inteira, sem acento e sem caixa; sugere só quando o nome aponta para
 **exatamente uma** categoria, e só se ela existe e está ativa.
 
 **Determinística, e não por modelo de linguagem.** Classificar é decisão do
-código (regra 2.3), e o assistente só existe na Sprint 13. Uma tabela de
+código (regra 2.3), e não pode depender de o modelo estar no ar. Uma tabela de
 palavras erra de um jeito que dá para ler e corrigir; um modelo erraria de um
 jeito que ninguém consegue explicar ao gestor.
 

@@ -12,7 +12,6 @@ from __future__ import annotations
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
-from fastapi.exceptions import RequestValidationError
 from fastapi.responses import StreamingResponse
 from sqlalchemy import func, literal, nullslast, or_, select
 from sqlalchemy.exc import IntegrityError
@@ -30,6 +29,7 @@ from app.auditoria import Acao
 from app.calculos import ticket_medio, variacao_percentual
 from app.dependencias import Banco, UsuarioAtual, exigir
 from app.desempenho import ROTULO_SEGMENTO, com_desempenho, recorte
+from app.erros import erro_do_campo
 from app.esquemas import (
     CampanhaDoParceiro,
     DesempenhoParceiro,
@@ -661,21 +661,14 @@ def _violou_o_nome(erro: IntegrityError) -> bool:
 def _categoria_existe(s: Session, categoria_id: int | None) -> None:
     """Categoria inexistente é erro **do campo**, e sai como os outros erros de campo.
 
-    Levantar `RequestValidationError`, em vez de montar a resposta aqui, faz a
-    mensagem passar pelo mesmo tradutor de `app/erros.py` que todo 422 usa: a
-    tela recebe o formato de sempre e marca o campo certo.
+    Passa pelo mesmo tradutor de `app/erros.py` que todo 422 usa: a tela recebe
+    o formato de sempre e marca o campo certo.
     """
     if categoria_id is not None and s.get(Categoria, categoria_id) is None:
-        raise RequestValidationError(
-            [
-                {
-                    "type": "value_error",
-                    "loc": ("body", "categoria_id"),
-                    "msg": "Value error, Categoria não encontrada. "
-                    "Escolha uma da lista ou deixe o parceiro sem categoria.",
-                    "input": categoria_id,
-                }
-            ]
+        raise erro_do_campo(
+            "categoria_id",
+            "Categoria não encontrada. Escolha uma da lista ou deixe o parceiro sem categoria.",
+            categoria_id,
         )
 
 

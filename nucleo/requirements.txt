@@ -1,4 +1,5 @@
-# Núcleo computacional — dependências do spike e do otimizador.
+# Dependências do spike de GPU (`nucleo/spike/`). O pacote do otimizador não tem
+# nenhuma (ADR-011).
 # Licença anotada por exigência da regra 2.8 do CLAUDE.md.
 
 numpy==2.4.6                # BSD-3-Clause

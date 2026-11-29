@@ -1,7 +1,8 @@
 """Aplicação FastAPI do Growth Intelligence Hub.
 
-`/api/health` e a abertura de sessão são os únicos pontos públicos. Todo o
-resto exige sessão válida, e a autorização por perfil é verificada no servidor
+São públicos: `/api/health`, a abertura de sessão e a documentação da API
+(`/api/docs`, `/api/redoc` e `/api/openapi.json`), que a borda do acesso remoto
+bloqueia. Todo o resto exige sessão válida, e a autorização por perfil é verificada no servidor
 a cada requisição (RF05, RNF14) — ver `app/dependencias.py`.
 """
 import logging

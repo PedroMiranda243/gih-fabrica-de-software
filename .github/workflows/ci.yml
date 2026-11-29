@@ -23,7 +23,7 @@ jobs:
 
       - name: Nenhum arquivo de dados versionado
         run: |
-          if git ls-files | grep -Ei '\.(csv|xlsx|xls)$' | grep -v '^scripts/exemplos/'; then
+          if git ls-files | grep -Ei '\.(csv|xlsx|xls)$'; then
             echo "::error::Arquivo de dados versionado. Toda massa de demonstração é gerada por scripts/gerar_dados_sinteticos.py."
             exit 1
           fi
@@ -73,13 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verificar se o módulo já existe
-        id: existe
-        run: |
-          if [ -d api ]; then echo "pronto=sim" >> "$GITHUB_OUTPUT"; else echo "pronto=nao" >> "$GITHUB_OUTPUT"; fi
-
       - uses: actions/setup-python@v5
-        if: steps.existe.outputs.pronto == 'sim'
         with:
           python-version: '3.11'
           cache: pip
@@ -91,29 +85,30 @@ jobs:
       # plano com o do otimizador (ADR-011): sem eles, os testes da previsão e
       # da campanha não teriam o que chamar.
       - name: Instalar dependências
-        if: steps.existe.outputs.pronto == 'sim'
         run: |
           python -m pip install --upgrade pip
           pip install -r api/requirements-dev.txt -r modelo/requirements.txt
           pip install --no-deps ./modelo ./nucleo
 
       - name: Análise estática
-        if: steps.existe.outputs.pronto == 'sim'
         working-directory: api
         run: ruff check .
+
+      # Nos scripts, só o que é erro: nome que não existe, import sem uso. Eles não
+      # seguem o limite de linha da API.
+      - name: Análise estática dos scripts
+        run: ruff check --isolated --select F scripts
 
       # O CPU paralelo da campanha é o executável em C++ (H55, ADR-012). Sem
       # ele, o teste que compara o plano do CPU paralelo com o do serial pela
       # API pularia — aqui, reprova (GIH_NUCLEO_OBRIGATORIO).
       - name: Compilar o núcleo em C++
-        if: steps.existe.outputs.pronto == 'sim'
         working-directory: nucleo
         run: |
           mkdir -p bin
           g++ -O2 -fopenmp -std=c++17 cpp/*.cpp -o bin/gih-nucleo
 
       - name: Testes
-        if: steps.existe.outputs.pronto == 'sim'
         working-directory: api
         env:
           # O conftest cria um banco `<nome>_teste` separado a partir desta URL
@@ -136,16 +131,11 @@ jobs:
       # A primeira versão rodava, e o trabalho da API foi de 1m30 para 3m12 —
       # o dobro de CI para conferir um número que já estava medido.
       - name: Cobertura do núcleo de regras
-        if: steps.existe.outputs.pronto == 'sim'
         working-directory: api
         run: >-
           coverage report
           --include=app/servico_segmentacao.py,app/ranking.py,app/rotas/painel.py,app/calculos.py,app/servico_previsao.py,app/servico_otimizacao.py,app/servico_benchmark.py,app/guarda_numerica.py,app/servico_mensagens.py,app/servico_aprovacao.py,app/assistente/*.py
           --fail-under=70
-
-      - name: Módulo ainda não criado
-        if: steps.existe.outputs.pronto == 'nao'
-        run: echo "Diretório api/ ainda não existe — previsto para a Sprint 3 (história H09)."
 
   modelo:
     name: Modelo preditivo (Python)
@@ -232,13 +222,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verificar se o módulo já existe
-        id: existe
-        run: |
-          if [ -f web/package.json ]; then echo "pronto=sim" >> "$GITHUB_OUTPUT"; else echo "pronto=nao" >> "$GITHUB_OUTPUT"; fi
-
       - uses: actions/setup-node@v4
-        if: steps.existe.outputs.pronto == 'sim'
         with:
           # 22, e não 20: o Node 20 saiu de suporte em abril de 2026, e a cadeia de
           # teste da interface (jsdom, vitest) exige 22. É também o runtime do
@@ -246,14 +230,9 @@ jobs:
           node-version: '22'
 
       - name: Instalar, verificar e testar
-        if: steps.existe.outputs.pronto == 'sim'
         working-directory: web
         run: |
           npm ci
           npm run lint --if-present
           npm run test --if-present
           npm run build
-
-      - name: Módulo ainda não criado
-        if: steps.existe.outputs.pronto == 'nao'
-        run: echo "Diretório web/ ainda não existe — previsto para a Sprint 3 (história H09)."

@@ -63,7 +63,7 @@ def criar_admin() -> int:
 
     **Não há senha padrão.** O repositório é público (regra 2.1), e um
     `admin/admin` no código seria uma porta aberta em qualquer implantação que
-    esquecesse de trocá-la. Sem `GIH_ADMIN_SENHA` no ambiente, sorteia uma e
+    esquecesse de trocá-la. Sem `ADMIN_SENHA` no ambiente, sorteia uma e
     imprime — quem sobe o sistema lê no log e troca no primeiro acesso.
     """
     s = Sessao()
@@ -293,9 +293,8 @@ def reprocessar_segmentos(argumentos: list[str]) -> int:
 def configurar_segmentacao(argumentos: list[str]) -> int:
     """Lê ou altera os limiares da segmentação pelo terminal (RF21, H34).
 
-    Existe porque **não há tela de administração**: sem ele, mudar um limiar
-    exigiria montar a requisição à mão contra a API. Sem argumento nenhum, só
-    mostra o que está em vigor.
+    O Administrador faz o mesmo na tela Configuração; este é o caminho de quem
+    está no terminal. Sem argumento nenhum, só mostra o que está em vigor.
 
     Valida pelo **mesmo** esquema da API, `LimiaresSegmentacao`, em vez de
     repetir os limites aqui, onde eles divergiriam na primeira mudança.

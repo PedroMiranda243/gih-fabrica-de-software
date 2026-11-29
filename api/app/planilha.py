@@ -71,7 +71,7 @@ def gerar(cabecalho: Sequence[str], consulta, linha: Callable[[object], Sequence
         return conteudo
 
     escritor.writerow(cabecalho)
-    yield "﻿" + despejar()
+    yield "\ufeff" + despejar()
 
     s = Sessao()
     try:
