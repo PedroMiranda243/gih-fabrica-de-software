@@ -14,7 +14,7 @@ import { Carregando, ErroDaTela, Sucesso, Vazio } from "../componentes/Estados";
 import Icone from "../componentes/Icone";
 import { CaixaDeTabela, ColunaOrdenavel, Paginacao } from "../componentes/Lista";
 import { useTitulo } from "../componentes/Titulo";
-import { comoDinheiro, comoInteiro, comoPeriodo, ORDEM_SEGMENTOS, ROTULO_SEGMENTO, ROTULO_STATUS } from "../formato";
+import { categoriaSugerida, comoDinheiro, comoInteiro, comoPeriodo, ORDEM_SEGMENTOS, ROTULO_SEGMENTO, ROTULO_STATUS } from "../formato";
 
 const TAMANHO = 25;
 const CHAVES = ["busca", "categoria_id", "segmento", "status", "ativo"];
@@ -126,7 +126,7 @@ export default function Parceiros() {
                         {p.categoria ? (
                           <span className="categoria">
                             {p.categoria.nome}
-                            {p.origem_categoria === "SUGERIDA_IA" && (
+                            {categoriaSugerida(p) && (
                               <span className="selo-texto selo-texto--sugerida" title="Sugerida pelo nome, ainda não confirmada">
                                 sugerida<span className="sr-only">: pelo nome, ainda não confirmada</span>
                               </span>

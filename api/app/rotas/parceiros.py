@@ -555,6 +555,7 @@ def editar(
         "nome": parceiro.nome,
         "categoria_id": parceiro.categoria_id,
         "categoria": categoria.nome if categoria else None,
+        "origem_categoria": parceiro.origem_categoria,
         "status": str(parceiro.status),
         "contato": parceiro.contato,
         "ativo": parceiro.ativo,
@@ -735,7 +736,11 @@ def _auditar_edicao(
     """
     alvo = {"alvo": parceiro.id, "nome": parceiro.nome}
 
-    if parceiro.categoria_id != anterior["categoria_id"]:
+    # Confirmar a sugestão não troca a categoria, mas muda as cotas e os públicos
+    # em que o parceiro conta (RN05, RN11): também é mudança, e fica registrada (#330).
+    trocou = parceiro.categoria_id != anterior["categoria_id"]
+    confirmou = not trocou and parceiro.origem_categoria != anterior["origem_categoria"]
+    if trocou or confirmou:
         nova = s.get(Categoria, parceiro.categoria_id) if parceiro.categoria_id else None
         auditoria.registrar(
             Acao.PARCEIRO_CLASSIFICADO,
@@ -746,6 +751,7 @@ def _auditar_edicao(
                 "para": parceiro.categoria_id,
                 "de_nome": anterior["categoria"],
                 "para_nome": nova.nome if nova else None,
+                **({"confirmada": True} if confirmou else {}),
             },
             origem=origem,
         )
