@@ -50,6 +50,21 @@ export function comoDinheiroCurto(valor, passo) {
   return decimal(casasDoPasso(passo, 1)).format(n);
 }
 
+/**
+ * O valor escrito ao lado de um ponto do gráfico, com três algarismos: "1,84 mi",
+ * "79,4 mil", "3,48 mil". O ponto não é uma marca redonda: com as casas do eixo,
+ * 1.150 e 1.220 saíam os dois como "1,2 mil" (#336).
+ */
+export function comoDinheiroDoPonto(valor) {
+  const n = numero(valor);
+  if (Number.isNaN(n)) return TRACO;
+  const tresAlgarismos = (v) => decimal(Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2).format(v);
+  const abs = Math.abs(n);
+  if (abs >= 1e6) return `${tresAlgarismos(n / 1e6)} mi`;
+  if (abs >= 1e3) return `${tresAlgarismos(n / 1e3)} mil`;
+  return inteiro.format(Math.round(n));
+}
+
 export function comoInteiro(valor) {
   const n = numero(valor);
   return Number.isNaN(n) ? TRACO : inteiro.format(n);

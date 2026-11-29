@@ -6,13 +6,13 @@
  */
 import { useId, useMemo, useState } from "react";
 
-import { comoData, comoDiaMes, comoDinheiro, comoDinheiroCurto, comoInteiro, comoPeriodo } from "../formato";
+import { comoData, comoDiaMes, comoDinheiro, comoDinheiroCurto, comoDinheiroDoPonto, comoInteiro, comoPeriodo } from "../formato";
 import { escalaLinear, marcas } from "./escala";
 import { useLargura } from "./useLargura";
 
 const MARGEM = { topo: 28, direita: 28, base: 34, esquerda: 64 };
 
-export default function GraficoSerie({ pontos, altura = 280, estimativa = null, rotulo, campo = "faturamento", formatoEixo = comoDinheiroCurto, formatoValor = comoDinheiro, destacarUltimo = true }) {
+export default function GraficoSerie({ pontos, altura = 280, estimativa = null, rotulo, campo = "faturamento", formatoEixo = comoDinheiroCurto, formatoPonto = comoDinheiroDoPonto, formatoValor = comoDinheiro, destacarUltimo = true }) {
   const [ref, largura] = useLargura();
   const [foco, setFoco] = useState(null);
   const idDesc = useId();
@@ -28,11 +28,17 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
   // A folga não leva o eixo abaixo de zero: faturamento não é negativo (#331).
   const piso = minV < 0 ? minV - folga : Math.max(0, minV - folga);
   const ticks = marcas(piso, maxV + folga, 4);
-  // A distância entre as marcas decide as casas do texto, no eixo e nos valores ao lado dos pontos (#336).
+  // A distância entre as marcas decide as casas do texto: sem isso, ele se repete (#336).
   const textoDoEixo = (v) => formatoEixo(v, ticks[1] - ticks[0]);
   const y = escalaLinear([ticks[0], ticks[ticks.length - 1]], [altura - MARGEM.base, MARGEM.topo]);
   const passo = (largura - MARGEM.esquerda - MARGEM.direita) / Math.max(n - 1, 1);
   const x = (i) => MARGEM.esquerda + i * passo;
+  /* A faixa da lacuna não sai da área do desenho: na primeira semana, ela cobria o texto do eixo (#338). */
+  const faixaDaLacuna = (i) => {
+    const inicio = Math.max(MARGEM.esquerda, x(i) - passo / 2 + 4);
+    const fim = Math.min(largura - MARGEM.direita, x(i) + passo / 2 - 4);
+    return { x: inicio, width: Math.max(fim - inicio, 4) };
+  };
 
   /* Trechos contínuos: a lacuna quebra a linha. */
   const trechos = [];
@@ -102,7 +108,7 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
           )}
         </g>
         {dados.map((d, i) =>
-          d.v === null ? <rect key={`l${i}`} className="grafico__lacuna" x={x(i) - passo / 2 + 4} y={MARGEM.topo} width={Math.max(passo - 8, 4)} height={altura - MARGEM.topo - MARGEM.base} /> : null,
+          d.v === null ? <rect key={`l${i}`} className="grafico__lacuna" {...faixaDaLacuna(i)} y={MARGEM.topo} height={altura - MARGEM.topo - MARGEM.base} /> : null,
         )}
         {trechos.map((t, i) =>
           t.length > 1 ? <polygon key={`a${i}`} className="grafico__area" points={[...t, [t[t.length - 1][0], altura - MARGEM.base], [t[0][0], altura - MARGEM.base]].map((p) => p.join(",")).join(" ")} /> : null,
@@ -122,12 +128,12 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
         {estimativa && <circle className="grafico__estacao-est" cx={xEst} cy={yEst} r={7} />}
         {ultimo && destacarUltimo && (
           <text className="grafico__valor-atual" x={x(ultimoIdx) - (estimativa ? 0 : 14)} y={dados[ultimoIdx - 1]?.v != null && dados[ultimoIdx - 1].v > ultimo.v ? Math.min(y(ultimo.v) + 28, altura - MARGEM.base - 6) : y(ultimo.v) - 16} textAnchor={estimativa ? "middle" : "end"}>
-            {textoDoEixo(ultimo.v)}
+            {formatoPonto(ultimo.v)}
           </text>
         )}
         {estimativa && (
           <text className="grafico__valor-est" x={Math.min(xEst, largura - 26)} y={estimativaSobe ? yEst - 16 : Math.min(yEst + 26, altura - MARGEM.base - 6)} textAnchor="middle">
-            {textoDoEixo(estimativa.valor)}
+            {formatoPonto(estimativa.valor)}
           </text>
         )}
       </svg>

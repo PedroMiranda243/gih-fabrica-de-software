@@ -74,11 +74,30 @@ describe("a série histórica (RF19)", () => {
     expect(new Set(eixo).size).toBe(eixo.length);
   });
 
-  it("o valor ao lado do ponto usa as mesmas casas do eixo (#336)", () => {
-    const pontos = [P(1, "2026-09-07", "2026-09-13", "3190.74"), P(2, "2026-09-14", "2026-09-20", "3480.50")];
+  it("o último valor e a estimativa não saem com o mesmo texto quando são diferentes (#336)", () => {
+    const pontos = [P(1, "2026-09-07", "2026-09-13", "1003.15"), P(2, "2026-09-14", "2026-09-20", "1151.20")];
+    const { container } = render(<Serie pontos={pontos} rotulo="Faturamento do parceiro" estimativa={{ valor: "1222.00" }} />);
+
+    expect(container.querySelector(".grafico__valor-atual")).toHaveTextContent("1,15 mil");
+    expect(container.querySelector(".grafico__valor-est")).toHaveTextContent("1,22 mil");
+  });
+
+  it("a faixa de quem começa ou termina sem medição não sai da área do desenho (#338)", () => {
+    const pontos = [
+      P(1, "2026-09-07", "2026-09-13", null, null),
+      P(2, "2026-09-14", "2026-09-20", "1200.00"),
+      P(3, "2026-09-21", "2026-09-27", "1300.00"),
+      P(4, "2026-09-28", "2026-10-04", null, null),
+    ];
     const { container } = render(<Serie pontos={pontos} rotulo="Faturamento do parceiro" />);
 
-    expect(container.querySelector(".grafico__valor-atual")).toHaveTextContent("3,5 mil");
+    const linha = container.querySelector(".grafico__grade line");
+    const [esquerda, direita] = [Number(linha.getAttribute("x1")), Number(linha.getAttribute("x2"))];
+    const faixas = [...container.querySelectorAll(".grafico__lacuna")].map((f) => [Number(f.getAttribute("x")), Number(f.getAttribute("width"))]);
+    expect(faixas).toHaveLength(2);
+    expect(Math.min(...faixas.map(([x]) => x))).toBeGreaterThanOrEqual(esquerda);
+    expect(Math.max(...faixas.map(([x, largura]) => x + largura))).toBeLessThanOrEqual(direita);
+    expect(Math.min(...faixas.map(([, largura]) => largura))).toBeGreaterThan(4);
   });
 
   it("com um período só, não desenha linha: diz que a série vem com mais períodos", () => {
