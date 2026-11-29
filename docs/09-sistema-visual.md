@@ -313,7 +313,8 @@ acesso". Com elas, o mapa abaixo mostra trinta telas. A medição das telas tamb
 mede a ajuda do Parceiro, que tem outro conteúdo, e não mede a "Página não encontrada".
 
 O endereço próprio não é detalhe: o botão voltar precisa desfazer o último passo, um recorte filtrado
-precisa poder ser mandado por link, e um cadastro precisa poder ser aberto direto — tudo isso depende de a tela estar na URL, e não num estado escondido da página.
+precisa poder ser mandado por link, e um cadastro precisa poder ser aberto direto. Tudo isso depende de a
+tela estar na URL, e não num estado escondido da página.
 
 <!-- diagrama: navegacao-telas -->
 ```mermaid

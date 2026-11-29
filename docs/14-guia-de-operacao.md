@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.0 — 16/11/2026 · H109, Sprint 10
+**Versão:** 1.1 — 28/11/2026 · o que cada medição faz, dito pelo nome do script (1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -154,11 +154,11 @@ docker build -t gih-nucleo nucleo
 docker run --rm --gpus all -v "$PWD:/repo" -w /repo gih-nucleo python scripts/medir_nucleo.py
 ```
 
-O primeiro mede o tempo de resposta do painel (RNF03) e confere por `EXPLAIN` que as consultas têm índice que
-as atenda; o terceiro fixa o tempo do baseline serial, que é o denominador do *speedup* (RNF02); o quarto
-pede o modelo de linguagem no ar (o perfil `assistente`). Os quatro primeiros criam o banco `gih_medicao` na
-mesma instância e geram a massa lá — **o banco de trabalho não é tocado**, então dá para medir com a
-aplicação aberta em outra janela.
+O `medir_painel.py` mede o tempo de resposta do painel (RNF03) e confere por `EXPLAIN` que as consultas têm
+índice que as atenda. O `medir_otimizador.py` fixa o tempo do baseline serial, que é o denominador do
+*speedup* (RNF02). O `medir_assistente.py` pede o modelo de linguagem no ar (o perfil `assistente`). Esses três
+e o `medir_modelo.py` criam o banco `gih_medicao` na mesma instância e geram a massa lá — **o banco de
+trabalho não é tocado**, então dá para medir com a aplicação aberta em outra janela.
 
 O resultado é gravado em [`docs/medicoes/`](medicoes/), com o comando e a semente que o produzem.
 

@@ -357,7 +357,7 @@ ver [`docs/06-equipe-e-processo.md`](docs/06-equipe-e-processo.md).
 | [01 — Visão do produto](docs/01-visao-do-produto.md) | Tema, problema, objetivos, público-alvo, KPIs |
 | [02 — Requisitos](docs/02-requisitos.md) | 56 requisitos funcionais e 30 não funcionais, e as regras de negócio RN01 a RN11 |
 | [03 — Casos de uso](docs/03-casos-de-uso.md) | 16 casos de uso, diagrama e especificação detalhada |
-| [04 — Product Backlog](docs/04-product-backlog.md) | 9 épicos e 109 histórias priorizadas |
+| [04 — Product Backlog](docs/04-product-backlog.md) | 9 épicos e 115 histórias priorizadas |
 | [05 — Cronograma](docs/05-cronograma.md) | O plano e o realizado das 13 sprints semanais, o que resta até 05/12/2026, marcos e riscos |
 | [06 — Equipe e processo](docs/06-equipe-e-processo.md) | Papéis, cerimônias, Definition of Done, fluxo Git |
 | [07 — Arquitetura](docs/07-arquitetura-preliminar.md) | As camadas e onde cada uma roda, o núcleo, as decisões (ADR-001 a ADR-015), o ambiente |
@@ -368,7 +368,8 @@ ver [`docs/06-equipe-e-processo.md`](docs/06-equipe-e-processo.md).
 | [12 — Plano de testes](docs/12-plano-de-testes.md) | Os níveis de teste, o ambiente e os 78 casos — funcionais, de validação e de navegação — executados pela tela, com o esperado |
 | [13 — API](docs/13-api.md) | Cada rota: quem pode chamar, os parâmetros, o corpo com exemplo, as respostas e os erros |
 | [14 — Guia de operação](docs/14-guia-de-operacao.md) | O que a equipe usa: desenvolver fora do contêiner, os testes, as medições, a administração pelo terminal, o acesso remoto e as entregas |
-| [Medições](docs/medicoes/) | O núcleo em CPU e GPU, o otimizador, o modelo preditivo, o assistente e a acessibilidade — gerados por script |
+| [Medições](docs/medicoes/) | O painel, o núcleo em CPU e GPU, o otimizador, o modelo preditivo, o assistente, a acessibilidade e as regras de negócio, geradas por script |
+| [Validação do README](docs/validacao-do-readme.md) | O roteiro para instalar o sistema numa máquina limpa, só com o README, e os ensaios já feitos |
 | [Documentação técnica final](docs/entregas/GRUPO-18-GIH-DOCUMENTACAO-TECNICA.pdf) | A arquitetura e as ADRs, o modelo de dados, as classes e os resultados medidos, num documento só (H73) |
 | [Como contribuir](CONTRIBUTING.md) | Ramos, commits, Pull Requests |
 
