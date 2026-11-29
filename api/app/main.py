@@ -12,6 +12,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from python_multipart.multipart import parse_options_header
 from sqlalchemy import text
 from sqlalchemy.exc import DataError
 
@@ -122,6 +123,42 @@ class SemAdivinharOTipo:
         await self.aplicacao(escopo, receber, com_cabecalho)
 
 
+class SemFormularioSimples:
+    """Recusa o `application/x-www-form-urlencoded` antes de ler o corpo (#340).
+
+    Nenhuma rota usa este tipo: os pedidos vêm em JSON, e o arquivo da importação,
+    em `multipart/form-data`. Mas a rota do arquivo lê o formulário **antes** de
+    conferir a sessão, e o Starlette em uso não limita os campos deste tipo. Um
+    pedido pequeno, sem login, prendia a API por segundos. O limite só existe no
+    Starlette 1.3.1, que o FastAPI em uso não aceita.
+
+    O tipo é lido pela mesma função que o Starlette usa para escolher o leitor do
+    formulário. Assim, os dois nunca discordam.
+    """
+
+    TIPO = b"application/x-www-form-urlencoded"
+
+    def __init__(self, aplicacao) -> None:
+        self.aplicacao = aplicacao
+
+    async def __call__(self, escopo, receber, enviar):
+        if escopo["type"] == "http" and any(
+            nome == b"content-type" and parse_options_header(valor)[0] == self.TIPO
+            for nome, valor in escopo["headers"]
+        ):
+            recusa = JSONResponse(
+                status_code=415,
+                content={
+                    "detail": "Envie os dados em JSON ou, para um arquivo, em multipart/form-data.",
+                },
+            )
+            await recusa(escopo, receber, enviar)
+            return
+        await self.aplicacao(escopo, receber, enviar)
+
+
+# O último a entrar fica por fora: a recusa do formulário também sai com o `nosniff`.
+app.add_middleware(SemFormularioSimples)
 app.add_middleware(SemAdivinharOTipo)
 
 
@@ -165,7 +202,7 @@ async def erro_de_dado(request: Request, exc: DataError) -> JSONResponse:
     correlacao = uuid.uuid4().hex[:12]
     log.error(
         "[%s] valor recusado pelo banco em %s %s",
-        correlacao, request.method, request.url.path, exc_info=exc,
+        correlacao, request.method, request.scope["path"], exc_info=exc,
     )
     return JSONResponse(
         status_code=422,
@@ -185,7 +222,7 @@ async def erro_nao_tratado(request: Request, exc: Exception) -> JSONResponse:
     usuário possa ser ligada ao evento no servidor sem expor a pilha (RNF19).
     """
     correlacao = uuid.uuid4().hex[:12]
-    log.exception("[%s] %s %s", correlacao, request.method, request.url.path)
+    log.exception("[%s] %s %s", correlacao, request.method, request.scope["path"])
     return JSONResponse(
         status_code=500,
         content={
