@@ -69,6 +69,71 @@ describe("o cadastro do parceiro", () => {
     expect(avisariaAoFechar()).toBe(false);
   });
 
+  describe("a categoria que a importação sugeriu (RF15, RN05, #329)", () => {
+    const SUGERIDO = () => ({ ...amostra("GET_api_parceiros_parceiro_id"), origem_categoria: "INFERIDA" });
+
+    it("aparece como não confirmada, e se confirma sem mudar mais nada", async () => {
+      const usuario = userEvent.setup();
+      const { corpoDe } = abrir("/parceiros/246", {
+        rotas: DO_PARCEIRO({
+          "GET /api/parceiros/:id": { corpo: SUGERIDO() },
+          "PATCH /api/parceiros/:id": { corpo: { ...SUGERIDO(), origem_categoria: "MANUAL" } },
+        }),
+      });
+
+      expect(await screen.findByLabelText("Categoria")).toHaveAccessibleDescription(/ainda não confirmada/);
+      await usuario.click(screen.getByRole("button", { name: "Confirmar a categoria" }));
+
+      expect(await screen.findByText("Categoria confirmada.")).toBeInTheDocument();
+      expect(corpoDe("PATCH /api/parceiros/246")).toEqual({ categoria_id: 5 });
+      // Confirmada, a tela volta ao normal: sem mudança, não há o que salvar.
+      expect(screen.getByRole("button", { name: "Salvar alterações" })).toBeDisabled();
+      expect(screen.getByLabelText("Categoria")).not.toHaveAccessibleDescription(/ainda não confirmada/);
+    });
+
+    it("com outro campo mudado, o botão salva tudo, e o aviso diz que salvar a confirma", async () => {
+      const usuario = userEvent.setup();
+      const { corpoDe } = abrir("/parceiros/246", {
+        rotas: DO_PARCEIRO({
+          "GET /api/parceiros/:id": { corpo: SUGERIDO() },
+          "PATCH /api/parceiros/:id": { corpo: { ...SUGERIDO(), origem_categoria: "MANUAL", contato: "(81) 3000-0000" } },
+        }),
+      });
+
+      await usuario.type(await screen.findByLabelText("Contato"), "(81) 3000-0000");
+      expect(screen.getByLabelText("Categoria")).toHaveAccessibleDescription(/salvar o cadastro a confirma/);
+      await usuario.click(screen.getByRole("button", { name: "Salvar alterações" }));
+
+      expect(await screen.findByText("Alterações salvas.")).toBeInTheDocument();
+      expect(corpoDe("PATCH /api/parceiros/246")).toEqual({ categoria_id: 5, contato: "(81) 3000-0000" });
+    });
+
+    it("abrir e sair sem confirmar não é alteração perdida", async () => {
+      abrir("/parceiros/246", { rotas: DO_PARCEIRO({ "GET /api/parceiros/:id": { corpo: SUGERIDO() } }) });
+
+      await screen.findByRole("button", { name: "Confirmar a categoria" });
+      expect(avisariaAoFechar()).toBe(false);
+    });
+  });
+
+  it("o histórico recarrega depois de salvar, mesmo quando só o contato mudou (RF50, #330)", async () => {
+    const usuario = userEvent.setup();
+    let historico = [];
+    abrir("/parceiros/246", {
+      rotas: DO_PARCEIRO({
+        "GET /api/parceiros/:id/historico": () => ({ corpo: historico }),
+        "PATCH /api/parceiros/:id": { corpo: { ...amostra("GET_api_parceiros_parceiro_id"), contato: "(81) 3000-0000" } },
+      }),
+    });
+    expect(await screen.findByText(/Nenhuma alteração registrada/)).toBeInTheDocument();
+
+    historico = [{ acao: "PARCEIRO_EDITADO", rotulo: "Cadastro de parceiro editado", resumo: "contato alterado", autor: "Gestora do Laboratório", ocorrido_em: "2026-10-05T12:00:00Z" }];
+    await usuario.type(screen.getByLabelText("Contato"), "(81) 3000-0000");
+    await usuario.click(screen.getByRole("button", { name: "Salvar alterações" }));
+
+    expect(await screen.findByText("contato alterado")).toBeInTheDocument();
+  });
+
   it("nome repetido vem com o link para o cadastro que já existe", async () => {
     const usuario = userEvent.setup();
     abrir("/parceiros/novo", {

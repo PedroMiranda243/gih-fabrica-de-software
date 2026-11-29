@@ -18,7 +18,7 @@ import Icone from "../componentes/Icone";
 import { Trilha } from "../componentes/Lista";
 import Serie from "../componentes/Serie";
 import { useTitulo } from "../componentes/Titulo";
-import { comoData, comoDataHora, comoInteiro, comoPeriodo, ROTULO_ORIGEM_PREVISAO, ROTULO_STATUS } from "../formato";
+import { categoriaSugerida, comoData, comoDataHora, comoInteiro, comoPeriodo, ROTULO_ORIGEM_PREVISAO, ROTULO_STATUS } from "../formato";
 
 const VAZIO = { nome: "", categoria_id: "", status: "ATIVO", contato: "" };
 
@@ -69,6 +69,8 @@ function Cadastro({ id, dados, recarregar, substituir, origem }) {
   useTitulo(nome, "Parceiros");
 
   const alterado = useMemo(() => Object.keys(base).some((k) => base[k] !== valores[k]), [base, valores]);
+  // Salvar com a categoria sugerida a confirma (RN05), mesmo sem mudar mais nada.
+  const aConfirmar = categoriaSugerida(dados) && valores.categoria_id === base.categoria_id;
   const deOndeVeio = origem?.de === "painel" ? { rotulo: "Painel", para: "/" } : origem?.de === "risco" ? { rotulo: "Parceiros em risco", para: `/relatorios/risco${origem.busca ?? ""}` } : { rotulo: "Parceiros", para: `/parceiros${origem?.busca ?? ""}` };
 
   function mudar(campo, valor) {
@@ -107,14 +109,13 @@ function Cadastro({ id, dados, recarregar, substituir, origem }) {
       }
       const corpo = {};
       if (valores.nome !== base.nome) corpo.nome = valores.nome;
-      const sugerida = dados?.origem_categoria && dados.origem_categoria !== "MANUAL";
-      if (valores.categoria_id !== base.categoria_id || (sugerida && valores.categoria_id)) corpo.categoria_id = valores.categoria_id ? Number(valores.categoria_id) : null;
+      if (valores.categoria_id !== base.categoria_id || aConfirmar) corpo.categoria_id = valores.categoria_id ? Number(valores.categoria_id) : null;
       if (valores.status !== base.status) corpo.status = valores.status;
       if (valores.contato !== base.contato) corpo.contato = valores.contato || null;
       const r = await api.patch(`/api/parceiros/${id}`, corpo);
       substituir((d) => ({ ...d, ...r }));
       setBase(valores);
-      setSalvo("Alterações salvas.");
+      setSalvo(alterado ? "Alterações salvas." : "Categoria confirmada.");
       setSugestao(null);
     } catch (e) {
       if (e instanceof ErroDaApi && e.status === 409 && e.detalhe?.existente) setConflito(e);
@@ -125,7 +126,7 @@ function Cadastro({ id, dados, recarregar, substituir, origem }) {
   }
 
   const ajudaCategoria =
-    dados?.origem_categoria === "SUGERIDA_IA" && valores.categoria_id === base.categoria_id && valores.categoria_id
+    aConfirmar
       ? "Sugerida pelo nome, ainda não confirmada — salvar o cadastro a confirma."
       : valores.categoria_id !== base.categoria_id && valores.categoria_id
         ? "Escolher uma categoria confirma a classificação."
@@ -208,8 +209,8 @@ function Cadastro({ id, dados, recarregar, substituir, origem }) {
           {(a) => <input {...a} ref={registrar("contato")} className="entrada" value={valores.contato} onChange={(e) => mudar("contato", e.target.value)} autoComplete="off" />}
         </Campo>
         <div className="formulario__acoes">
-          <button type="submit" className="botao botao--primario" disabled={enviando || (!novo && !alterado)}>
-            {enviando ? "Salvando…" : novo ? "Cadastrar parceiro" : "Salvar alterações"}
+          <button type="submit" className="botao botao--primario" disabled={enviando || (!novo && !alterado && !aConfirmar)}>
+            {enviando ? "Salvando…" : novo ? "Cadastrar parceiro" : aConfirmar && !alterado ? "Confirmar a categoria" : "Salvar alterações"}
           </button>
           {!novo && alterado && (
             <button type="button" className="botao botao--fantasma" onClick={() => (setValores(base), limpar(), setSugestao(null))}>
@@ -581,7 +582,9 @@ function Situacao({ dados, id, substituir }) {
 }
 
 function Historico({ id, versao }) {
-  const historico = useCarregar(() => api.get(`/api/parceiros/${id}/historico`), `h${id}-${versao?.nome}-${versao?.ativo}-${versao?.status}-${versao?.categoria?.id}`);
+  // Tudo o que a API registra entra na chave: qualquer mudança gravada recarrega o histórico (#330).
+  const gravado = JSON.stringify([versao?.nome, versao?.ativo, versao?.status, versao?.contato, versao?.categoria?.id, versao?.origem_categoria]);
+  const historico = useCarregar(() => api.get(`/api/parceiros/${id}/historico`), `h${id}-${gravado}`);
   if (historico.erro) return null;
   const h = historico.dados;
   return (
