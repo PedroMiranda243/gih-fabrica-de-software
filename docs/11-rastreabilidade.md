@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 08 acadêmica — história **H98**
-**Versão:** 1.3 — 26/10/2026 · a RNF08 com a navegação conferida também no Chrome, pelos casos do plano de testes (1.2 — 22/10/2026, as citações de teste da interface apontam para a suíte da interface nova, na H103; 1.1 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.0 — 02/10/2026)
+**Versão:** 1.4 — 28/11/2026 · a substituição por arquivo no RF12, a lista no RF15, as instalações do zero no RNF07 e no RNF27, e o RNF25 e o RNF26 como a `main` está configurada (1.3 — 26/10/2026, a RNF08 com a navegação conferida também no Chrome, pelos casos do plano de testes; 1.2 — 22/10/2026, as citações de teste da interface apontam para a suíte da interface nova, na H103; 1.1 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.0 — 02/10/2026)
 
 > **Para que serve.** "Todas as funcionalidades implementadas" é uma frase que qualquer documento escreve.
 > Esta matriz a transforma em algo que se confere: para cada requisito, **onde** ele está — o caso de uso, a
@@ -61,10 +61,10 @@ O que o teste **não** prova: que o teste citado é bom. Isso é da revisão de 
 | **RF09** | GES, ANL | UC03 | `POST /api/importacoes`<br>`POST /api/importacoes/arquivo` | `/importacao` | `api/tests/test_importacao.py::test_importa_por_arquivo_csv`<br>`web/src/paginas/Importacao.test.jsx` | Implementado |
 | **RF10** | GES, ANL | UC03 | `POST /api/importacoes`<br>`POST /api/importacoes/arquivo` | `/importacao` | `api/tests/test_importacao.py::test_sem_periodo_a_importacao_e_recusada` | Implementado |
 | **RF11** | GES, ANL | UC03 | `POST /api/importacoes/previa`<br>`POST /api/importacoes/arquivo/previa` | `/importacao` | `api/tests/test_importacao.py::test_previa_traz_o_motivo_de_cada_rejeicao`<br>`web/src/paginas/Importacao.test.jsx` | Implementado |
-| **RF12** | GES, ANL | UC03 | `POST /api/importacoes` | `/importacao` | `api/tests/test_importacao.py::test_substituir_troca_as_metricas_sem_duplicar` | Implementado |
+| **RF12** | GES, ANL | UC03 | `POST /api/importacoes`<br>`POST /api/importacoes/arquivo` | `/importacao` | `api/tests/test_importacao.py::test_substituir_troca_as_metricas_sem_duplicar` | Implementado |
 | **RF13** | GES, ANL, ADM | UC03 | `GET /api/importacoes` | `/importacao` | `api/tests/test_importacao.py::test_historico_traz_o_autor` | Implementado |
 | **RF14** | GES, ANL | UC04 | `GET /api/parceiros`<br>`POST /api/parceiros`<br>`GET /api/parceiros/{parceiro_id}`<br>`PATCH /api/parceiros/{parceiro_id}`<br>`DELETE /api/parceiros/{parceiro_id}`<br>`GET /api/categorias`<br>`POST /api/categorias` | `/parceiros`<br>`/parceiros/novo`<br>`/parceiros/:id` | `api/tests/test_parceiros.py::test_cadastra_parceiro`<br>`web/src/paginas/Parceiro.test.jsx` | Implementado |
-| **RF15** | GES, ANL | UC04 | `GET /api/categorias/sugestao` | `/parceiros/novo`<br>`/parceiros/:id` | `api/tests/test_sugestao_categoria.py::test_a_rota_sugere_sem_gravar_nada`<br>`web/src/paginas/Parceiro.test.jsx` | Implementado |
+| **RF15** | GES, ANL | UC04 | `GET /api/categorias/sugestao` | `/parceiros`<br>`/parceiros/novo`<br>`/parceiros/:id` | `api/tests/test_sugestao_categoria.py::test_a_rota_sugere_sem_gravar_nada`<br>`web/src/paginas/Parceiro.test.jsx`<br>`web/src/paginas/Parceiros.test.jsx` | Implementado |
 | **RF16** | ADM | UC04 | — | — | `api/tests/test_cli.py::test_popular_demonstracao_gera_segmenta_e_treina` | Implementado, pelo terminal (nota 3) |
 
 ### Módulo 3 — Inteligência de negócio e segmentação
@@ -193,7 +193,7 @@ configuração do repositório — e o que a conferência diz hoje.
 | **RNF04** | 10.000 parceiros e 52 períodos | `docs/medicoes/painel-10000.md` | Parcial: medido com 10.000 parceiros e 12 períodos; os 52 períodos não foram medidos |
 | **RNF05** | Consultas do painel sem varredura da tabela de métricas | `docs/medicoes/painel-5000.md`<br>`api/tests/test_painel.py::test_o_ranking_nao_faz_uma_consulta_por_linha` | Atende |
 | **RNF06** | Fluxo completo sem GPU, com aviso | `api/tests/test_campanha.py::test_a_gpu_que_falha_no_calculo_cai_para_a_cpu`<br>`api/tests/test_campanha.py::test_a_tela_diz_por_que_nao_ha_gpu`<br>`nucleo/tests/test_gpu.py::test_sem_placa_o_executavel_recusa_com_saida_1` | Atende |
-| **RNF07** | `docker compose up` de um clone limpo | `docker-compose.yml`<br>`docs/validacao-do-readme.md` | Parcial: sobe com um comando na máquina de desenvolvimento; a validação em máquina limpa é a H72, em aberto |
+| **RNF07** | `docker compose up` de um clone limpo | `docker-compose.yml`<br>`docs/validacao-do-readme.md` | Parcial: sobe com um comando, e o `scripts/instalar_do_zero.py` instalou a 1.0.0-rc.1 do zero, num clone novo, na máquina de desenvolvimento (17 de 17 conferências, em 27/11/2026); a validação em máquina limpa é a H72, em aberto |
 | **RNF08** | Chrome, Edge e Firefox | `scripts/medir_telas.py`<br>`scripts/testar_na_tela.py` | Parcial: as 30 telas medidas no Edge, e os 16 casos de navegação do `docs/12-plano-de-testes.md` executados no Edge e no Chrome; o Firefox não está instalado na máquina de teste |
 | **RNF09** | Senha só como hash lento | `api/tests/test_autenticacao.py::test_senha_e_guardada_como_hash_lento`<br>`api/tests/test_auditoria.py::test_trilha_nunca_guarda_senha` | Atende |
 | **RNF10** | Cookie HttpOnly e SameSite; identificador renovado | `api/tests/test_autenticacao.py::test_cookie_de_sessao_tem_as_marcacoes_do_rnf10`<br>`api/tests/test_autenticacao.py::test_novo_login_invalida_o_identificador_anterior` | Atende |
@@ -211,13 +211,14 @@ configuração do repositório — e o que a conferência diz hoje.
 | **RNF22** | Contraste de 4,5:1 | `web/src/estilos/contraste.test.js`<br>`docs/medicoes/acessibilidade.md` | Atende |
 | **RNF23** | Progresso em operações longas | `web/src/paginas/Campanha.test.jsx`<br>`web/src/paginas/Importacao.test.jsx`<br>`web/src/paginas/Modelo.test.jsx` | Atende |
 | **RNF24** | Cobertura de 70% no núcleo de regras | `.github/workflows/ci.yml` | Atende: a CI reprova abaixo de 70% |
-| **RNF25** | Pull Request revisado; nenhum push direto | `CONTRIBUTING.md` | Parcial: o ramo principal só recebe por Pull Request com a CI verde; a aprovação registrada no GitHub por outro integrante é pendência declarada |
-| **RNF26** | CI com análise estática e testes | `.github/workflows/ci.yml` | Atende |
-| **RNF27** | Um terceiro sobe o sistema só com o README | `docs/validacao-do-readme.md`<br>`README.md` | Em aberto: o roteiro está escrito, e a validação por quem não escreveu o código é a H72 |
+| **RNF25** | Pull Request revisado; nenhum push direto | `CONTRIBUTING.md` | Parcial: os 123 Pull Requests mesclados até 28/11/2026 tiveram revisão pedida, mas nenhum tem a aprovação de outro integrante. A proteção do ramo principal pede uma aprovação, mas não vale para os administradores ([06](06-equipe-e-processo.md)) |
+| **RNF26** | CI com análise estática e testes, obrigatória e verde antes da mesclagem | `.github/workflows/ci.yml` | Parcial: a CI roda em cada Pull Request, mas a proteção do ramo principal não exige que ela passe. Esperar a CI verde é combinado da equipe |
+| **RNF27** | Um terceiro sobe o sistema só com o README | `docs/validacao-do-readme.md`<br>`README.md` | Em aberto: o roteiro está escrito, e o script instalou a 1.0.0-rc.1 do zero seguindo o README. Mas quem precisa fazer isso é alguém que não escreveu o código: é a H72 |
 | **RNF28** | Sem entidade de consumidor final | `docs/08-modelo-de-dados.md` | Atende |
 | **RNF29** | Nenhum dado real no repositório | `.gitignore`<br>`.github/workflows/ci.yml` | Atende: a CI reprova arquivo de dados versionado |
 | **RNF30** | Nenhuma porta fora da própria máquina; o acesso remoto só por rede privada | `scripts/conferir_acesso_remoto.py`<br>`docker-compose.yml` | Atende: 16 de 16 conferências com o perfil remoto no ar, em 04/10/2026; o roteiro reprova a porta solta e o Funnel ligado |
 
-> **30 requisitos não funcionais: 24 atendidos, 5 em parte (RNF04, RNF07, RNF08, RNF20, RNF25) e 1 em
+> **30 requisitos não funcionais: 23 atendidos, 6 em parte (RNF04, RNF07, RNF08, RNF20, RNF25, RNF26) e 1 em
 > aberto (RNF27).** O que falta em cada um está dito na linha dele, e nenhum depende de código novo: são
-> medições e validações.
+> medições, validações e a configuração da `main`. Até a versão 1.3, o RNF26 aparecia como atendido; a métrica
+> dele, em `docs/02`, pede a CI obrigatória, e ela não é.

@@ -86,3 +86,11 @@ código, e com as imagens base já no cache do Docker. O que ele achou já foi c
 
 Com o Ollama da máquina, pelo `OLLAMA_BASE_URL` do `.env`, o assistente respondeu com a fonte. O perfil
 `assistente`, que baixa o modelo para o volume do Compose, fica para a validação.
+
+## Instalação do zero por script — 27/11/2026
+
+Com a Release Candidate, o `scripts/instalar_do_zero.py` seguiu os comandos do README num clone novo da tag
+`v1.0.0-rc.1`, com as imagens construídas sem cache: **17 de 17 conferências** passaram. A saída está em
+[`docs/entrega/evidencias/sprint10/instalacao.txt`](entrega/evidencias/sprint10/instalacao.txt). **Também não
+conta como a validação:** quem seguiu os passos foi um script, na máquina de desenvolvimento do Pedro. A H72
+continua aberta, na issue #164.

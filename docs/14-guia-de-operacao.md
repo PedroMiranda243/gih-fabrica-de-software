@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.0 — 16/11/2026 · H109, Sprint 10
+**Versão:** 1.3 — 29/11/2026 · como refazer as telas dos manuais (1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -154,11 +154,11 @@ docker build -t gih-nucleo nucleo
 docker run --rm --gpus all -v "$PWD:/repo" -w /repo gih-nucleo python scripts/medir_nucleo.py
 ```
 
-O primeiro mede o tempo de resposta do painel (RNF03) e confere por `EXPLAIN` que as consultas têm índice que
-as atenda; o terceiro fixa o tempo do baseline serial, que é o denominador do *speedup* (RNF02); o quarto
-pede o modelo de linguagem no ar (o perfil `assistente`). Os quatro primeiros criam o banco `gih_medicao` na
-mesma instância e geram a massa lá — **o banco de trabalho não é tocado**, então dá para medir com a
-aplicação aberta em outra janela.
+O `medir_painel.py` mede o tempo de resposta do painel (RNF03) e confere por `EXPLAIN` que as consultas têm
+índice que as atenda. O `medir_otimizador.py` fixa o tempo do baseline serial, que é o denominador do
+*speedup* (RNF02). O `medir_assistente.py` pede o modelo de linguagem no ar (o perfil `assistente`). Esses três
+e o `medir_modelo.py` criam o banco `gih_medicao` na mesma instância e geram a massa lá — **o banco de
+trabalho não é tocado**, então dá para medir com a aplicação aberta em outra janela.
 
 O resultado é gravado em [`docs/medicoes/`](medicoes/), com o comando e a semente que o produzem.
 
@@ -216,8 +216,9 @@ docker compose exec api python -m app.cli configurar-segmentacao
 docker compose exec api python -m app.cli configurar-segmentacao --top-n 20 --reprocessar
 ```
 
-Sem argumento, mostra o que está em vigor. Alterar reclassifica **só o período mais recente**; os anteriores
-mantêm a classificação antiga até `--reprocessar` ou:
+Sem argumento, mostra o que está em vigor. **Pelo terminal, alterar não reclassifica nenhum período** até o
+`--reprocessar` ou o comando abaixo. Pela tela **Configuração**, o período mais recente muda na hora, e os
+anteriores mantêm a classificação antiga até:
 
 ```bash
 docker compose exec api python -m app.cli reprocessar-segmentos
@@ -359,3 +360,42 @@ sprints entregues no mesmo PDF, como a 09 e a 10. Ele compara o começo do títu
 de fora — confira os da janela antes de gerar. Nenhum dos scripts deixa resíduo no banco. A seção de uma parte já entregue lê só a cópia da pasta dela, e
 nunca o arquivo vivo: antes de exportar o PDF, compare o texto e as figuras das partes anteriores com o
 documento já entregue (CLAUDE.md, seção 7).
+
+**Antes de entregar, confira o PDF.** O Word não avisa quando uma página fica em branco ou quando uma parte
+antiga muda. O `conferir_pdf.py` compara cada parte já entregue com o PDF enviado: o texto, as páginas e
+**cada página como imagem**. Basta uma letra apagada para ele reprovar. Também aponta as páginas quase vazias
+e grava miniaturas das partes novas, para uma pessoa olhar. Ele usa o `pypdfium2` (BSD-3 e Apache-2.0) e o
+`Pillow` (MIT-CMU), num ambiente à parte: os dois não entram nas dependências do projeto.
+
+```bash
+python -m venv ../gih-pdf && ../gih-pdf/Scripts/python -m pip install pypdfium2 Pillow
+../gih-pdf/Scripts/python docs/entrega/conferir_pdf.py docs/entregas/GRUPO-18-GIH-SPRINT-NN.pdf \
+    --entregue docs/entregas/GRUPO-18-GIH-SPRINT-MM.pdf --saida ../gih-pdf/miniaturas --miniaturas NN
+```
+
+Em `--entregue` vai o último PDF enviado; em `--miniaturas`, a parte nova, em romanos, ou `tudo`.
+
+**Mudou o conversor de Markdown** (`docs/entrega/comum/`)? Rode `npm ci` e `npm test` em `docs/entrega/`. Depois
+gere a última entrega antes e depois da mudança e compare os dois `.docx` por dentro: só o
+`docProps/core.xml`, que guarda a data, pode mudar.
+
+### As telas dos manuais
+
+O [Manual do Usuário](15-manual-do-usuario.md) usa as capturas de `docs/manual/telas/`. Quando uma tela mudar,
+refaça a etapa dela. O sistema precisa estar no ar com a GPU, o assistente e uma base de demonstração:
+
+```bash
+GIH_ADMIN_SENHA=... node docs/entrega/capturar_manual.js otimizacao
+```
+
+As etapas, nesta ordem, são `otimizacao`, `acesso`, `analise`, `comunicacao`, `administracao` e `importacao`. A
+primeira roda o benchmark, que precisa da placa livre. Por isso, ela vem antes das que usam o modelo de
+linguagem. A última importa uma semana nova.
+
+**Faça um backup antes** (veja o [Manual Técnico](16-manual-tecnico.md#backup-e-restauração)). O roteiro usa contas
+descartáveis, apaga o que gravou e compara as contagens da base antes e depois. Se sobrar alguma coisa, ele
+reprova. Só ficam os registros de segurança, como a auditoria, e as contas desativadas.
+
+**Depois, olhe cada imagem.** O roteiro confere se algumas partes da tela aparecem, mas não julga o resultado.
+Olhando as imagens, a equipe achou valores repetidos no eixo do gráfico (#336), códigos internos em mensagens
+(#337) e textos encobertos no gráfico (#338).

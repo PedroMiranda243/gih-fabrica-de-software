@@ -1,7 +1,7 @@
 # 12 — Plano de testes
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.1 — 16/11/2026 · o CT-F39, da categoria nova pelo cadastro (#269) (1.0 — 26/10/2026, H104 e H105, Sprint 09)
+**Versão:** 1.2 — 28/11/2026 · o que a medição das telas faz em cada tema; os casos são os mesmos (1.1 — 16/11/2026, o CT-F39, da categoria nova pelo cadastro, #269; 1.0 — 26/10/2026, H104 e H105, Sprint 09)
 **Responsáveis:** João Pedro (testes), Marcio (requisitos), com a equipe inteira na execução manual
 
 ---
@@ -21,7 +21,7 @@ aqui, o script se recusa a rodar.
 | Unidade e integração | Cada regra e cada rota da API, com o banco de teste; cada tela, com a API simulada e o axe no fim | `api/tests/`, `web/src/**/*.test.*`, `nucleo/tests/`, `modelo/tests/` | `pytest`, `npm test` | Sim, a cada PR |
 | API de ponta a ponta | O sistema no ar responde como os requisitos dizem: fluxos, permissões e recusas | `api/e2e/verificacao.py`, `validacoes.py`, `transcricao_permissoes.py` | contra o `docker compose up` | Não: precisa do sistema no ar |
 | Pela tela | O que a pessoa vê: os casos deste documento, clicando como ela clica | `scripts/testar_na_tela.py` | contra o `docker compose up`, no Edge ou no Chrome | Não: precisa do sistema no ar |
-| Medição | As 30 telas a 768 e 1.440 px nos dois temas, o axe na página inteira, o contraste; as regras RN01 a RN11 numa base própria | `scripts/medir_telas.py`, `scripts/revisar_regras.py` | contra o sistema no ar | Não |
+| Medição | As 30 telas a 768 e 1.440 px, no tema claro; o axe na página inteira, a 1.440 px, nos dois temas; o contraste; as regras RN01 a RN11 numa base própria | `scripts/medir_telas.py`, `scripts/revisar_regras.py` | contra o sistema no ar | Não |
 
 Os dois primeiros níveis já existiam. A Sprint 09 acrescenta o terceiro: até aqui, a tela só era testada
 com a API simulada, e "teste da tela com a API simulada não prova o contrato" (`CLAUDE.md`, seção 7).

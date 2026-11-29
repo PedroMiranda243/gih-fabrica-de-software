@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Entrega:** Sprint 02 acadêmica — itens 3 (MER), 4 (modelo relacional) e 6 (banco criado)
-**Versão:** 3.2 — 16/11/2026, a versão final do banco conferida por teste: as cardinalidades, a entidade do lote de mensagens e a integridade (3.1 — 01/10/2026, os índices da trilha de auditoria; 3.0 — 28/09/2026, o banco construído)
+**Versão:** 3.3 — 28/11/2026, o motivo da redefinição de senha, o que cada índice atende, o nome do índice de trigrama e os campos que o sistema não usa (3.2 — 16/11/2026, a versão final do banco conferida por teste: as cardinalidades, a entidade do lote de mensagens e a integridade; 3.1 — 01/10/2026, os índices da trilha de auditoria; 3.0 — 28/09/2026, o banco construído)
 
 > **Como o esquema cresceu.** A versão 1.0 tinha 14 tabelas; a 2.0, da entrega da Sprint 02, **16**: a
 > autenticação acrescentou `sessao_acesso` e `tentativa_login`. A construção trouxe mais quatro, cada uma
@@ -198,7 +198,7 @@ mesma condição, nos dois sentidos.
 | criada_em | timestamptz | | padrão `now()` |
 | expira_em | timestamptz | | |
 | revogada_em | timestamptz | | nulo enquanto a sessão vale |
-| motivo_revogacao | varchar(40) | | LOGOUT, NOVO_LOGIN, SENHA_ALTERADA, USUARIO_DESATIVADO |
+| motivo_revogacao | varchar(40) | | LOGOUT, NOVO_LOGIN, SENHA_ALTERADA, SENHA_REDEFINIDA, USUARIO_DESATIVADO |
 | origem | varchar(45) | | cabe IPv6 |
 | agente | varchar(255) | | |
 
@@ -256,7 +256,7 @@ erDiagram
 | nome | varchar(160) | | **único**, indexado |
 | nome_normalizado | varchar(160) | | sem acento e sem caixa; índice de trigrama (RF24) |
 | categoria_id | integer | **FK** → categoria | nulo permitido |
-| origem_categoria | enum | | INFERIDA, SUGERIDA_IA, MANUAL |
+| origem_categoria | enum | | INFERIDA, SUGERIDA_IA, MANUAL; o sistema nunca grava `SUGERIDA_IA`, e só `MANUAL` é categoria confirmada (RN05) |
 | status | enum | | ATIVO, INATIVO, PROSPECCAO |
 | contato | varchar(120) | | |
 | ativo | boolean | | padrão verdadeiro |
@@ -302,7 +302,7 @@ gravada pela aplicação a cada alteração do nome, e o índice GIN de trigrama
 | importacao_id | integer | **FK** → importacao | de qual carga o registro veio |
 | faturamento | numeric(12,2) | | `CHECK >= 0` |
 | pedidos | integer | | `CHECK >= 0` |
-| projecao | numeric(12,2) | | nulo permitido |
+| projecao | numeric(12,2) | | nulo permitido; só o gerador de dados sintéticos preenche, e o sistema não lê. A previsão fica em `previsao` |
 
 **Não existe coluna `ticket_medio`.** Ele é faturamento dividido por pedidos, calculado na consulta (RN04).
 Como coluna, divergiria das parcelas que o originam na primeira correção de dado.
@@ -330,8 +330,8 @@ Como coluna, divergiria das parcelas que o originam na primeira correção de da
 
 **Uma linha só, garantida pelo banco.** Configuração global sem essa trava vira duas linhas na primeira
 gravação concorrente, e a regra passa a depender de qual delas o `SELECT` devolver primeiro. A linha nasce
-com a migração, com os valores de RN01: Top 15, 2 períodos de tendência, 3 períodos para ser recém-chegado
-— este último ainda sem aval do PO (issue #59).
+com a migração, com os valores de RN01: Top 15, 2 períodos de tendência, 3 períodos para ser recém-chegado.
+Este último só entrou na RN01 em 02/10/2026, na H99 (issue #59).
 
 ### 2.4 Núcleo computacional
 
@@ -566,7 +566,8 @@ não aponta para o plano: os itens do plano estão em `alvos`, e cada mensagem a
 
 `CHECK` que impede estado diferente de `PENDENTE` sem autor e data de decisão. É **RN06 no banco**: nenhuma
 mensagem sai do estado pendente sem um humano registrado. Guardar `texto_gerado` e `texto_final` separados
-é o que permite responder depois *"o que a IA escreveu, e o que de fato foi enviado?"*.
+é o que permite responder depois *"o que foi redigido, e o que de fato foi aprovado?"*. O sistema não envia
+nada (ADR-013).
 
 Outro `CHECK` exige que a mensagem diga quem a redigiu: a do modelo de linguagem diz qual modelo; a do
 modelo fixo, por quê. Com `fatos`, isso responde à auditoria *"de onde veio cada número deste texto?"*.
@@ -581,8 +582,8 @@ Cada índice existe por causa de uma consulta concreta, não por precaução (RN
 |---|---|---|---|
 | `ix_parceiro_nome` | parceiro | nome | Casamento de nome na importação |
 | `ix_parceiro_nome_normalizado_trgm` | parceiro | nome_normalizado (GIN, trigrama) | Busca sem acento em qualquer posição do nome (RF24) |
-| `ix_metrica_periodo_faturamento` | metrica | periodo_id, faturamento | Ranking do período sem varrer a tabela (RF17) |
-| `ix_segmento_periodo_segmento` | historico_segmento | periodo_id, segmento | Filtro por segmento no painel (RF21) |
+| `ix_metrica_periodo_faturamento` | metrica | periodo_id, faturamento | Ranking do período sem varrer a tabela (RF18) |
+| `ix_segmento_periodo_segmento` | historico_segmento | periodo_id, segmento | A distribuição por segmento no painel e o filtro da lista de parceiros (RF20, RF23) |
 | `ix_auditoria_ocorrido_em` | auditoria | ocorrido_em | Consulta da trilha por intervalo (RF08) |
 | `ix_auditoria_acao` | auditoria | acao, ocorrido_em | Filtro da trilha por tipo de ação, na ordem da lista (RF08, H89) |
 | `ix_auditoria_usuario` | auditoria | usuario_id, ocorrido_em | Filtro da trilha por quem fez (RF08, H89) |
@@ -650,8 +651,7 @@ entre uma regra que vale e uma regra que valeria se ninguém esquecesse de cham�
 | `ck_lote_mensagens_falha_tem_motivo` | Geração de mensagens que parou **diz** por quê |
 | `ck_mensagem_redator_explicado` | Mensagem diz quem a redigiu: o modelo, com o nome dele, ou o modelo fixo, com o motivo (ADR-013) |
 
-
-## 5.1 Integridade e exclusão
+### 5.1 Integridade e exclusão
 
 **O que se apaga, e o que não se apaga.** Nenhuma chave estrangeira apaga em cascata: as 28 são `NO ACTION`,
 o padrão do PostgreSQL, e o banco recusa apagar uma linha para a qual outra aponta. É de propósito — o
@@ -680,8 +680,8 @@ um":
   de medição; e a configuração dos limiares, que nasce com os valores de fábrica, sem autor.
 
 **A busca do parceiro pelo nome** usa a extensão `pg_trgm` do PostgreSQL, criada pela migração do nome
-normalizado: o índice de trigrama (`ix_parceiro_nome_trgm`) responde à busca por trecho do nome sem varrer a
-tabela (RF24, RNF05).
+normalizado: o índice de trigrama (`ix_parceiro_nome_normalizado_trgm`) responde à busca por trecho do nome
+sem varrer a tabela (RF24, RNF05).
 
 ---
 

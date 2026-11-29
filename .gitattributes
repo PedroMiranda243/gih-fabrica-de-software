@@ -20,3 +20,9 @@ Dockerfile  text eol=lf
 
 # Estes sao executados pelo cmd do Windows e precisam de CRLF.
 *.bat       text eol=crlf
+
+# Imagens e PDFs: sem conversao de fim de linha nem comparacao como texto.
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.pdf       binary
