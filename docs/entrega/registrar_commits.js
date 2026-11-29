@@ -44,10 +44,13 @@ const JANELAS = [
   { rotulo: 'Sprint 08 — 02/10, depois do PDF, até o PR do PDF (#238)', atePr: 238 },
   { rotulo: 'Sprint 09 — 03/10 a 07/11', ate: '2026-11-07' },
   /* A Sprint 10 sai no mesmo PDF da 09, e nenhum PR entrou entre 27/10 e 16/11:
-     a data separa as duas. As correções da campanha manual da Sprint 09 (18/11)
-     caem nesta janela pela data; o registro de bugs e o de revisões as devolvem
-     à Sprint 09 pelo marco. */
+     a data separa as duas. */
   { rotulo: 'Sprint 10 — 08/11 a 21/11', ate: '2026-11-21' },
+  /* Depois da janela por data, entraram as correções dos testes da Sprint 09 (#292
+     e #297), as Partes IX e X (#298 e #299) e o PDF das duas (#300). A lista de
+     PRs da Parte X, já entregue, não traz nenhum deles. */
+  { rotulo: 'Sprint 10, fechamento — 25/11 a 27/11, até o PR do PDF (#300)', atePr: 300 },
+  { rotulo: 'Sprint 11 — de 28/11 em diante', ate: '2026-12-05' },
 ];
 
 // Separadores de controle: nenhum deles aparece em mensagem de commit.
