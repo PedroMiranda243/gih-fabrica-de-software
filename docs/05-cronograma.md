@@ -1,7 +1,7 @@
 # 05 — Cronograma
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 4.0 — 28/11/2026 · a Sprint 11 da disciplina, o que resta até 05/12 e as pendências como estão hoje; a soma dos pontos, os marcos em ordem de data e o risco dos vídeos, que volta a ficar aberto (3.9 — 27/11/2026, a Release Candidate marcada, `v1.0.0-rc.1`, e instalada do zero; 3.8 — 26/11/2026, as Sprints 09 e 10 da disciplina, num PDF só, e o que resta com as datas que dependem do que vem antes; 3.7 — 26/10/2026, a Sprint 09 da disciplina, e a H72 adiada; 3.6 — 26/10/2026, a H103 entra na `main`, depois do envio da Sprint 08; 3.5 — 22/10/2026, a exceção ao congelamento, para a H103; 3.4 — 04/10/2026, a H102, do acesso remoto; 3.3 — 02/10/2026, a Sprint 08 da disciplina; 3.2 — 01/10/2026, a Sprint 07; 3.1 — 30/09/2026, a Sprint 06; 3.0 — 28/09/2026, o calendário real; 2.1 — 16/09/2026, o plano em sprints semanais)
+**Versão:** 4.0 — 29/11/2026 · a Sprint 11 da disciplina, o que resta até 05/12 e as pendências como estão hoje; a soma dos pontos, os marcos em ordem de data e o risco dos vídeos, que volta a ficar aberto (3.9 — 27/11/2026, a Release Candidate marcada, `v1.0.0-rc.1`, e instalada do zero; 3.8 — 26/11/2026, as Sprints 09 e 10 da disciplina, num PDF só, e o que resta com as datas que dependem do que vem antes; 3.7 — 26/10/2026, a Sprint 09 da disciplina, e a H72 adiada; 3.6 — 26/10/2026, a H103 entra na `main`, depois do envio da Sprint 08; 3.5 — 22/10/2026, a exceção ao congelamento, para a H103; 3.4 — 04/10/2026, a H102, do acesso remoto; 3.3 — 02/10/2026, a Sprint 08 da disciplina; 3.2 — 01/10/2026, a Sprint 07; 3.1 — 30/09/2026, a Sprint 06; 3.0 — 28/09/2026, o calendário real; 2.1 — 16/09/2026, o plano em sprints semanais)
 **Datas oficiais da disciplina:** entrega da Sprint 1 em **05/09/2026** · entrega final em **05/12/2026**
 
 ---
@@ -24,7 +24,7 @@ desenvolvimento da equipe, não a terceira entrega avaliada.
 | **Sprint 08** — funcionalidades concluídas | 31/10/2026 | 12 e 13, e as H92 a H101 | A comunicação, o assistente e o portal do parceiro, apresentados; a Minha conta, a redefinição de senha e a conta de perfil Parceiro pela tela; a página "Sem acesso", o teclado e o aviso de alterações não salvas; a ajuda; e três revisões conferidas por execução — a rastreabilidade dos requisitos, as permissões e as regras de negócio |
 | **Sprint 09** — testes e correções | 07/11/2026 | as H104 a H106 | Os testes funcionais, de validação e de navegação: 78 casos executados pela tela, com o esperado e o obtido (`docs/12`), a campanha manual de cada integrante, o registro dos bugs e as correções; a documentação técnica alinhada à interface v2. Entregue junto com a Sprint 10 |
 | **Sprint 10** — Release Candidate | 14/11/2026 | as H107 a H110 | A versão 1.0.0-rc.1, marcada e instalada do zero pelo README; a API documentada, rota a rota; o banco de dados final descrito e conferido contra as migrações; o README com os nove itens do enunciado; a revisão da interface e as correções |
-| **Sprint 11** — documentação e organização | já vencido em 28/11; o enunciado que a equipe recebeu não traz a data | as H111 a H115 | Os manuais do usuário e técnico, inteiros no documento e em PDFs próprios; os documentos iguais ao sistema; a revisão do código e as correções, na versão 1.0.0-rc.2; e o repositório organizado |
+| **Sprint 11** — documentação e organização | 28/11/2026 | as H111 a H115 | Os manuais do usuário e técnico, inteiros no documento e em PDFs próprios; os documentos iguais ao sistema; a revisão do código e as correções, na versão 1.0.0-rc.2; e o repositório organizado |
 | Depois da Sprint 11 | conforme os enunciados | — | O que os enunciados pedirem; a construção está concluída |
 
 A numeração semanal é a que aparece nas *issues*, nos *milestones* e nos commits do GitHub, e por isso não
@@ -313,7 +313,7 @@ Sprint 13 só o que não podia sair, com mais de dois meses até 05/12. Em 28/11
 | **20/11** | **Componente avançado demonstrável** | *Speedup* medido e exibido na interface | ✅ 27/09 — a GPU 106x sobre o Python no cenário de referência; o benchmark na tela (H57) |
 | **27/11** | Produto completo | Fluxo inteiro, do dado bruto à mensagem aprovada | ✅ 27/09 |
 | **30/11** | **Congelamento de escopo** | Nenhuma funcionalidade nova a partir desta data | Antecipado para **25/10** |
-| **02/12** | Documentação e organização | Os dois manuais, os documentos conferidos no sistema, o código revisado e o repositório organizado (Sprint 11); é a meta da equipe, porque o prazo da disciplina já tinha vencido | — |
+| **02/12** | Documentação e organização | Os dois manuais, os documentos conferidos no sistema, o código revisado e o repositório organizado (Sprint 11); é a meta da equipe, depois do prazo da disciplina, que era 28/11 | — |
 | **05/12** | **Entrega final** | Sistema, código, documentação, banco e os dois vídeos | — |
 
 ---
@@ -322,7 +322,7 @@ Sprint 13 só o que não podia sair, com mais de dois meses até 05/12. Em 28/11
 
 **A seção fechada em 28/09, com a construção terminada.** Cada risco tem a situação final e o que a
 decidiu; os que seguem abertos são os que dependem do que resta — a validação, os vídeos e a banca. **Em
-28/11, o R7 voltou a ficar aberto**, porque as issues dos dois vídeos (#166 e #167) continuam abertas. As
+29/11, o R7 voltou a ficar aberto**, porque os dois vídeos (#166 e #167) ainda não foram gravados. As
 probabilidades e os impactos do planejamento estão na versão 2.1 deste documento, no histórico do
 repositório.
 
@@ -334,7 +334,7 @@ repositório.
 | **R4** | **Trilha do núcleo concentrada em uma pessoa** | **Aberto** | O registro está feito: as ADRs 005, 006, 011 e 012, o diagrama do núcleo em `docs/10` e as medições. Falta a transferência, antes da gravação (seção 3): o núcleo apresentado à equipe e as perguntas prováveis da banca em `docs/banca.md`, que ainda não foi escrito |
 | **R5** | Modelo preditivo não superar o baseline | **Encerrado em 25/09** | A rede superou as referências nas duas saídas: MAPE de 9,8% contra 10,2%, e Brier de 0,105 contra 0,122, com 500 parceiros. O risco dela é menos calibrado que o da referência, e isso está medido e escrito (`docs/medicoes/modelo.md`). Uma versão só entra em uso se superar as duas (ADR-010) |
 | **R6** | Ausência ou queda de participação | **Aberto até a entrega** | O que resta — a validação do README, os vídeos e a banca — não é código, e depende dos cinco integrantes |
-| **R7** | Vídeos deixados para o fim | **Aberto** | O congelamento foi antecipado de 30/11 para 25/10, para dar quase quatro semanas de gravação. As Sprints 09 a 11 ocuparam esse tempo, e em 28/11 as issues dos dois vídeos (#166 e #167) seguem abertas. O prazo interno é 04/12, com a meta de fechar antes o PDF da Sprint 11, em 02/12 |
+| **R7** | Vídeos deixados para o fim | **Aberto** | O congelamento foi antecipado de 30/11 para 25/10, para dar quase quatro semanas de gravação. As Sprints 09 a 11 ocuparam esse tempo, e em 29/11 os dois vídeos (#166 e #167) ainda não foram gravados. O prazo interno é 04/12, com a meta de fechar antes o PDF da Sprint 11, em 02/12 |
 | **R8** | O modelo de linguagem escrever número que não veio do sistema (RN08), surgido na Sprint 12 | **Encerrado em 28/09** | O código calcula todo número, e a guarda recusa o texto com número sem origem, sentido trocado ou unidade sem origem (ADR-013). Medido contra o modelo de verdade: nenhum número sem origem na tela, em 18 armadilhas (`docs/medicoes/assistente.md`) |
 | **R9** | A máquina da avaliação sem GPU, ou sem o modelo de linguagem | **Mitigado** | O sistema sobe e funciona sem os dois: o otimizador cai para a CPU (ADR-004), e as mensagens saem do modelo fixo (ADR-013). O ensaio do README, em 28/09, subiu o sistema do zero. Fecha com a validação da H72 numa máquina limpa |
 
