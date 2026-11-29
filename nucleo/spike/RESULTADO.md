@@ -269,9 +269,10 @@ resultado conferido contra a CPU.
 O que **não** foi validado aqui, e continua sendo trabalho das histórias correspondentes:
 
 - **A metaheurística em si** (H52 a H54). Estes testes avaliam uma população; não a evoluem. Seleção,
-  cruzamento e mutação ainda não existem.
+  cruzamento e mutação ainda não existem. *Respondido depois: o genético roda inteiro na GPU desde a H54c
+  (`nucleo/cpp/busca.cu`), com o mesmo plano das outras versões.*
 - **A degradação automática para CPU sem GPU** (RNF06, H56). A capacidade de CPU paralela está provada, o
-  chaveamento não.
+  chaveamento não. *Respondido na H56: sem GPU, o cálculo roda no CPU paralelo, e a execução diz a troca.*
 - **O empacotamento.** Nada disso roda dentro do container ainda — o `nvcc` é usado na máquina, não na
   imagem. *Respondido na parte 3.*
 

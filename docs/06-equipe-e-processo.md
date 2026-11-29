@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.1 — 26/10/2026 · a estratégia de testes no `docs/12`, e a trilha do núcleo como de fato andou (2.0 — 15/09/2026)
+**Versão:** 2.2 — 28/11/2026 · o processo como ele é: o que a proteção da `main` exige, como os Pull Requests entram, as revisões que faltam e o acompanhamento por issues e marcos (2.1 — 26/10/2026, a estratégia de testes no `docs/12`, e a trilha do núcleo como de fato andou; 2.0 — 15/09/2026)
 
 ---
 
@@ -37,8 +37,8 @@ Como não há par para diluir o conhecimento, valem três compromissos:
    kernel. O plano era fazê-la nas revisões das Sprints 10 e 11; as duas fecharam em 26 e 27/09, antes dela, e
    ela foi remarcada para antes da gravação dos vídeos, junto com as perguntas prováveis da banca em
    `docs/banca.md` (R4, `docs/05`)
-3. Se o spike de GPU da Sprint 3 revelar dificuldade maior que a prevista, a decisão de reforçar a trilha
-   volta à mesa na hora — não na Sprint 11
+3. Se o spike de GPU da Sprint 3 revelasse dificuldade maior que a prevista, a decisão de reforçar a trilha
+   voltaria à mesa na hora. Não foi preciso: o spike retirou o risco em 15/09 (R1, `docs/05`)
 
 > **Os papéis organizam; não isolam.** Todos os integrantes contribuem com código e todos aparecem no
 > histórico de commits. A disciplina avalia participação individual, e a ausência de participação de um
@@ -49,7 +49,7 @@ Como não há par para diluir o conhecimento, valem três compromissos:
 ## 2. Responsabilidades
 
 ### Scrum Master
-Conduz as cerimônias, mantém o board atualizado e acompanha o avanço contra o cronograma. Remove
+Conduz as cerimônias, mantém as issues e os marcos em dia e acompanha o avanço contra o cronograma. Remove
 impedimentos e é quem levanta a mão quando a velocidade real não sustenta a carga planejada. Garante que
 cada orientação tenha algo executável para mostrar.
 
@@ -74,8 +74,9 @@ técnica. É quem verifica, ao fim do semestre, se um terceiro consegue subir o 
 README.
 
 ### Substituição
-Cada papel tem um substituto natural definido no início de cada sprint. Nenhuma história crítica fica com
-um único responsável — mitigação dos riscos R4 e R6 do [cronograma](05-cronograma.md).
+O combinado é definir, no início de cada sprint, um substituto para cada papel (risco R6 do
+[cronograma](05-cronograma.md)). A exceção é a trilha do núcleo, que tem um responsável único por decisão da
+equipe. Nela, a mitigação é a transferência do conhecimento (R4).
 
 ---
 
@@ -90,7 +91,12 @@ Uma história só é considerada concluída quando **todos** os itens abaixo for
 - [ ] A autorização por perfil foi verificada no servidor, quando a história expõe um endpoint
 - [ ] A documentação afetada foi atualizada no mesmo Pull Request
 - [ ] A funcionalidade foi demonstrada rodando, e não apenas descrita
-- [ ] A *issue* correspondente foi movida para Concluído no board
+- [ ] A *issue* correspondente foi fechada, com o Pull Request que a entregou
+
+> **O que falta cumprir.** Até 28/11, os 123 Pull Requests mesclados tiveram revisão pedida, mas **nenhum
+> tem a aprovação de outro integrante registrada no GitHub**. A regra continua valendo, e a pendência está no
+> RNF25 ([11 — Rastreabilidade](11-rastreabilidade.md)). O documento de cada entrega traz os números
+> daquele momento.
 
 ---
 
@@ -100,19 +106,21 @@ Uma história só é considerada concluída quando **todos** os itens abaixo for
 
 | Ramo | Uso |
 |---|---|
-| `main` | Sempre estável e executável. **Protegido**: recebe alterações apenas por Pull Request aprovado. |
+| `main` | Sempre estável e executável. **Protegido**: a regra pede Pull Request com uma aprovação e descarta a aprovação dada antes de um commit novo. Ela não exige a integração contínua verde nem vale para os administradores do repositório. |
 | `feat/<numero-issue>-<descricao-curta>` | Nova funcionalidade |
 | `fix/<numero-issue>-<descricao-curta>` | Correção |
 | `docs/<descricao-curta>` | Somente documentação |
+| `test/<descricao-curta>` | Somente testes |
+| `chore/<descricao-curta>` | Organização do repositório e tarefas de apoio |
 | `spike/<descricao-curta>` | Investigação técnica sem compromisso de mesclagem |
 
 Exemplo: `feat/54-otimizador-cuda`
 
 ### Commits
 
-Formato: `<tipo>: <o que mudou e por quê>`
+Formato: `<tipo>: <o que mudou e por quê>`, com a área entre parênteses quando ajuda, como em `fix(api): …`.
 
-Tipos: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `chore`
+Tipos: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `chore`, `ci`, `build` e `spike`
 
 ```
 feat: recusar importação sem período informado
@@ -125,11 +133,13 @@ Mensagens em português, explicando **o porquê** e não apenas o quê. O "o qu�
 
 ### Pull Requests
 
-- Título referenciando a issue: `H54 · Otimizador em CUDA (#54)`
-- Descrição preenchendo o modelo do repositório: o que muda, como testar, o que ficou de fora
-- **Ao menos um revisor** que não seja o autor
-- CI verde antes da mesclagem
-- Mesclagem por *squash*, mantendo o histórico de `main` legível
+- Título no formato do commit, com a história ou a issue quando couber, como em `docs: o README com os nove
+  itens do enunciado (H109)`
+- Descrição preenchendo o modelo do repositório: o que muda, a issue, como testar e o que ficou de fora
+- **Revisão pedida** a quem não é o autor. O `.github/CODEOWNERS` também convida o dono de cada pasta alterada
+- CI verde antes da mesclagem. É combinado da equipe: a proteção da `main` não a exige
+- Mesclagem com **commit de merge**, que preserva cada commit e a autoria de cada um. Os 123 Pull Requests
+  mesclados até 28/11 entraram assim
 
 ---
 
@@ -165,13 +175,15 @@ implementação. Toda reunião apresenta **evolução prática**. O roteiro fixo
 |---|---|
 | **Issues** | Uma por história do backlog, com critérios de aceite no corpo |
 | **Labels** | Épico (`E1`…`E9`), prioridade (`must`, `should`, `could`), tipo (`feat`, `fix`, `docs`, `test`, `spike`) |
-| **Milestones** | Uma por sprint, com a data de encerramento |
-| **Project (board)** | Colunas: Backlog · Sprint atual · Em andamento · Revisão · Concluído |
-| **Pull Requests** | Toda alteração em `main`; revisão obrigatória |
-| **Actions** | Análise estática e testes a cada Pull Request |
+| **Milestones** | Um por sprint semanal e, a partir da Sprint 06, um por sprint da disciplina |
+| **Project (board)** | Usado só no começo: tem 16 itens, e a última mudança foi em 21/09 |
+| **Pull Requests** | Toda alteração em `main`, com revisão pedida (seção 4) |
+| **Actions** | Análise estática e testes a cada Pull Request, em cinco verificações |
 
-O board é a fonte da verdade sobre o andamento. O documento
-[04 — Product Backlog](04-product-backlog.md) é o retrato aprovado na Sprint 1.
+**As issues e os marcos são a fonte da verdade sobre o andamento**: cada história e cada defeito tem a sua
+issue, e o marco diz de que sprint ela é. O documento
+[04 — Product Backlog](04-product-backlog.md) começou como o retrato aprovado na Sprint 1 e recebe cada
+história nova.
 
 ---
 
@@ -196,9 +208,9 @@ correspondente. O que não está escrito no repositório não aconteceu.
 | Testes do sistema no ar | Antes de cada entrega: os roteiros de ponta a ponta da API (`api/e2e/`) e os casos pela tela (`scripts/testar_na_tela.py`), com o catálogo e a estratégia em [`12-plano-de-testes.md`](12-plano-de-testes.md) |
 | Testes de segurança | Autorização, injeção e sessão cobertos por teste (RNF12, RNF13, RNF14) |
 | Análise estática | Executada na CI a cada Pull Request |
-| Revisão por par | Obrigatória, sem exceção, e registrada no GitHub com a aprovação de quem revisou (RNF25) |
+| Revisão por par | É a regra, com a aprovação registrada no GitHub (RNF25). Até 28/11, nenhuma aprovação foi registrada, e isso é uma pendência (seção 3) |
 | Programação em par | Prevista para as histórias do núcleo em C++/CUDA, e não aconteceu: o núcleo ficou com uma pessoa só (seção 2, R4). A revisão por PR e a apresentação à equipe fazem esse papel |
-| Reprodutibilidade | Validada por integrante que não escreveu a parte (RNF27) |
+| Reprodutibilidade | O script `scripts/instalar_do_zero.py` segue o README num clone novo e confere a instalação. A validação por um integrante que não escreveu a parte (RNF27) é a H72, e ainda falta |
 
 ---
 

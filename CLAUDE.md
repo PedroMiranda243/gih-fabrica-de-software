@@ -176,7 +176,7 @@ entende o motor do projeto, a banca pode perguntar a quem não sabe responder. C
 - Toda decisão não óbvia vira ADR em `docs/07-arquitetura-preliminar.md`, não só comentário no código
 - O código do núcleo é apresentado à equipe antes da gravação dos vídeos, com alguém além do autor
   conseguindo explicar o que o kernel faz e por quê. Estava previsto para as revisões das Sprints 10 e 11, que
-  fecharam antes dela (`docs/06`, seção 2)
+  fecharam antes dela (`docs/06`, seção 1)
 - Os comentários no `nucleo/` explicam o *porquê* com mais rigor que no resto do projeto
 
 ### Como evitar conflito de merge
@@ -484,6 +484,13 @@ frente com alguma, a resposta já está aqui.
   "Calcular plano" (#190). Campo que a tela lê precisa de teste **na API**, e é a captura com a API no ar que junta
   os dois lados.
 
+- **O valor que a tela compara precisa ser um que o sistema grava.** A interface nova comparava a origem da
+  categoria com `SUGERIDA_IA`, um valor que existe no enum e nunca é gravado: a importação grava `INFERIDA`. A
+  categoria sugerida parecia confirmada, e ninguém conseguia confirmá-la (#329). Nenhum teste pegou: as
+  amostras e a base de demonstração só tinham categorias confirmadas. Teste cada caso, inclusive o que a base
+  de demonstração não tem. E, ao trocar uma tela, compare também **os comportamentos que a suíte antiga
+  cobria**: um teste por requisito não bastou (ADR-015, adendo).
+
 - **Desconfie do instrumento antes do resultado.** Uma auditoria de contraste lia as cores com regex
   esperando `rgb()`; como as cores eram `oklch()`, o regex lia zeros e acusava falha catastrófica que não
   existia. O mesmo padrão deu falso positivo em testes de XSS feitos com regex sobre HTML. Meça contraste
@@ -494,7 +501,7 @@ frente com alguma, a resposta já está aqui.
   (H47), o ganho do OpenMP em 1.024 planos saiu **7,5x numa execução e 13,9x na seguinte**, no mesmo cenário
   e no mesmo binário: cinco repetições de uma passada sub-milissegundo são ruído. Calibre quantas repetições
   cabem num alvo de tempo (~300 ms), aqueça antes de medir e reporte **mediana de várias execuções**. Sem
-  isso, a Sprint 12 vai colocar num gráfico um número que não se reproduz na frente da banca.
+  isso, o gráfico mostra um número que não se reproduz na frente da banca.
 
 - **A medição paralela oscila mais que a serial — reporte dispersão.** No mesmo teste, o tempo serial repetiu
   em 0,1% entre execuções enquanto o paralelo variou 45%. Um número único de *speedup* esconde isso.
@@ -622,9 +629,13 @@ frente com alguma, a resposta já está aqui.
 | Prazos, marcos e riscos | [`docs/05-cronograma.md`](docs/05-cronograma.md) |
 | Papéis, cerimônias, Definition of Done | [`docs/06-equipe-e-processo.md`](docs/06-equipe-e-processo.md) |
 | Arquitetura e decisões registradas | [`docs/07-arquitetura-preliminar.md`](docs/07-arquitetura-preliminar.md) |
+| Tabelas, chaves, índices e o que o banco garante | [`docs/08-modelo-de-dados.md`](docs/08-modelo-de-dados.md) |
+| Cores, tipografia, estados e o mapa das telas | [`docs/09-sistema-visual.md`](docs/09-sistema-visual.md) |
+| Os diagramas de classes | [`docs/10-diagrama-de-classes.md`](docs/10-diagrama-de-classes.md) |
 | Onde cada requisito está: rota, tela e teste | [`docs/11-rastreabilidade.md`](docs/11-rastreabilidade.md) |
 | Cada rota da API: quem pode, parâmetros, corpo, respostas e exemplos | [`docs/13-api.md`](docs/13-api.md) |
 | Como se testa, e os casos executados pela tela | [`docs/12-plano-de-testes.md`](docs/12-plano-de-testes.md) |
+| Os números medidos, e como refazer cada medição | [`docs/medicoes/`](docs/medicoes/README.md) |
 | Desenvolver, testar, medir, administrar pelo terminal e gerar as entregas | [`docs/14-guia-de-operacao.md`](docs/14-guia-de-operacao.md) |
 | Ramos, commits, Pull Requests | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 

@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.5 — 16/11/2026 · a categoria nova pelo cadastro, no UC04 (2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
+**Versão:** 2.6 — 28/11/2026 · os fluxos conferidos no sistema, um a um: quem só lê cada caso de uso, o bloqueio por tentativas, a importação, a categoria sugerida, o painel, a mobilidade, a configuração dos limiares e a campanha (2.5 — 16/11/2026, a categoria nova pelo cadastro, no UC04; 2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
 
 ---
 
@@ -29,7 +29,8 @@
 > A figura acima é a da Sprint 1, com os quatorze casos de então, e é a que foi entregue. O diagrama de hoje,
 > com os dezesseis — o UC15, consultar e exportar relatórios, entrou na Sprint 07 da disciplina, e o UC16,
 > consultar a ajuda, na Sprint 08 —, é o de baixo, com os casos agrupados pelas áreas do menu. Uma linha até a
-> área quer dizer todos os casos dela; o detalhe de quem faz o quê está na matriz da seção 4.
+> área quer dizer todos os casos dela, e a linha tracejada quer dizer somente leitura; o detalhe de quem faz o
+> quê está na matriz de permissões da seção 3.
 
 <!-- diagrama: casos-de-uso-atual -->
 ```mermaid
@@ -74,13 +75,14 @@ flowchart LR
     PAR --- ACESSO
     GES --- ANALISE
     ANL --- ANALISE
-    ADM --- UC15
     GES --- UC07 & UC08 & UC09
     ADM --- UC07 & UC09
     GES --- COMUNICACAO
     ANL --- UC10
     ADM --- ADMINISTRACAO
     PAR --- PORTAL
+    ADM -.- UC03 & UC05 & UC06 & UC15
+    ANL -.- UC08 & UC11
 ```
 
 ---
@@ -93,8 +95,8 @@ flowchart LR
 | **UC02** | Gerenciar usuários e perfis | Administrador | RF03, RF04, RF05, RF52, RF54, RF56 |
 | **UC03** | Importar relatório de desempenho | Analista, Gestor | RF09, RF10, RF11, RF12, RF13 |
 | **UC04** | Gerenciar parceiros e categorias | Analista, Gestor | RF14, RF15, RF16, RF50 |
-| **UC05** | Consultar painel e ranking | Gestor, Analista | RF17, RF18, RF19, RF20, RF23, RF24, RF25 |
-| **UC06** | Analisar mobilidade do Top N | Gestor, Analista | RF22 |
+| **UC05** | Consultar painel e ranking | Gestor, Analista | RF17, RF18, RF19, RF20, RF21, RF23, RF24, RF25 |
+| **UC06** | Analisar mobilidade do Top N | Gestor, Analista | RF21, RF22 |
 | **UC07** | Treinar modelo de previsão | Administrador, Gestor | RF27, RF28 |
 | **UC08** | Configurar e executar otimização de campanha | Gestor | RF29, RF30, RF31, RF35, RF53 |
 | **UC09** | Comparar desempenho serial, paralelo e GPU | Gestor, Administrador | RF32, RF33, RF34, RF51 |
@@ -120,7 +122,7 @@ flowchart LR
 | UC08 Executar otimização | — | ● | ○ | — |
 | UC09 Benchmark | ● | ● | — | — |
 | UC10 Gerar mensagens | — | ● | ● | — |
-| UC11 Aprovar mensagem | — | ● | — | — |
+| UC11 Aprovar mensagem | — | ● | ○ | — |
 | UC12 Assistente | — | ● | ● | — |
 | UC13 Meu desempenho | — | — | — | ● |
 | UC14 Auditoria | ● | — | — | — |
@@ -133,10 +135,18 @@ No UC03, o "somente leitura" do Administrador é o **histórico das importaçõe
 período, quando e quanto — que o RF13 lhe atribui. Importar continua sendo de Gestor e Analista. A matriz
 dizia "sem acesso" e contradizia o RF13; o RF13 é o que vale.
 
+No UC05, o Administrador lê o painel. A lista de parceiros, com filtros, busca e CSV (RF23 a RF25), é do
+Gestor e do Analista. Os limiares da segmentação (RF21) são o contrário: só o Administrador os vê e muda, na
+tela Configuração (UC05, A6).
+
 No UC08, o "sem acesso" do Administrador tem a mesma exceção. O RF34 lhe dá o **histórico das execuções
 do otimizador**: quem calculou, quando, com que parâmetros, em que modo, em quanto tempo e com que
 resultado. O plano de cada execução, parceiro a parceiro, continua sendo da campanha, e só o Gestor e o
 Analista o abrem. Decisão de 26/09/2026, na H58.
+
+No UC11, o Analista lê a fila de mensagens e o histórico das decisões (RF37 e RF40), mas não aprova, não
+edita e não rejeita (RN06). Até a versão 2.5 a matriz dizia "sem acesso", o que contradizia os dois
+requisitos e as rotas, que já davam a ele essa leitura.
 
 No UC15, o Administrador abre só o **relatório de operações**, que sai da trilha de auditoria dele (UC14). Os
 de desempenho, de risco e de campanha mostram dados de parceiros, e são do Gestor e do Analista.
@@ -199,8 +209,11 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 - **A1 — Credenciais inválidas.** No passo 3, o sistema retorna mensagem genérica de falha, **idêntica** para
   usuário inexistente e para senha incorreta, e incrementa o contador de tentativas da origem. Retorna ao
   passo 2.
-- **A2 — Origem bloqueada.** Se a origem acumulou 5 falhas, o sistema recusa novas tentativas por 15 minutos,
-  informando apenas que o acesso está temporariamente indisponível.
+- **A2 — Origem bloqueada.** O sistema conta as falhas da mesma origem nos últimos 15 minutos, depois da última
+  entrada certa. Com 5 falhas, recusa novas tentativas, até com a senha certa, e responde: "Muitas
+  tentativas. Aguarde alguns minutos antes de tentar de novo." A janela anda com o tempo: a entrada volta
+  quando restarem menos de 5 falhas nos últimos 15 minutos. O bloqueio é por origem, e não por conta, para que
+  ninguém trave a conta de outra pessoa.
 - **A3 — Usuário desativado.** O sistema responde com a mesma mensagem genérica de A1, sem revelar o estado
   da conta.
 - **A4 — Troca da própria senha** (RF07). Já autenticado, o usuário abre **Minha conta**, pelo nome dele no
@@ -264,7 +277,8 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
   uma consulta prévia, que deixaria uma janela entre a checagem e a gravação.
 - **E2 — Último administrador ativo.** O sistema impede desativar ou rebaixar a última conta de
   Administrador ativa: sem ela, ninguém mais conseguiria gerenciar usuários e o RF03 ficaria impossível de
-  cumprir sem intervenção direta no banco.
+  cumprir sem intervenção direta no banco. O aval da equipe para esta trava e para a desativação que encerra
+  as sessões na hora (A2) foi pedido na issue #21, e ainda não foi dado.
 
 ---
 
@@ -282,28 +296,34 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 
 1. O usuário abre a tela de importação.
 2. Informa **a data inicial e a data final do período** — campos obrigatórios.
-3. Cola o texto do relatório ou seleciona um arquivo CSV.
+3. Cola o texto do relatório ou seleciona um arquivo CSV, e pede a prévia.
 4. O sistema analisa o conteúdo e identifica, por parceiro, o faturamento e o número de pedidos.
 5. O sistema apresenta uma **prévia** com: registros reconhecidos, registros rejeitados e o motivo de cada
    rejeição, além dos parceiros ainda não cadastrados.
 6. O usuário confere a prévia e confirma.
-7. O sistema grava as métricas, cadastra os parceiros novos e recalcula a segmentação de toda a base.
+7. O sistema grava as métricas, cadastra os parceiros novos e recalcula a segmentação do período importado e
+   dos posteriores a ele.
 8. O sistema registra a importação no histórico com autor, data e período, e registra o evento na auditoria.
-9. O sistema exibe o resumo: total gravado, total rejeitado e link para o painel do período.
+9. O sistema exibe o resumo: total gravado, total rejeitado e o caminho para o painel, que abre no período
+   mais recente.
 
 **Fluxos alternativos**
 
 - **A1 — Período não informado.** No passo 2, o sistema **recusa** o avanço e explica que sem o período as
   métricas não podem ser posicionadas na linha do tempo (RN03). Não há valor padrão.
-- **A2 — Período já importado.** No passo 5, o sistema alerta que o período já existe e oferece duas opções
-  explícitas: substituir os dados existentes ou cancelar. O padrão é cancelar.
-- **A3 — Parceiros novos detectados.** No passo 5, o sistema lista os nomes ainda não cadastrados e **sugere**
-  uma categoria para cada um, marcada como sugestão não confirmada (RN05). O usuário pode confirmar,
-  corrigir ou deixar em branco.
-- **A4 — Formato não reconhecido.** Se nenhuma linha for interpretável, o sistema informa que o formato não
-  foi reconhecido e exibe as três primeiras linhas recebidas para ajudar o usuário a identificar o problema.
+- **A2 — Período já importado.** No passo 5, a prévia avisa que o período já existe. Ao gravar, o sistema diz
+  quantos registros seriam apagados, quem os importou e quando, e oferece duas opções explícitas: substituir
+  ou cancelar. Sem a escolha da pessoa, nada muda.
+- **A3 — Parceiros novos detectados.** No passo 5, a prévia marca como "novo" cada nome ainda não cadastrado.
+  Ao gravar, se o nome aponta uma categoria só, ela entra como **sugestão não confirmada** (RN05); se não, o
+  parceiro fica sem categoria. Confirmar, corrigir ou deixar em branco é no cadastro do parceiro (UC04, A3).
+- **A4 — Formato não reconhecido.** Se o conteúdo estiver vazio, sem um separador conhecido, sem as colunas
+  necessárias ou sem nenhuma linha de dados, o sistema diz o que não reconheceu e o que o relatório precisa
+  ter. Mostrar as três primeiras linhas recebidas ainda não foi feito: a API devolve as primeiras linhas, ou
+  só o cabeçalho, conforme o caso, e a tela não as mostra (#332).
 - **A5 — Rejeição parcial.** Se parte dos registros falhar na validação, o usuário pode prosseguir com os
-  válidos; os rejeitados ficam listados no resumo para correção posterior.
+  válidos. A prévia lista cada linha rejeitada, com o motivo; depois de gravar, o resumo e o histórico trazem
+  só a quantidade. Corrigir é importar o período de novo, com a substituição (A2).
 
 **Exceções**
 
@@ -326,26 +346,30 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 
 **Fluxo principal**
 
-1. O usuário abre a lista de parceiros, com busca por nome e filtro por categoria e situação.
+1. O usuário abre a lista de parceiros, com busca por nome e filtros por categoria, segmento, status e situação.
 2. Seleciona um parceiro ou inicia um cadastro novo.
 3. Informa nome, categoria, status comercial e dados de contato.
 4. O sistema grava e passa a considerar o parceiro nas consultas do período corrente.
 
 **Fluxos alternativos**
 
-- **A1 — Parceiro criado pela importação.** Parceiro novo detectado em um relatório entra **sem categoria**
-  (UC03, A3). Ele aparece na lista marcado como pendente de classificação.
+- **A1 — Parceiro criado pela importação.** Parceiro novo detectado em um relatório entra com a categoria
+  sugerida pelo nome ou sem categoria (UC03, A3). Na lista, a categoria não confirmada tem o selo
+  "sugerida", e quem está sem categoria aparece com um travessão. Os dois são pendentes de classificação (RN05).
 - **A2 — Sugestão de categoria.** O sistema sugere uma categoria a partir do nome e a apresenta
   explicitamente como **sugestão não confirmada** (RF15). Enquanto ninguém confirmar, ela não conta para
   ação comercial por categoria — é RN05, e existe para que um parceiro classificado por engano não entre
   numa campanha à qual não pertence.
 - **A3 — Confirmação ou correção.** O usuário confirma a sugestão, corrige para outra categoria ou deixa em
-  branco. Categoria em branco é resultado aceitável: melhor vazio que palpite gravado como se fosse decisão.
+  branco. Se nada mais mudou no cadastro, o botão é "Confirmar a categoria"; se algo mudou, salvar também a
+  confirma, e o campo avisa isso antes. Confirmar e trocar ficam no histórico do cadastro, com autor e data
+  (RF50). Categoria em branco é resultado aceitável: melhor vazio que palpite gravado como se fosse decisão.
 - **A4 — Desativação.** Parceiro desativado deixa de entrar em novas campanhas, mas o histórico de métricas
   dele permanece — apagá-lo falsearia as séries dos períodos já fechados.
 - **A5 — Massa de demonstração.** O Administrador gera uma rede sintética de 100 a 10.000 parceiros com
-  múltiplos períodos (RF16), para demonstração e para o benchmark do otimizador. **Nenhum dado real de
-  operação entra no sistema por esse caminho.**
+  múltiplos períodos (RF16), para demonstração. É pelo terminal, sem tela (nota 3 de
+  [11 — Rastreabilidade](11-rastreabilidade.md)); o benchmark do otimizador monta o próprio problema
+  (UC09). **Nenhum dado real de operação entra no sistema por esse caminho.**
 - **A6 — Categoria nova.** Nenhuma das categorias serve: o usuário cria uma no próprio cadastro ("Nova
   categoria"), e ela já fica escolhida — o parceiro continua por salvar. O nome repetido é recusado embaixo
   do campo (#269).
@@ -365,7 +389,7 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 | **Objetivo** | Entender o desempenho da rede no período e identificar quem merece atenção |
 | **Pré-condições** | Usuário autenticado; existe ao menos um período importado |
 | **Pós-condições** | Nenhuma alteração de estado — caso de uso de consulta |
-| **Requisitos** | RF17, RF18, RF19, RF20, RF23, RF24, RF25, RF28, RF30; regras RN01, RN02, RN04 |
+| **Requisitos** | RF17, RF18, RF19, RF20, RF21, RF23, RF24, RF25, RF28, RF30; regras RN01, RN02, RN04 |
 
 **Fluxo principal**
 
@@ -373,10 +397,12 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 2. O sistema apresenta os indicadores consolidados do período mais recente: faturamento total, número de
    pedidos, ticket médio, parceiros ativos e a variação de cada um em relação ao período anterior.
 3. O sistema apresenta o gráfico da série histórica da unidade.
-4. O sistema apresenta a lista de parceiros com posição no ranking, posição anterior, faturamento, pedidos,
-   ticket médio, variação e **segmento**.
-5. O usuário aplica filtros por categoria e segmento, ordena por qualquer coluna ou busca por nome.
-6. O sistema atualiza a lista conforme os critérios.
+4. O sistema apresenta o ranking de parceiros com posição, posição anterior, faturamento, pedidos, ticket
+   médio, variação e **segmento**.
+5. No painel, o usuário escolhe o período e a categoria (A4). Para filtrar por segmento, status e situação,
+   ordenar pelo nome ou pelas colunas de desempenho e de risco, ou buscar por nome, ele abre a lista de
+   parceiros.
+6. O sistema atualiza o painel ou a lista conforme os critérios.
 7. O usuário seleciona um parceiro e o sistema exibe a série histórica individual.
 
 **Fluxos alternativos**
@@ -385,7 +411,7 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
   orientando o usuário a importar o primeiro relatório, com atalho para UC03.
 - **A2 — Período único.** Com apenas um período, não há comparação possível: o sistema exibe os valores
   absolutos e informa que variação e segmentação por tendência exigem histórico.
-- **A3 — Exportação.** No passo 6, o usuário solicita a exportação e o sistema gera um CSV contendo
+- **A3 — Exportação.** Na lista de parceiros, o usuário solicita a exportação e o sistema gera um CSV contendo
   exatamente a visão filtrada em tela (RF25).
 - **A4 — Outro período, ou uma categoria.** No passo 2, o usuário escolhe um período entre os importados,
   uma categoria, ou os dois. Os indicadores, a série, a distribuição por segmento e o ranking passam a ser
@@ -401,11 +427,20 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
   com o caminho para o cadastro e para o plano. A previsão parte do período em que o modelo foi treinado,
   e não acompanha o período escolhido no A4; a categoria, sim. Sem modelo treinado ou sem plano, o bloco
   diz o que falta. O Administrador, que não abre a campanha, não o vê.
+- **A6 — Os limiares da segmentação** (RF21). O Administrador abre a **Configuração** (`/configuracao`), vê os
+  três limiares em vigor — o tamanho do Top, os períodos de tendência e os de recém-chegado (RN01) — e quem
+  os mudou por último. Ele muda os valores, e a tela pede a confirmação, dizendo o efeito. O sistema grava,
+  registra na auditoria o valor de antes e o novo e **reclassifica o período mais recente** na mesma
+  operação. A tela avisa que os períodos anteriores mantêm a classificação que tinham; para reclassificá-los,
+  há o comando `reprocessar-segmentos` ([14 — Guia de operação](14-guia-de-operacao.md)). Sem período
+  importado, os valores valem a partir da próxima importação. Um valor fora dos limites é recusado embaixo
+  do campo.
 
 **Exceções**
 
-- **E1 — Consulta acima do limite de tempo.** Se a consulta exceder o tempo previsto em RNF03, o sistema
-  apresenta o resultado paginado e registra a ocorrência para análise de desempenho.
+- **E1 — Consulta acima do limite de tempo.** O ranking e a lista de parceiros são sempre paginados, e o RNF03
+  é conferido por medição ([`docs/medicoes`](medicoes/README.md)). Registrar a ocorrência de uma consulta
+  acima do tempo, para análise de desempenho, ainda não foi feito (#333).
 
 ---
 
@@ -417,26 +452,31 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 | **Objetivo** | Saber quem entrou e quem saiu do grupo dos maiores entre dois períodos |
 | **Pré-condições** | Usuário autenticado; existem **pelo menos dois** períodos importados |
 | **Pós-condições** | Nenhuma alteração de estado — caso de uso de consulta |
-| **Requisitos** | RF22; regra RN02 |
+| **Requisitos** | RF21, RF22; regra RN02 |
 
 **Fluxo principal**
 
-1. O usuário seleciona o período corrente e o período de comparação.
+1. O usuário abre o painel e, se quiser, escolhe o período; sem escolha, vale o mais recente. A comparação é
+   com o período imediatamente anterior.
 2. O sistema calcula o **ranking por faturamento** de cada um dos dois períodos.
-3. O sistema compara as duas listas de posições e apura quem entrou no Top N, quem saiu e quem se manteve.
-4. O sistema exibe as três listas, com a posição anterior e a atual de cada parceiro.
+3. O sistema compara as duas listas de posições e apura quem entrou no Top N e quem saiu.
+4. O sistema mostra quantos entraram e quantos saíram. Com um clique, mostra os nomes, com a posição anterior
+   e a atual de cada um. Quem saiu e não vendeu no período aparece como "sem faturamento".
 
 **Fluxos alternativos**
 
-- **A1 — Top N configurável.** O tamanho do Top N vem da configuração da segmentação (RF21), não de um
-  valor fixo em código.
-- **A2 — Sem movimentação.** Se ninguém entrou nem saiu, o sistema diz isso explicitamente, em vez de
-  mostrar três listas vazias sem explicação.
+- **A1 — Top N configurável.** O tamanho do Top N vem da configuração da segmentação (RF21; UC05, A6), não de
+  um valor fixo em código.
+- **A2 — Sem movimentação.** Se ninguém entrou nem saiu, o sistema mostra "0 entraram · 0 saíram", sem listas.
 
 **Exceções**
 
-- **E1 — Um único período disponível.** Mobilidade exige comparação. O sistema informa que é preciso ao
-  menos um período anterior e oferece o caminho para a importação, em vez de exibir uma tela vazia.
+- **E1 — Sem período anterior.** Mobilidade exige comparação. Se o período é o primeiro, o sistema mostra "Sem
+  período anterior para comparar", e não zero.
+
+> **O que mudou na versão 2.6.** Este caso de uso previa também escolher o período de comparação, listar quem
+> se manteve no Top e, sem período anterior, oferecer o caminho para a importação. A tela não faz essas três
+> coisas. O RF22 pede quem entrou e quem saiu entre dois períodos, e isso a tela mostra.
 
 > **A armadilha deste caso de uso.** A mobilidade **tem que ser lida do ranking**, nunca do segmento
 > armazenado. Como *Em Risco* tem precedência sobre *Top* (RN01), um parceiro que está entre os N maiores
@@ -485,8 +525,8 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 > métricas lado a lado com as referências; dispara o treino com confirmação e acompanha o andamento até o
 > resultado — entrou em uso, ficou a anterior com o motivo (A1), ou falhou. O treino roda fora da
 > requisição, um por vez (ADR-010). As previsões aparecem no **cadastro do parceiro**, marcadas como
-> estimativa, com o período-base e a versão; sem previsão, o motivo da RN09. Alimentar o otimizador (passo
-> 6) é da Sprint 9–10, quando ele existir.
+> estimativa, com o período-base e a versão; sem previsão, o motivo da RN09. As previsões da versão em uso
+> também alimentam o otimizador (passo 6; UC08).
 
 ---
 
@@ -503,9 +543,10 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 **Fluxo principal**
 
 1. O usuário abre a tela de campanha.
-2. Informa os parâmetros: orçamento total, número máximo de ações, período de aplicação e o catálogo de ações
-   disponíveis com o custo unitário de cada uma.
-3. Opcionalmente define cotas por categoria — por exemplo, ao menos 30% das ações destinadas à cauda longa.
+2. Informa os parâmetros: orçamento total, número máximo de ações e período de aplicação. O catálogo, com o
+   custo e o efeito de cada ação, fica na mesma tela, e o Gestor o edita.
+3. Opcionalmente define a cota mínima da cauda longa — por exemplo, ao menos 30% das ações — e cotas mínimas
+   e máximas por categoria. São campos separados (RN11).
 4. Opcionalmente escolhe o modo de execução; se não escolher, o sistema seleciona o modo disponível mais
    rápido (RF32).
 5. O usuário dispara a otimização.
@@ -521,8 +562,9 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 - **A1 — Restrições inviáveis.** No passo 7, se as restrições forem mutuamente incompatíveis — por exemplo,
   cota mínima por categoria que excede o orçamento —, o sistema **não retorna plano parcial** (RN07):
   informa a inviabilidade e aponta qual restrição foi violada.
-- **A2 — Orçamento superior ao necessário.** Se o orçamento comportar ações para toda a base elegível, o
-  sistema retorna o plano completo e informa a sobra, sugerindo ampliar o catálogo de ações.
+- **A2 — Orçamento superior ao necessário.** Se o plano não usar todo o orçamento ou todas as ações
+  permitidas, o sistema mostra a **folga** de cada um. A sugestão de ampliar o catálogo, prevista até a versão
+  2.5, não foi feita, e nenhum requisito a pede.
 - **A3 — Comparação de cenários.** O usuário executa uma segunda otimização com parâmetros diferentes e
   solicita a comparação lado a lado dos dois planos (RF35).
 - **A4 — GPU indisponível.** Se o modo GPU for solicitado sem placa compatível, o sistema executa em CPU
@@ -533,8 +575,8 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 
 - **E1 — Modelo não treinado.** No passo 6, se não houver modelo treinado, o sistema interrompe e direciona
   o usuário para UC07.
-- **E2 — Execução excede o tempo limite.** O sistema encerra a execução, preserva a melhor solução encontrada
-  até o momento, sinaliza que o resultado é parcial e registra a ocorrência.
+- **E2 — Execução excede o tempo limite.** Depois de 120 s, a busca para e devolve o melhor plano viável que
+  encontrou até ali. O plano e o histórico dizem que o resultado é parcial.
 
 > **Na interface (Sprint 9 interna).** A tela **Campanha** (`/campanha`) diz, antes de qualquer campo,
 > quantos parceiros entram e quantos ficam fora, e por quê (RN11). O Gestor informa orçamento, máximo de
@@ -728,7 +770,7 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 
 | | |
 |---|---|
-| **Ator principal** | Gestor |
+| **Ator principal** | Gestor (o Analista só lê a fila e o histórico) |
 | **Objetivo** | Garantir que nenhuma comunicação chegue ao parceiro sem revisão humana |
 | **Pré-condições** | Usuário autenticado com perfil Gestor; existem mensagens pendentes (UC10) |
 | **Pós-condições** | Mensagem no estado aprovado ou rejeitado, com autor e data registrados |

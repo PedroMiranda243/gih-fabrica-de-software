@@ -16,6 +16,7 @@ deixa as quatro versões — Python, C++ serial, OpenMP e CUDA — no mesmo plan
 | `serial.py` | O genético com partidas independentes, em Python puro: o baseline de corretude e de tempo (H49, RNF02) |
 | `aleatorio.py` | O gerador sem estado (SplitMix64 por coordenadas), igual em Python, C++ e CUDA |
 | `exaustivo.py` | O ótimo por enumeração, para instâncias pequenas: a régua dos testes |
+| `cenario.py` | O cenário sintético do benchmark, do tamanho que o gestor pedir, com a mesma forma de uma campanha (H57) |
 | `nativo.py` | Chama o executável em C++ com o mesmo contrato de `serial.otimizar`, em qualquer modo, e confere a avaliação que ele devolve (ADR-012) |
 
 **O mesmo algoritmo em C++** (`cpp/`, H53a): o executável `gih-nucleo` lê a instância em texto e devolve o
@@ -25,6 +26,10 @@ do Python: 76x.
 
 | Arquivo | O que faz |
 |---|---|
+| `cpp/nucleo.hpp` | O que as versões em C++ dividem: a instância, a avaliação, o plano e a comparação entre dois planos |
+| `cpp/problema.cpp` | A avaliação de uma solução, como em `problema.py` |
+| `cpp/viabilidade.cpp` | A decisão exata de viabilidade, como em `viabilidade.py` |
+| `cpp/guloso.cpp` | Os dois planos gulosos, como em `guloso.py` |
 | `cpp/genetico.hpp` | Os passos que as versões fazem igual: sorteio, torneio, filho, a preparação e o relógio. O sorteio, o torneio, a elite e a fórmula de cada gene são compilados também para a GPU: é a mesma função nos dois lados |
 | `cpp/serial.cpp` | O genético serial, uma partida depois da outra (H53a) |
 | `cpp/openmp.cpp` | O genético com OpenMP: as partidas avançam juntas, e os filhos de cada geração são calculados em paralelo (H53b). O mesmo plano da serial com qualquer número de threads |
@@ -82,4 +87,4 @@ API. O `cudart` vai estático dentro do executável; o driver chega pelo `--gpus
 
 Os testes conferem o genético contra a enumeração exata em 40 instâncias pequenas sorteadas e a
 verificação de viabilidade contra a enumeração em 150. Também mostram onde o guloso fica abaixo do ótimo e
-fixam os valores do gerador que o C++ e o CUDA vão precisar reproduzir.
+fixam os valores do gerador, que o C++ e o CUDA reproduzem.

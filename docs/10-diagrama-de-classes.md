@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Entrega:** Sprint 02 acadêmica — arquitetura e modelagem
-**Versão:** 2.1 — 26/10/2026, os serviços e as rotas dos relatórios, da auditoria e da ajuda, e as tabelas contadas (2.0 — 28/09/2026, o sistema construído; 1.0 — 16/09/2026, a entrega da Sprint 02)
+**Versão:** 2.2 — 28/11/2026, o plano com zero ou mais itens, quem registra as tentativas de entrada, as quatro versões do núcleo e o que está implementado (2.1 — 26/10/2026, os serviços e as rotas dos relatórios, da auditoria e da ajuda, e as tabelas contadas; 2.0 — 28/09/2026, o sistema construído; 1.0 — 16/09/2026, a entrega da Sprint 02)
 
 > **Por que nove diagramas e não um.** O sistema tem três camadas com naturezas diferentes: entidades de
 > domínio (dados), serviços (regra de negócio) e núcleo computacional (C++/CUDA). Espremer as três num
@@ -269,7 +269,7 @@ Top N **não** pode ser derivada dele: um parceiro entre os N maiores mas em que
 <!-- diagrama: classes-dominio-nucleo -->
 ```mermaid
 classDiagram
-    direction LR
+    direction TB
 
     class Previsao {
         +int id
@@ -370,7 +370,7 @@ classDiagram
     }
 
     ExecucaoOtimizador "1" --> "0..1" PlanoCampanha : produz
-    PlanoCampanha "1" *-- "1..*" ItemPlano : compõe
+    PlanoCampanha "1" *-- "0..*" ItemPlano : compõe
     AcaoComercial "1" --> "0..*" ItemPlano : é alocada em
     ItemPlano "0..1" --> "0..*" Mensagem : justifica
     LoteMensagens "0..1" --> "0..*" Mensagem : gera
@@ -387,8 +387,10 @@ sai o mesmo plano (ADR-011).
 ao faturamento previsto mais a parte da perda que evita quando ele cairia — por isso uma ação de retenção
 vale mais para quem está em risco.
 
-**`PlanoCampanha` compõe `ItemPlano` (losango cheio).** Item sem plano não tem significado; apagar o plano
-apaga os itens.
+**`PlanoCampanha` compõe `ItemPlano` (losango cheio).** Item sem plano não tem significado. A composição é do
+modelo, e não uma exclusão automática: nenhuma chave apaga em cascata, e a aplicação não apaga planos
+([`docs/08`](08-modelo-de-dados.md), seção 5.1). Um plano também pode não ter itens: é o plano
+viável em que nenhuma ação cabe no orçamento com ganho.
 
 **`TreinoModelo` liga-se à `Previsao` pela versão, e não por chave (seta tracejada).** `rede-7` é a rede
 do treino 7; `referencia-7`, as contas simples medidas nele, que valem enquanto nenhuma rede superou as
@@ -396,7 +398,7 @@ referências (UC07-A1). O treino guarda a métrica da rede ao lado da de cada re
 é uma amostra; o modelo de dados tem todas.
 
 **`Mensagem` separa `texto_gerado` de `texto_final`.** Se o Gestor editar antes de aprovar, o original
-permanece — é o que permite responder depois *"o que a IA escreveu, e o que de fato foi enviado?"*, e
+permanece — é o que permite responder depois *"o que foi redigido, e o que de fato foi aprovado?"*, e
 medir se o modelo está acertando o tom. Ela guarda também os `fatos` que o código entregou para a redação e
 quem a redigiu — o modelo de linguagem ou o modelo fixo, com o motivo (ADR-013).
 
@@ -411,7 +413,8 @@ O domínio das seções 2 a 4 é **anêmico de propósito**: as entidades carreg
 de negócio vive nos serviços. A razão é testabilidade — a regra fica exercitável sem instanciar entidade,
 e o interpretador do relatório, por exemplo, é função pura de texto para resultado.
 
-Todos os módulos estão marcados **implementado**: existem em `api/app/` e estão cobertos por teste.
+Todos os módulos estão marcados **implementado**: existem em `api/app/` e estão cobertos por teste. A
+`RotaDeEntrada` (`rotas/autenticacao.py`) entra no desenho porque é ela que junta os serviços no login.
 
 <!-- diagrama: servicos-acesso -->
 ```mermaid
@@ -456,10 +459,18 @@ classDiagram
         +origem_de(request) str
     }
 
+    class RotaDeEntrada {
+        <<rota>>
+        +entrar(credenciais) SessaoResposta
+    }
+
     Dependencias --> Sessoes : valida a sessão
     Dependencias --> Auditoria : registra acesso negado
     Sessoes --> Seguranca : gera e confere o token
-    Bloqueio --> Auditoria : registra a tentativa
+    RotaDeEntrada --> Bloqueio : consulta e grava a tentativa
+    RotaDeEntrada --> Seguranca : confere a senha
+    RotaDeEntrada --> Sessoes : cria a sessão
+    RotaDeEntrada --> Auditoria : registra a entrada, a recusa e o bloqueio
 ```
 
 Duas decisões desta camada que valem registro:
@@ -704,10 +715,10 @@ conjunto que as cumpre cabe no máximo de ações e no orçamento pagando a aç�
 
 ---
 
-## 8. Núcleo computacional — as três implementações
+## 8. Núcleo computacional — as quatro versões
 
-Três implementações do **mesmo** algoritmo, para que o benchmark compare o que é comparável (RF32 a RF34).
-Todas recebem a `Instancia` e a semente e devolvem o mesmo plano — o sorteio é por coordenadas e a
+Quatro versões do **mesmo** algoritmo — Python, C++ serial, OpenMP e CUDA —, para que o benchmark compare o que
+é comparável (RF32 a RF34). No diagrama, as duas seriais aparecem juntas. Todas recebem a `Instancia` e a semente e devolvem o mesmo plano — o sorteio é por coordenadas e a
 aritmética é inteira (ADR-011). A serial existe em Python (Sprint 9 interna) e em C++ (H53a), e a OpenMP em
 C++ (H53b), todas com plano **idêntico** conferido por teste a cada PR. O executável é chamado pela API por
 processo (ADR-012). Na tela de campanha, o modo **serial** é o de Python, e o **CPU paralelo** é o OpenMP
@@ -768,22 +779,24 @@ para CPU paralela e avisa na interface (RNF06, ADR-004). Nunca se assume CUDA di
 ---
 
 
-## 9. O que já existe e o que está previsto
+## 9. O que está implementado
 
-Um diagrama que promete código inexistente é pior que diagrama nenhum, porque ninguém reconfere. A tabela
-abaixo separa os dois — e o repositório comprova cada linha da coluna ✅.
+Um diagrama que promete código inexistente é pior que diagrama nenhum, porque ninguém reconfere. Na entrega da
+Sprint 02, esta tabela separava o implementado do previsto. Hoje nada está previsto: tudo o que os diagramas
+mostram existe no repositório.
 
-| Camada | Implementado ✅ | Previsto ⏳ |
-|---|---|---|
-| Domínio | **as 20 entidades**, com restrições `CHECK` no banco | — |
-| Serviços | `seguranca`, `sessoes`, `bloqueio`, `auditoria`, `dependencias`, `leitor_relatorio`, `servico_importacao`, `servico_segmentacao`, `ranking`, `calculos`, `sugestao_categoria`, `servico_previsao`, `servico_otimizacao`, `servico_comparacao`, `servico_benchmark`, `desempenho`, `redator`, `guarda_numerica`, `servico_mensagens`, `servico_aprovacao`, `assistente`, `servico_relatorios`, `servico_auditoria`, `texto`, `formato`, `planilha`, `erros` | — |
-| Rotas | `/api/sessao`, `/api/usuarios`, `/api/importacoes`, `/api/parceiros`, `/api/categorias`, `/api/painel`, `/api/configuracao`, `/api/modelo`, `/api/campanha`, `/api/otimizacoes`, `/api/acoes-comerciais`, `/api/benchmark`, `/api/benchmarks`, `/api/mensagens`, `/api/meu-desempenho`, `/api/assistente`, `/api/auditoria`, `/api/relatorios`, `/api/ajuda`, `/api/health` — 81 operações em 20 grupos | — |
-| Núcleo | pacote `gih_nucleo`: instância, viabilidade exata, gulosos e o genético serial (H48, H49, H52); o mesmo genético em C++, idêntico ao Python (H53a), com OpenMP (H53b) e inteiro na GPU (H54a a H54c), com o mesmo plano nos quatro | — |
-| Modelo preditivo | pacote `gih_modelo`: variáveis, referências, rede e treino (H41 a H43, H46) | — |
+| Camada | Implementado |
+|---|---|
+| Domínio | **as 20 entidades**, com restrições `CHECK` no banco |
+| Serviços | `seguranca`, `sessoes`, `bloqueio`, `auditoria`, `dependencias`, `leitor_relatorio`, `servico_importacao`, `servico_segmentacao`, `ranking`, `calculos`, `sugestao_categoria`, `servico_previsao`, `servico_otimizacao`, `servico_comparacao`, `servico_benchmark`, `desempenho`, `redator`, `guarda_numerica`, `servico_mensagens`, `servico_aprovacao`, `assistente`, `servico_relatorios`, `servico_auditoria`, `texto`, `formato`, `planilha`, `rotulos`, `erros`, `registro` |
+| Rotas | `/api/sessao`, `/api/usuarios`, `/api/importacoes`, `/api/parceiros`, `/api/categorias`, `/api/painel`, `/api/configuracao`, `/api/modelo`, `/api/campanha`, `/api/otimizacoes`, `/api/acoes-comerciais`, `/api/benchmark`, `/api/benchmarks`, `/api/mensagens`, `/api/meu-desempenho`, `/api/assistente`, `/api/auditoria`, `/api/relatorios`, `/api/ajuda`, `/api/health` — 81 operações em 20 grupos |
+| Núcleo | pacote `gih_nucleo`: instância, viabilidade exata, gulosos e o genético serial (H48, H49, H52); o mesmo genético em C++, idêntico ao Python (H53a), com OpenMP (H53b) e inteiro na GPU (H54a a H54c), com o mesmo plano nos quatro |
+| Modelo preditivo | pacote `gih_modelo`: variáveis, referências, rede e treino (H41 a H43, H46) |
 
-Testes em 26/10/2026, na CI: **1.547 casos na API, com 97% de cobertura**; 250 na interface;
-277 no núcleo e 31 no modelo, nas suítes próprias de `nucleo/tests` e `modelo/tests`. Em 27/09 eram
-1.179 na API, com 97%. O sistema no ar se testa à parte, com o catálogo do
+As suítes ficam em `api/tests`, `web/src`, `nucleo/tests` e `modelo/tests`. O número de testes muda a cada
+entrega, e o resultado de cada uma fica em `docs/entrega/evidencias/`. Na 1.0.0-rc.1, em 27/11/2026, foram
+1.825 testes na API, 262 na interface, 277 no núcleo e 31 no modelo, sem falha e com 5 pulados
+(`sprint10/testes.txt`). O sistema no ar se testa à parte, com o catálogo do
 [`12-plano-de-testes.md`](12-plano-de-testes.md).
 
 ---
