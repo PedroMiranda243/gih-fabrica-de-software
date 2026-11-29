@@ -31,7 +31,7 @@ from app.config import config
 from app.dependencias import perfis_da_rota
 from app.modelos import Perfil
 
-VERSAO = "1.0.0-rc.1"
+VERSAO = "1.0.0-rc.2"
 
 DESCRICAO = """
 A API do **Growth Intelligence Hub**: recebe os relatórios de desempenho de uma rede de parceiros
