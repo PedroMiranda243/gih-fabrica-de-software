@@ -566,6 +566,16 @@ frente com alguma, a resposta já está aqui.
   resposta: fechar com dados por ler dá um erro de conexão comum, e o teste passa sem testar o defeito (#312).
   Rode o teste novo também no código antigo, e confira que ele falha pelo motivo certo.
 
+- **O corpo do pedido é lido antes do login.** O FastAPI monta o formulário ou o JSON e só depois chama a
+  dependência da sessão (#309). Por isso, um aviso de segurança do leitor de formulários vale também para quem
+  não entrou. O formulário simples é recusado antes da leitura (`SemFormularioSimples`, #340), e os limites
+  do `multipart` vêm da versão do `python-multipart`: não a volte atrás. Antes de atualizar o FastAPI ou o
+  Starlette, veja se a saída das dependências com `yield` continua antes da resposta: o commit depende disso.
+
+- **Não use `request.url` para registrar nem para decidir nada.** Ele é montado com o cabeçalho `Host`, que
+  vem de quem pede, e a auditoria podia guardar um caminho que não era o pedido (#341). Use `request.scope["path"]`;
+  `test_nenhum_modulo_le_o_caminho_de_request_url` cobra.
+
 ### Acesso de fora da máquina
 
 - **O sistema não sai da máquina, e o servidor de desenvolvimento, muito menos.** Toda porta do Compose é

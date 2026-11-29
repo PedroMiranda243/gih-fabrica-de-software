@@ -85,7 +85,7 @@ repositório oficial de cada projeto; e a do modelo de linguagem, com `ollama sh
 | `pydantic` | 2.14.3 | MIT | A validação do que entra e do que sai |
 | `pydantic-settings` | 2.7.0 | MIT | A leitura das variáveis de ambiente |
 | `argon2-cffi` | 23.1.0 | MIT | O hash das senhas |
-| `python-multipart` | 0.0.20 | Apache-2.0 | O envio de arquivos |
+| `python-multipart` | 0.0.34 | Apache-2.0 | O envio de arquivos |
 | **Modelo preditivo** | | | |
 | `torch` | 2.14.0+cpu | BSD-3-Clause, com partes em outras licenças permissivas | A rede neural, na CPU |
 | `numpy` | 2.4.6 | BSD-3-Clause, com partes em outras licenças permissivas | As contas do treino |
@@ -755,7 +755,9 @@ Atualize uma dependência por vez, em uma issue e um Pull Request próprios.
 1. **Confira a licença.** Só entram licenças permissivas, e nunca copyleft forte. Registre a escolha na issue.
 2. **Mude a versão no lugar certo:** `api/requirements.txt`, `modelo/requirements.txt` ou o `Dockerfile`. Em
    `web/`, use o `npm install`, que atualiza também o `package-lock.json`.
-3. **Se mudar o FastAPI ou o Pydantic**, exporte a documentação da API de novo com `scripts/exportar_api.py`.
+3. **Se mudar o FastAPI ou o Pydantic**, exporte a documentação da API de novo com `scripts/exportar_api.py`. No
+   FastAPI e no Starlette, confira também se os dados continuam sendo gravados **antes** de a resposta sair
+   ([#343](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/343)).
 4. **Rode todos os testes** e reconstrua as imagens com `docker compose up -d --build`.
 5. **Teste a instalação do zero** com `scripts/instalar_do_zero.py`, que sobe uma cópia separada do sistema.
 6. **Atualize a tabela de dependências** deste manual. O teste compara as versões.
@@ -840,6 +842,7 @@ sugerida.
 | Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços são aceitos como parceiros diferentes | O mesmo comércio pode aparecer duas vezes | [#307](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/307): depende de uma regra da equipe |
 | Errar a senha atual ao trocar a senha não tem limite nem registro | Quem já está na conta pode tentar a senha atual sem limite | [#308](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/308): depende de uma regra da equipe |
 | A API lê o corpo do pedido antes de conferir a sessão | Um pedido grande e sem sessão gasta memória | [#309](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/309). O sistema só atende a própria máquina e a rede privada |
+| O Starlette em uso tem avisos de segurança, e as versões corrigidas pedem outro FastAPI | Um só ainda atinge o sistema, com impacto muito baixo: um arquivo grande ocupa a API por um instante | [#343](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/343): depois da entrega, com todos os testes |
 | Quando não reconhece o formato do relatório, o sistema não mostra as primeiras linhas recebidas | Fica mais difícil achar o erro | [#332](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/332) |
 | As consultas mais lentas que o limite não são registradas | Só as medições mostram uma piora | [#333](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/333) |
 | As sessões vencidas e as tentativas de login continuam no banco | As duas tabelas crescem devagar | A ADR-007 já prevê a limpeza das sessões |
