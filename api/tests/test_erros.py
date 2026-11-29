@@ -6,8 +6,10 @@ reclamação ao registro no log.
 """
 from __future__ import annotations
 
+import ast
 import logging
 import re
+from pathlib import Path
 
 import pytest
 
@@ -16,6 +18,10 @@ from app.modelos import Perfil
 
 # As palavras das frases do Pydantic: "Input should be…", "Field required".
 EM_INGLES = re.compile(r"\b(Input|should|Field|required|valid)\b")
+
+# Os códigos que a equipe usa para achar uma regra, um requisito ou uma decisão.
+CODIGO_INTERNO = re.compile(r"\b(?:RNF?\d{2}|RF\d{2}|UC\d{2}|ADR-\d{3}|H\d{2,3})\b")
+APP = Path(__file__).resolve().parents[1] / "app"
 
 
 @pytest.fixture
@@ -192,3 +198,37 @@ def test_a_resposta_500_tambem_tem_nosniff(cliente, rota_que_falha):
 
     assert r.status_code == 500
     assert r.headers.get_list("x-content-type-options") == ["nosniff"]
+
+
+# =================================================== #337 · sem códigos internos
+def _textos_que_a_api_pode_mostrar(arquivo: Path) -> list[str]:
+    """As strings do código, sem as docstrings nem as descrições da documentação da API.
+
+    Essas duas são para quem mantém ou integra o sistema, e lá o código ajuda.
+    """
+    arvore = ast.parse(arquivo.read_text(encoding="utf-8"))
+    fora = set()
+    for no in ast.walk(arvore):
+        if isinstance(no, ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef):
+            if no.body and isinstance(no.body[0], ast.Expr):
+                fora.add(id(no.body[0].value))
+        elif isinstance(no, ast.keyword) and no.arg == "description":
+            fora.update(id(parte) for parte in ast.walk(no.value))
+    return [
+        no.value
+        for no in ast.walk(arvore)
+        if isinstance(no, ast.Constant) and isinstance(no.value, str) and id(no) not in fora
+    ]
+
+
+def test_nenhuma_mensagem_mostra_um_codigo_interno():
+    """Quem usa o sistema não sabe o que é "RN03": a mensagem diz o motivo por extenso."""
+    arquivos = [a for a in sorted(APP.rglob("*.py")) if a.name != "documentacao_api.py"]
+    assert len(arquivos) > 40
+    achados = [
+        (arquivo.relative_to(APP).as_posix(), texto)
+        for arquivo in arquivos
+        for texto in _textos_que_a_api_pode_mostrar(arquivo)
+        if CODIGO_INTERNO.search(texto)
+    ]
+    assert not achados, achados
