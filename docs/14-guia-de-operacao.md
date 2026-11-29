@@ -216,8 +216,9 @@ docker compose exec api python -m app.cli configurar-segmentacao
 docker compose exec api python -m app.cli configurar-segmentacao --top-n 20 --reprocessar
 ```
 
-Sem argumento, mostra o que está em vigor. Alterar reclassifica **só o período mais recente**; os anteriores
-mantêm a classificação antiga até `--reprocessar` ou:
+Sem argumento, mostra o que está em vigor. **Pelo terminal, alterar não reclassifica nenhum período** até o
+`--reprocessar` ou o comando abaixo. Pela tela **Configuração**, o período mais recente muda na hora, e os
+anteriores mantêm a classificação antiga até:
 
 ```bash
 docker compose exec api python -m app.cli reprocessar-segmentos
