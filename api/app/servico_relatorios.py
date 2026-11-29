@@ -696,7 +696,9 @@ def intervalo(de: date | None, ate: date | None) -> tuple[date, date]:
     if ate is None:
         ate = hoje
     if de is None:
-        de = ate - timedelta(days=DIAS_PADRAO - 1)
+        recuo = timedelta(days=DIAS_PADRAO - 1)
+        # Antes do ano 1 não há data: sem o `max`, a conta sai do calendário (#318).
+        de = max(ate, date.min + recuo) - recuo
     return de, ate
 
 

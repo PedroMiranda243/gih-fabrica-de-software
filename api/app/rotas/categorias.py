@@ -17,6 +17,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app import auditoria
 from app.auditoria import Acao
+from app.db import restricao_violada
 from app.dependencias import Banco, UsuarioAtual, exigir
 from app.esquemas import CategoriaResposta, NovaCategoria, SugestaoCategoria
 from app.modelos import Categoria, Perfil
@@ -70,6 +71,8 @@ def criar(
         # Mesmo raciocínio do cadastro de parceiro: o nome é único no banco, e
         # deixar o banco recusar é o único jeito sem janela de corrida.
         s.rollback()
+        if restricao_violada(e) != "categoria_nome_key":
+            raise
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=f"Já existe uma categoria com o nome {dados.nome!r}.",

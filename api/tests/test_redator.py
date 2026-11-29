@@ -7,6 +7,7 @@ modelo de verdade roda só onde ele existe, e reprova sem ele quando
 """
 
 import json
+import socket
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -173,6 +174,47 @@ def test_redigir_sem_o_modelo_baixado(ollama):
     with pytest.raises(FalhaDoRedator) as falha:
         _redator(ollama).redigir("s", "p")
     assert str(falha.value) == SEM_MODELO.format(modelo=MODELO)
+
+
+@pytest.mark.parametrize(
+    "resposta",
+    [
+        # Anuncia mil bytes, manda alguns e fecha a conexão (`IncompleteRead`).
+        b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n{\"mess",
+        # Uma linha de status que não é HTTP (`BadStatusLine`).
+        b"isto nao e HTTP\r\n\r\n",
+        # Um erro do serviço, cortado no meio do corpo.
+        b"HTTP/1.1 500 Erro\r\nContent-Length: 1000\r\n\r\n{\"erro",
+    ],
+    ids=["corpo cortado", "linha de status ilegível", "erro cortado"],
+)
+def test_servico_que_cai_no_meio_da_resposta_e_fora_do_ar(resposta):
+    """Escapava do tratamento e dava erro 500, em vez de "não respondeu" (#312)."""
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+
+        def responder():
+            conexao, _ = servidor.accept()
+            with conexao, conexao.makefile("rb") as pedido:
+                # O pedido inteiro, antes de cortar a resposta. Fechar com dados por
+                # ler reinicia a conexão, e isso é um `OSError`: outro defeito, que já
+                # era tratado, e o teste passaria sem testar este.
+                tamanho = 0
+                while (linha := pedido.readline()) not in (b"\r\n", b""):
+                    if linha.lower().startswith(b"content-length:"):
+                        tamanho = int(linha.split(b":")[1])
+                pedido.read(tamanho)
+                conexao.sendall(resposta)
+                conexao.shutdown(socket.SHUT_WR)
+                pedido.read()  # espera o cliente fechar o lado dele
+
+        atendente = threading.Thread(target=responder, daemon=True)
+        atendente.start()
+        with pytest.raises(FalhaDoRedator, match=FORA_DO_AR):
+            Redator(f"http://127.0.0.1:{servidor.getsockname()[1]}", MODELO, 5).redigir(
+                "sistema", "fatos"
+            )
+        atendente.join(5)
+        assert not atendente.is_alive()
 
 
 def test_redigir_com_erro_do_servico(ollama):

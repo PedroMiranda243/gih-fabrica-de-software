@@ -12,8 +12,15 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
+from sqlalchemy.exc import DataError
 
-from app import servico_benchmark, servico_mensagens, servico_otimizacao, servico_previsao
+from app import (
+    registro,
+    servico_benchmark,
+    servico_mensagens,
+    servico_otimizacao,
+    servico_previsao,
+)
 from app.db import sessao
 from app.documentacao_api import VERSAO, documentar
 from app.erros import erro_de_validacao
@@ -37,6 +44,8 @@ from app.rotas import (
 )
 
 log = logging.getLogger("gih")
+
+registro.configurar()
 
 
 @asynccontextmanager
@@ -143,6 +152,30 @@ app.include_router(ajuda.router)
 app.add_exception_handler(RequestValidationError, erro_de_validacao)
 
 
+@app.exception_handler(DataError)
+async def erro_de_dado(request: Request, exc: DataError) -> JSONResponse:
+    """Um valor que o banco não aceita é erro do pedido, e não do sistema (#313).
+
+    É a busca com um caractere nulo, ou o identificador que não cabe na coluna. O
+    corpo já é conferido campo a campo nos esquemas; aqui chega o resto, sem
+    dizer qual campo foi. A pilha vai para o log com a correlação, porque um
+    defeito nosso também pode montar um valor inválido, e o 422 o esconderia.
+    """
+    correlacao = uuid.uuid4().hex[:12]
+    log.error(
+        "[%s] valor recusado pelo banco em %s %s",
+        correlacao, request.method, request.url.path, exc_info=exc,
+    )
+    return JSONResponse(
+        status_code=422,
+        content={
+            "erro": "Algum valor enviado não é aceito. Confira e tente de novo.",
+            "campos": [],
+            "correlacao": correlacao,
+        },
+    )
+
+
 @app.exception_handler(Exception)
 async def erro_nao_tratado(request: Request, exc: Exception) -> JSONResponse:
     """Mensagem genérica ao cliente, detalhe apenas no log (RNF18).
@@ -158,6 +191,8 @@ async def erro_nao_tratado(request: Request, exc: Exception) -> JSONResponse:
             "erro": "Não foi possível concluir a operação.",
             "correlacao": correlacao,
         },
+        # Esta resposta é montada por fora do `SemAdivinharOTipo`, que não a alcança (#318).
+        headers={"X-Content-Type-Options": "nosniff"},
     )
 
 

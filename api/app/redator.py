@@ -20,6 +20,7 @@ não justificam uma dependência nova (regra 2.8).
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import urllib.error
@@ -51,6 +52,14 @@ FORA_DO_AR = "O serviço do modelo de linguagem não respondeu."
 DEMOROU = "O modelo de linguagem demorou mais de {s} s para responder."
 SEM_MODELO = "O modelo {modelo} ainda não foi baixado no serviço do modelo de linguagem."
 ILEGIVEL = "O modelo de linguagem respondeu num formato inesperado."
+
+
+def _corpo_do_erro(erro: urllib.error.HTTPError) -> str:
+    """O começo do corpo do erro, para o log. A leitura dele também pode ser cortada."""
+    try:
+        return erro.read()[:300].decode("utf-8", "replace")
+    except (OSError, http.client.HTTPException) as corte:
+        return f"corpo ilegível ({corte!r})"
 
 
 class FalhaDoRedator(Exception):
@@ -88,7 +97,7 @@ class Redator:
             with urllib.request.urlopen(pedido, timeout=tempo_limite_s) as resposta:
                 bruto = resposta.read()
         except urllib.error.HTTPError as erro:
-            detalhe = erro.read()[:300].decode("utf-8", "replace")
+            detalhe = _corpo_do_erro(erro)
             log.warning("redator: %s respondeu %s: %s", caminho, erro.code, detalhe)
             # O Ollama responde 404 quando o modelo pedido não está baixado.
             if erro.code == 404:
@@ -103,7 +112,8 @@ class Redator:
                 raise FalhaDoRedator(DEMOROU.format(s=round(tempo_limite_s))) from erro
             log.warning("redator: %s sem resposta: %s", caminho, erro.reason)
             raise FalhaDoRedator(FORA_DO_AR) from erro
-        except OSError as erro:
+        except (OSError, http.client.HTTPException) as erro:
+            # A resposta cortada no meio (`IncompleteRead`) não é um `OSError` (#312).
             log.warning("redator: %s falhou: %r", caminho, erro)
             raise FalhaDoRedator(FORA_DO_AR) from erro
         try:

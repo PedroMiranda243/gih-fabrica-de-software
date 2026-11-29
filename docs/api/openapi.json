@@ -948,7 +948,8 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 160
                 },
                 {
                   "type": "null"
@@ -1280,7 +1281,8 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 160
                 },
                 {
                   "type": "null"

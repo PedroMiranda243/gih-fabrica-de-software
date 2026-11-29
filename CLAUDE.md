@@ -537,6 +537,28 @@ frente com alguma, a resposta já está aqui.
 - **Docker para quando a máquina fica ociosa.** Se a API não sobe e o banco está fora, é provavelmente
   isso. Suba o Docker Desktop de novo antes de procurar bug.
 
+### Erros, memória e log
+
+- **Nunca guarde uma exceção pronta no módulo para relançar.** O Python pendura o traceback na própria exceção,
+  e cada `raise` acrescenta os frames do pedido, com as variáveis deles. O 401 do login era uma constante, e
+  **as senhas digitadas ficavam na memória** até a API reiniciar (#310). Crie a exceção a cada uso;
+  `test_nenhum_modulo_guarda_uma_excecao_pronta` reprova a constante.
+
+- **O erro do banco leva dados para o log, por dois caminhos.** O SQLAlchemy mostra os valores da consulta, e o
+  `hide_parameters` os tira. Mas o PostgreSQL também repete **a linha recusada inteira** no `DETAIL`, com o hash
+  da senha junto. O filtro de `app/registro.py` tira o `DETAIL` da pilha em dois loggers: `gih` e
+  `uvicorn.error`, porque o uvicorn registra de novo todo erro 500. Comando de terminal que mostre o erro do
+  banco passa por `sem_dados_do_banco` (#311).
+
+- **Limpe o texto antes de conferir o tamanho.** O `field_validator` padrão roda depois do `min_length`: um nome
+  só de espaços passava pelo mínimo e era gravado vazio (#314). Use `Aparado`, em `esquemas.py`. Corpo de pedido
+  novo herda de `Entrada`, que recusa o caractere nulo; um teste cobra (#313).
+
+- **`except OSError` não pega a resposta HTTP cortada.** `IncompleteRead` e `BadStatusLine` são
+  `http.client.HTTPException`. E o servidor de mentira precisa **ler o pedido inteiro** antes de cortar a
+  resposta: fechar com dados por ler dá um erro de conexão comum, e o teste passa sem testar o defeito (#312).
+  Rode o teste novo também no código antigo, e confira que ele falha pelo motivo certo.
+
 ### Acesso de fora da máquina
 
 - **O sistema não sai da máquina, e o servidor de desenvolvimento, muito menos.** Toda porta do Compose é

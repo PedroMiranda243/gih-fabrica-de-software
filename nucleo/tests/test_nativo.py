@@ -11,6 +11,7 @@ precisa do compilador. **Na CI não**: lá `GIH_NUCLEO_OBRIGATORIO=1`, e a falta
 executável, ou do modo OpenMP nele, reprova.
 """
 import subprocess
+import sys
 
 import pytest
 
@@ -200,3 +201,41 @@ def test_sem_executavel_a_chamada_diz_por_que(mochila, monkeypatch):
     monkeypatch.setattr(nativo, "localizar", lambda: None)
     with pytest.raises(nativo.NucleoIndisponivel):
         nativo.otimizar(mochila)
+
+
+# ============================================ o executável que não responde (#317)
+def test_a_pergunta_dos_modos_tem_limite_de_tempo(monkeypatch):
+    """Com o driver da placa travado, as telas que perguntam esperavam para sempre."""
+    pedidos = []
+
+    def travar(comando, **opcoes):
+        pedidos.append(opcoes.get("timeout"))
+        raise subprocess.TimeoutExpired(comando, opcoes["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", travar)
+
+    with pytest.raises(nativo.NucleoFalhou, match="não respondeu à versão em 10 s"):
+        nativo.capacidades(sys.executable)
+    assert pedidos == [nativo.TEMPO_DA_VERSAO_S]
+
+
+def test_o_limite_interrompe_um_programa_que_nao_termina(monkeypatch, tmp_path):
+    """Com um processo de verdade: o limite não fica só no argumento."""
+    demorado = tmp_path / "demorado.py"
+    demorado.write_text("import time\ntime.sleep(30)\n", encoding="utf-8")
+    rodar = subprocess.run
+    monkeypatch.setattr(nativo, "TEMPO_DA_VERSAO_S", 0.5)
+    monkeypatch.setattr(
+        subprocess, "run", lambda _c, **opcoes: rodar([sys.executable, str(demorado)], **opcoes)
+    )
+
+    with pytest.raises(nativo.NucleoFalhou, match="não respondeu"):
+        nativo.capacidades(sys.executable)
+
+
+def test_o_caminho_que_nao_existe_e_nucleo_ausente(monkeypatch, tmp_path):
+    """`GIH_NUCLEO` errada dava erro interno na tela da campanha."""
+    monkeypatch.setenv("GIH_NUCLEO", str(tmp_path / "nao-existe"))
+
+    with pytest.raises(nativo.NucleoIndisponivel, match="não pôde ser executado"):
+        nativo.capacidades()

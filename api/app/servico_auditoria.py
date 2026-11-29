@@ -200,7 +200,8 @@ def _senha_redefinida(d: dict) -> str:
     caiu = (
         f"{d['sessoes_encerradas']} sessão(ões) encerrada(s)" if "sessoes_encerradas" in d else ""
     )
-    return ": ".join(p for p in (_valor(d.get("login")), caiu) if p)
+    frase = ": ".join(p for p in (_valor(d.get("login")), caiu) if p)
+    return frase + (", pelo terminal" if d.get("via") == "cli" else "")
 
 
 def _usuario_editado(d: dict) -> str:
@@ -323,6 +324,13 @@ def mudanca_no_cadastro(acao: str, detalhes: dict | None) -> str:
 
 
 # ------------------------------------------------------------ o recorte
+# Fora destes anos, a conversão para o fuso local falha: no ano 1, no Linux; antes de
+# 1970 e depois do ano 3000, no Windows. Nenhum registro do sistema está fora deles, e
+# por isso um filtro além do limite dá o mesmo resultado que o do próprio limite (#318).
+PRIMEIRO_DIA = date(1970, 1, 2)
+ULTIMO_DIA = date(2999, 12, 30)
+
+
 def inicio_do_dia(dia: date) -> datetime:
     """Meia-noite daquele dia **no fuso do servidor**.
 
@@ -336,7 +344,13 @@ def inicio_do_dia(dia: date) -> datetime:
     declarado no `docker-compose.yml` e no `.env.example`, e não deixado ao
     padrão do contêiner, que é UTC.
     """
+    dia = min(max(dia, PRIMEIRO_DIA), ULTIMO_DIA + timedelta(days=1))
     return datetime.combine(dia, time.min).astimezone()
+
+
+def fim_do_dia(dia: date) -> datetime:
+    """O limite, **exclusivo**, de quem filtra "até" este dia: a meia-noite do seguinte."""
+    return inicio_do_dia(min(dia, ULTIMO_DIA) + timedelta(days=1))
 
 
 def condicoes(
@@ -358,7 +372,7 @@ def condicoes(
     if ate is not None:
         # Fim do dia, não início: quem filtra "até 15/09" espera o dia 15
         # inteiro. Comparar com o início excluiria tudo o que aconteceu nele.
-        filtros.append(Auditoria.ocorrido_em < inicio_do_dia(ate + timedelta(days=1)))
+        filtros.append(Auditoria.ocorrido_em < fim_do_dia(ate))
     termo = (busca or "").strip()
     if termo:
         # No que foi gravado e em quem fez: o nome de um parceiro, um login.
