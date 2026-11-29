@@ -35,6 +35,8 @@ const {
 const SAIDA = path.join(__dirname, '..', 'manual', 'telas');
 // 1.280 px de tela em 1.440 px de imagem: na página, a letra fica maior do que numa tela de 1.440.
 const VISOR = { width: 1280, height: 860, deviceScaleFactor: 1.125 };
+// A mesma imagem, com a tela mais larga: para a tabela que não cabe em 1.280 px.
+const VISOR_LARGO = { width: 1440, height: 968, deviceScaleFactor: 1 };
 const QUALIDADE = 76;
 const NOVO = 'Padaria Exemplo';
 // A altura do cabeçalho fixo, que cobriria o alto do que se quer mostrar.
@@ -149,7 +151,7 @@ async function planoDeExemplo(gestor, orcamento = '12000.00', maximo = 20) {
 
 async function assistenteNoAr(pagina) {
   const { dados } = await pelaApi(pagina, 'GET', '/api/assistente');
-  if (!dados?.disponivel) throw new Error('O assistente está fora do ar: suba com o perfil "assistente".');
+  if (!dados?.assistente?.disponivel) throw new Error('O assistente está fora do ar: suba com o perfil "assistente".');
 }
 
 // --------------------------------------------------------------------- as etapas
@@ -251,8 +253,19 @@ async function analise({ gestor, analista, fotografar }) {
   await rolar(analista, 'section[aria-labelledby="titulo-ranking"]');
   await fotografar(analista, 'painel-ranking');
 
-  await abrir(analista, '/parceiros?segmento=EM_RISCO', 'section[aria-labelledby="titulo-lista"] tbody tr');
+  // Na ordem do risco, e na janela larga: em 1.280 px, a coluna do risco fica cortada.
+  await analista.setViewport(VISOR_LARGO);
+  await abrir(
+    analista, '/parceiros?segmento=EM_RISCO&ordenar_por=risco&descendente=true',
+    'section[aria-labelledby="titulo-lista"] tbody tr',
+  );
+  const cortada = await analista.$eval(
+    'section[aria-labelledby="titulo-lista"] table',
+    (t) => t.getBoundingClientRect().right > t.parentElement.getBoundingClientRect().right + 1,
+  );
+  if (cortada) throw new Error('A tabela de parceiros não cabe inteira na foto.');
   await fotografar(analista, 'parceiros-em-risco');
+  await analista.setViewport(VISOR);
 
   // A ficha de um parceiro que está no plano e tem previsão: os três blocos com conteúdo.
   const noPlano = plano.itens?.[0]?.parceiro_id;
@@ -341,7 +354,11 @@ async function administracao({ gestor, analista, administrador, outraPessoa, fot
   await preencher(administrador, '#campo-login', 'parceiro.exemplo');
   await preencher(administrador, '#campo-nome', 'Parceiro de Exemplo');
   await preencher(administrador, '#campo-perfil', 'PARCEIRO');
+  await preencher(administrador, '#campo-parceiro_id', parceiro.nome);
+  await clicar(administrador, botao(parceiro.nome));
+  await exigir(administrador, 'A conta vê só o desempenho de', 'o parceiro não foi escolhido');
   await assentar(administrador);
+  await rolar(administrador, '#campo-nome', 'meio');
   await fotografar(administrador, 'usuario-novo');
 
   await abrir(administrador, '/auditoria', 'section[aria-labelledby="t-registros"] tbody tr');

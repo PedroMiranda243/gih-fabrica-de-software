@@ -59,26 +59,27 @@ function quebrar(texto, recuo, largura = 94) {
 }
 
 // ------------------------------------------------------------ API, pelo Node
+/* Uma segunda tentativa, quando a conexão cai: depois de minutos sem uso, o Node
+   pode reaproveitar uma conexão que o servidor já fechou, e o `fetch` estoura antes
+   de enviar. Sem isto, a limpeza do fim parava no primeiro usuário e deixava os
+   outros ativos. Vale também para a entrada, que pode ser a primeira chamada depois
+   de uma etapa inteira pelo navegador. */
+const comNovaTentativa = (chamar) => chamar().catch(() => chamar());
+
 async function sessaoDe(login, senha, quem) {
-  const r = await fetch(`${API}/api/sessao`, {
+  const r = await comNovaTentativa(() => fetch(`${API}/api/sessao`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ login, senha }),
-  });
+  }));
   if (r.status !== 201) throw new Error(`${quem} não autenticou (${r.status}).`);
   const cookie = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
-  const pedir = (metodo, caminho, corpo) =>
+  return (metodo, caminho, corpo) => comNovaTentativa(() =>
     fetch(`${API}${caminho}`, {
       method: metodo,
       headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: corpo ? JSON.stringify(corpo) : undefined,
-    });
-  /* Uma segunda tentativa, quando a conexão cai: depois de minutos sem uso, o
-     Node pode reaproveitar uma conexão que o servidor já fechou, e o `fetch`
-     estoura antes de enviar. Sem isto, a limpeza do fim parava no primeiro
-     usuário e deixava os outros ativos. */
-  return (metodo, caminho, corpo) =>
-    pedir(metodo, caminho, corpo).catch(() => pedir(metodo, caminho, corpo));
+    }));
 }
 
 const sessaoAdmin = () => sessaoDe(ADMIN, SENHA_ADMIN, 'O administrador');
@@ -285,6 +286,11 @@ async function executar(etapas, saida, entrega, {
       await p.evaluate(() => fetch('/api/sessao', { method: 'DELETE', credentials: 'same-origin' }))
         .catch(() => {});
     }
+  } catch (e) {
+    // Antes da limpeza: se ela também falhar, o erro dela esconderia o da etapa.
+    console.error(`
+a etapa parou: ${e.message}`);
+    throw e;
   } finally {
     await navegador.close();
     console.log(`\nlimpeza: ${limparExecucao(marca)}`);
