@@ -301,7 +301,17 @@ function Restricoes({ estado, calculando, aoCalcular }) {
           </button>
         </fieldset>
 
-        <Campo nome="modo" rotulo="Modo de execução" erro={erros.campos.modo} ajuda={`Sem escolha, roda na GPU, se houver, e senão no CPU paralelo. Nesta instalação: ${modoAuto}.`}>
+        <Campo
+          nome="modo"
+          rotulo="Modo de execução"
+          erro={erros.campos.modo}
+          ajuda={
+            // Sem número de parceiros: o ponto em que ela passa a ganhar depende da máquina (ADR-012, #351).
+            valores.modo === "GPU"
+              ? "A GPU leva uns décimos de segundo para começar: compensa nas campanhas grandes."
+              : `Sem escolha, roda na GPU, se houver, e senão no CPU paralelo. Nesta instalação: ${modoAuto}.`
+          }
+        >
           {(a) => (
             <select {...a} ref={registrar("modo")} className="entrada" value={valores.modo} onChange={(e) => mudar("modo", e.target.value)}>
               <option value="">Automático</option>

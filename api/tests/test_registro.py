@@ -1,4 +1,5 @@
-"""O log: o formato das linhas (RNF19, #316) e o que não pode entrar nelas (#311)."""
+"""O log: o formato das linhas (RNF19, #316), o que não pode entrar nelas (#311) e as
+consultas que passam do tempo (#333)."""
 from __future__ import annotations
 
 import io
@@ -11,6 +12,8 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from app import registro
 from app.db import engine
+from app.main import ConsultaDemorada
+from app.modelos import Perfil
 
 # Fictício, e só deste teste: faz o papel do hash que não pode aparecer.
 SEGREDO = "HASH-FICTICIO-DO-TESTE"
@@ -151,3 +154,80 @@ def test_configurar_de_novo_nao_duplica_as_linhas():
     assert (gih.handlers, gih.filters) == antes
     servidor = logging.getLogger("uvicorn.error").filters
     assert sum(isinstance(f, registro.SemDadosDoBanco) for f in servidor) == 1
+
+
+# ==================================== as consultas que passam do tempo (UC05, E1)
+def _demoradas(caplog) -> list[str]:
+    return [m for m in caplog.messages if m.startswith("consulta demorada")]
+
+
+@pytest.fixture
+def analista(cliente, criar_usuario, autenticar):
+    criar_usuario(login="analista", perfil=Perfil.ANALISTA)
+    autenticar("analista")
+    return cliente
+
+
+@pytest.fixture
+def toda_consulta_demora(monkeypatch):
+    """Com limite negativo, qualquer tempo medido passa dele."""
+    monkeypatch.setattr(ConsultaDemorada, "LIMITE_S", -1.0)
+
+
+def test_a_consulta_demorada_vai_para_o_log_com_a_rota_e_sem_o_que_foi_pedido(
+    analista, toda_consulta_demora, caplog
+):
+    """O caminho é o modelo da rota: nem a busca nem o parceiro consultado vão para o log."""
+    with caplog.at_level(logging.WARNING, logger="gih"):
+        analista.get("/api/painel/indicadores")
+        analista.get("/api/parceiros", params={"busca": "Nome Sigiloso"})
+        analista.get("/api/parceiros/987654")
+
+    rotas = []
+    for mensagem in _demoradas(caplog):
+        achado = re.fullmatch(
+            r"consulta demorada: GET (\S+) levou \d+\.\d s, e o limite é -1\.0 s", mensagem
+        )
+        assert achado, mensagem
+        rotas.append(achado[1])
+    assert rotas == [
+        "/api/painel/indicadores",
+        "/api/parceiros",
+        "/api/parceiros/{parceiro_id}",
+    ]
+
+
+def test_o_endereco_que_nao_existe_tambem_nao_vai_para_o_log(
+    analista, toda_consulta_demora, caplog
+):
+    """Um caminho qualquer pode trazer uma quebra de linha e imitar outra linha do log."""
+    with caplog.at_level(logging.WARNING, logger="gih"):
+        r = analista.get("/api/painel/nao-existe%0Aerro-falso")
+
+    assert r.status_code == 404
+    [mensagem] = _demoradas(caplog)
+    assert "GET (endereço desconhecido) levou" in mensagem
+    assert "erro-falso" not in mensagem and "\n" not in mensagem
+
+
+def test_a_consulta_no_tempo_nao_vai_para_o_log(analista, caplog):
+    with caplog.at_level(logging.WARNING, logger="gih"):
+        analista.get("/api/painel/indicadores")
+
+    assert _demoradas(caplog) == []
+
+
+def test_so_as_consultas_do_painel_e_dos_parceiros_sao_cronometradas(
+    analista, toda_consulta_demora, caplog
+):
+    """O limite de 2 s é o do painel e o da lista (RNF03). Gravar e calcular têm outros tempos."""
+    with caplog.at_level(logging.WARNING, logger="gih"):
+        assert analista.get("/api/categorias").status_code == 200
+        criado = analista.post("/api/parceiros", json={"nome": "Comércio do Teste"})
+
+    assert criado.status_code == 201
+    assert _demoradas(caplog) == []
+
+
+def test_o_limite_e_o_do_rnf03():
+    assert ConsultaDemorada.LIMITE_S == 2.0

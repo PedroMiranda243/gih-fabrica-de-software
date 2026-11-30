@@ -360,6 +360,37 @@ def test_coluna_grande_demais_no_cabecalho_e_formato_nao_reconhecido():
     assert all(len(x) <= CONTEUDO_MOSTRADO + 1 for x in e.value.primeiras_linhas)
 
 
+@pytest.mark.parametrize(
+    ("cabecalho", "motivo"),
+    [
+        ("z" * 5000, "separador"),
+        ("Parceiro;Cidade;" + "z" * 5000, "colunas necessárias"),
+        ("Parceiro;" + "z" * 140_000 + ";Pedidos", "grande demais"),
+    ],
+    # O texto inteiro viraria o nome do teste, e o Windows não aceita um tão longo.
+    ids=["sem separador", "sem as colunas", "coluna grande demais"],
+)
+def test_formato_nao_reconhecido_traz_as_tres_primeiras_linhas_cortadas(cabecalho, motivo):
+    """UC03, A4 — as linhas como chegaram, seja qual for a recusa. Antes, duas delas
+    devolviam só o cabeçalho, inteiro (#332)."""
+    with pytest.raises(FormatoNaoReconhecido, match=motivo) as e:
+        interpretar(f"{cabecalho}\n\nlinha dois\n   \nlinha, três\nlinha quatro\n")
+
+    assert e.value.primeiras_linhas == [
+        cabecalho[:CONTEUDO_MOSTRADO] + "…",
+        "linha dois",
+        "linha, três",
+    ]
+
+
+def test_o_cabecalho_sem_dados_tambem_volta_cortado():
+    cabecalho = "Parceiro;Faturamento;Pedidos;" + "z" * 5000
+    with pytest.raises(FormatoNaoReconhecido, match="nenhuma linha de dados") as e:
+        interpretar(cabecalho)
+
+    assert e.value.primeiras_linhas == [cabecalho[:CONTEUDO_MOSTRADO] + "…"]
+
+
 @pytest.mark.parametrize("linha", ["y" * 5000, "Alfa;" + "9" * 5000 + "x;1"])
 def test_toda_linha_longa_recusada_volta_cortada(linha):
     recusada = rejeicao(linha)

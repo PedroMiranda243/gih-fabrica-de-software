@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.6 — 28/11/2026 · os fluxos conferidos no sistema, um a um: quem só lê cada caso de uso, o bloqueio por tentativas, a importação, a categoria sugerida, o painel, a mobilidade, a configuração dos limiares e a campanha (2.5 — 16/11/2026, a categoria nova pelo cadastro, no UC04; 2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
+**Versão:** 2.7 — 30/11/2026 · as primeiras linhas recebidas (UC03, A4) e o registro da consulta demorada (UC05, E1) (2.6 — 28/11/2026, os fluxos conferidos no sistema, um a um: quem só lê cada caso de uso, o bloqueio por tentativas, a importação, a categoria sugerida, o painel, a mobilidade, a configuração dos limiares e a campanha; 2.5 — 16/11/2026, a categoria nova pelo cadastro, no UC04; 2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
 
 ---
 
@@ -319,8 +319,8 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
   parceiro fica sem categoria. Confirmar, corrigir ou deixar em branco é no cadastro do parceiro (UC04, A3).
 - **A4 — Formato não reconhecido.** Se o conteúdo estiver vazio, sem um separador conhecido, sem as colunas
   necessárias ou sem nenhuma linha de dados, o sistema diz o que não reconheceu e o que o relatório precisa
-  ter. Mostrar as três primeiras linhas recebidas ainda não foi feito: a API devolve as primeiras linhas, ou
-  só o cabeçalho, conforme o caso, e a tela não as mostra (#332).
+  ter. Ele também mostra as três primeiras linhas recebidas, sem contar as que estão em branco. Cada uma
+  aparece como chegou, com até 200 caracteres. O conteúdo vazio não tem o que mostrar.
 - **A5 — Rejeição parcial.** Se parte dos registros falhar na validação, o usuário pode prosseguir com os
   válidos. A prévia lista cada linha rejeitada, com o motivo; depois de gravar, o resumo e o histórico trazem
   só a quantidade. Corrigir é importar o período de novo, com a substituição (A2).
@@ -439,8 +439,9 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 **Exceções**
 
 - **E1 — Consulta acima do limite de tempo.** O ranking e a lista de parceiros são sempre paginados, e o RNF03
-  é conferido por medição ([`docs/medicoes`](medicoes/README.md)). Registrar a ocorrência de uma consulta
-  acima do tempo, para análise de desempenho, ainda não foi feito (#333).
+  é conferido por medição ([`docs/medicoes`](medicoes/README.md)). Uma consulta do painel ou dos parceiros que
+  passe de 2 segundos fica no log da API, para análise de desempenho. O registro traz só a rota e o tempo,
+  sem a busca nem quem foi consultado.
 
 ---
 

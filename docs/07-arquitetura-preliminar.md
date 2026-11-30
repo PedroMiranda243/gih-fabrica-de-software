@@ -1,7 +1,7 @@
 # 07 — Arquitetura
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 2.7 — 30/11/2026, a medição da mutação na ADR-011 e o aviso da GPU que se perdeu na ADR-012 (2.6 — 28/11/2026, os adendos das ADRs 002, 009, 011, 013, 014 e 015, com o que mudou depois de cada decisão, e a entrada do fluxo entre os módulos; 2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura; 2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
+**Versão:** 2.8 — 30/11/2026, o que a 1.0.0 corrigiu nas ADRs 009 e 012 (2.7 — 30/11/2026, a medição da mutação na ADR-011 e o aviso da GPU que se perdeu na ADR-012; 2.6 — 28/11/2026, os adendos das ADRs 002, 009, 011, 013, 014 e 015, com o que mudou depois de cada decisão, e a entrada do fluxo entre os módulos; 2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura; 2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
 
 > **O sistema como está, e as decisões que o trouxeram até aqui.** Este documento começou como a arquitetura
 > preliminar da Sprint 1. Cada decisão tomada na construção entrou como uma ADR, na seção 5, com a data e o
@@ -610,6 +610,10 @@ o limite do leitor de CSV do Python recusa a linha, ou o arquivo, se estiver no 
 - A H22 saiu como previsto: a importação por arquivo só lê e decodifica o arquivo antes do mesmo
   interpretador.
 
+**Adendo de 30/11/2026 (#332):** toda recusa de formato agora devolve as três primeiras linhas, como chegaram e com
+até 200 caracteres cada. A tela as mostra junto do erro. Elas voltam só para quem enviou o relatório e não vão para
+o log.
+
 ---
 
 ### ADR-010 — Modelo preditivo: pacote próprio, treino em segundo plano, pesos no banco
@@ -896,7 +900,8 @@ spike da issue #123 mediu se o mesmo código compila em Linux e roda **dentro da
 
 **Adendo (30/11/2026, #351):** a interface da H103 não trouxe o aviso do modo GPU que o adendo H54c cita. A tela
 Campanha diz só a preferência do automático: a GPU, se houver, e senão o CPU paralelo. A tela Benchmark continua
-explicando quando a GPU não ganha.
+explicando quando a GPU não ganha. **Na 1.0.0, o aviso voltou:** ele aparece quando a pessoa escolhe a GPU, e um teste
+o cobra.
 
 **Adendo (27/09/2026, H57) — o benchmark na tela:**
 

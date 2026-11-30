@@ -219,7 +219,7 @@ def interpretar(texto: str) -> Leitura:
     # `splitlines` ja trata a quebra de linha do Windows, que chega com dois
     # caracteres, e a do Mac antigo. Dividir na mao erraria os dois casos.
     linhas = texto.splitlines()
-    primeiras = [x for x in linhas if x.strip()][:3]
+    primeiras = [_mostrar(x) for x in linhas if x.strip()][:3]
 
     # Guarda o numero da linha **original**: o usuario procura no que colou,
     # onde as linhas em branco contam.
@@ -228,16 +228,19 @@ def interpretar(texto: str) -> Leitura:
         raise FormatoNaoReconhecido("O conteúdo enviado está vazio.", [])
 
     numero_cabecalho, cabecalho_bruto = uteis[0]
-    separador = detectar_separador(cabecalho_bruto)
     try:
+        separador = detectar_separador(cabecalho_bruto)
         cabecalho = _campos(cabecalho_bruto, separador)
+        posicoes = mapear_colunas(cabecalho)
     except csv.Error as e:
         # Um campo maior que o limite do leitor de CSV do Python (#321).
         raise FormatoNaoReconhecido(
-            "O cabeçalho não pôde ser lido: há uma coluna grande demais.",
-            [_mostrar(x) for x in primeiras],
+            "O cabeçalho não pôde ser lido: há uma coluna grande demais.", primeiras
         ) from e
-    posicoes = mapear_colunas(cabecalho)
+    except FormatoNaoReconhecido as e:
+        # As duas funções só conhecem o cabeçalho. Quem colou o relatório precisa ver as
+        # linhas como elas chegaram, em qualquer recusa (UC03, A4, #332).
+        raise FormatoNaoReconhecido(str(e), primeiras) from e
 
     leitura = Leitura(separador=separador, primeiras_linhas=primeiras)
     vistos: dict[str, int] = {}

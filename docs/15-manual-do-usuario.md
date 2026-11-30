@@ -629,8 +629,8 @@ Nas tabelas abaixo, as reticências (…) ficam no lugar de um nome ou de um nú
 | "Campo obrigatório." | Um campo obrigatório está vazio, como uma das datas do período | Preencha o campo |
 | "A data final do período não pode ser anterior à inicial." | As datas estão trocadas | Corrija as datas |
 | "Este período já foi importado." | A semana já está no sistema | Cancele ou escolha **Substituir mesmo assim** |
-| "Não foi possível identificar o separador das colunas." | O cabeçalho não tem ponto e vírgula, tabulação, barra vertical nem vírgula | Copie a tabela com o cabeçalho |
-| "O cabeçalho não traz as colunas necessárias: …" | Faltou a coluna do nome, do faturamento ou dos pedidos, ou o título é desconhecido | Corrija o cabeçalho |
+| "Não foi possível identificar o separador das colunas." | O cabeçalho não tem ponto e vírgula, tabulação, barra vertical nem vírgula | Veja as linhas que chegaram, abaixo do erro, e copie a tabela com o cabeçalho |
+| "O cabeçalho não traz as colunas necessárias: …" | Faltou a coluna do nome, do faturamento ou dos pedidos, ou o título é desconhecido | Veja as linhas que chegaram, abaixo do erro, e corrija o cabeçalho |
 | "Nome do parceiro em branco." | A linha está sem o nome | Complete a linha |
 | "Faturamento não numérico: …" | O valor não está num formato aceito, como em `12 mil` | Escreva o valor completo, como `12.000,00` |
 | "Faturamento ambíguo: …" | O valor pode ser lido de dois jeitos, como em `12,500` | Use ponto para o milhar e vírgula só para os centavos |

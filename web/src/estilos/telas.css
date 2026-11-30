@@ -758,6 +758,20 @@
   white-space: pre-wrap;
 }
 
+/* Uma linha do relatório pode ter 200 letras seguidas, sem espaço para quebrar. */
+.linhas-recebidas {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linhas-recebidas code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .sugestao {
   display: flex;
   flex-wrap: wrap;
