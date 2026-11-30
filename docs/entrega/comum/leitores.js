@@ -33,18 +33,22 @@ function leitores(entrega, { rascunho = false, evidencias = PADRAO } = {}) {
   }
 
   /**
-   * A linha do resultado, sem "Resultado:" e sem o ponto final. Recusa o arquivo
-   * com falha e o resultado em que nem tudo passou ("159 de 160").
+   * A linha do resultado, sem "Resultado:" e sem o ponto final. Uma transcrição,
+   * como a da instalação, traz também os resultados dos roteiros que ela roda: o
+   * dela é o último. Recusa o arquivo com falha e qualquer resultado em que nem
+   * tudo passou ("159 de 160").
    */
   function aprovado(nome, marcador = 'Resultado:') {
     const todas = linhas(nome);
-    const linha = todas.find((l) => l.includes(marcador));
-    if (!linha) throw new Error(`Sem a linha de resultado em ${entrega}/${nome}.`);
+    const resultados = todas.filter((l) => l.includes(marcador));
+    if (!resultados.length) throw new Error(`Sem a linha de resultado em ${entrega}/${nome}.`);
     const falhas = todas.filter((l) => /\bFALHA\b/.test(l)).length;
     if (falhas) throw new Error(`${entrega}/${nome} registra ${falhas} falha(s).`);
-    const partes = /(\d+) de (\d+) (?:conferências|respostas|casos|análises)/.exec(linha);
-    if (partes && partes[1] !== partes[2]) throw new Error(`${entrega}/${nome}: só ${partes[1]} de ${partes[2]} passaram.`);
-    return linha.trim().replace(/^\**Resultado:\s*/, '').replace(/\.?\**$/, '');
+    for (const resultado of resultados) {
+      const partes = /(\d+) de (\d+) (?:conferências|respostas|casos|análises)/.exec(resultado);
+      if (partes && partes[1] !== partes[2]) throw new Error(`${entrega}/${nome}: só ${partes[1]} de ${partes[2]} passaram.`);
+    }
+    return resultados[resultados.length - 1].trim().replace(/^\**Resultado:\s*/, '').replace(/\.?\**$/, '');
   }
 
   /** Os casos executados pela tela, e a recusa se algum não passou. */
@@ -93,15 +97,20 @@ function leitores(entrega, { rascunho = false, evidencias = PADRAO } = {}) {
 
   /** O que a instalação do zero registrou: o que instalou, onde e com que resultado. */
   function instalacao(nome = 'instalacao.txt') {
+    const resultado = aprovado(nome);
+    const lista = conferencias(nome);
+    if (!resultado.startsWith(`${lista.length} de ${lista.length} `)) {
+      throw new Error(`${entrega}/${nome}: o resultado é "${resultado}", e a lista tem ${lista.length} conferências.`);
+    }
     return {
-      resultado: aprovado(nome),
+      resultado,
       quando: achar(nome, /^(\d{2}\/\d{2}\/\d{4}) \d{2}:\d{2} · /m)[1],
       maquina: achar(nome, /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2} · (.+)$/m)[1],
       referencia: achar(nome, /^\$ git clone --depth 1 --branch (\S+)/m)[1],
       commit: achar(nome, /^\s+commit: (\S+)/m)[1],
       versao: achar(nome, /"versao": "([^"]+)"/)[1],
       semCache: /as imagens foram construídas sem o cache/.test(texto(nome)),
-      lista: conferencias(nome),
+      lista,
     };
   }
 
@@ -128,4 +137,9 @@ function commitDaTag(tag) {
   }
 }
 
-module.exports = { leitores, commitDaTag };
+/** A árvore de um commit: duas iguais têm exatamente os mesmos arquivos. */
+function arvore(ref) {
+  return execFileSync('git', ['rev-parse', '--verify', `${ref}^{tree}`], { encoding: 'utf8', cwd: __dirname }).trim();
+}
+
+module.exports = { leitores, commitDaTag, arvore };

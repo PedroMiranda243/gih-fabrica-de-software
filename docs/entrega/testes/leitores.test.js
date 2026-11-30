@@ -41,6 +41,31 @@ test('uma evidência com falha, incompleta ou sem resultado é recusada', () => 
   assert.throws(() => e.aprovado('outra.txt'), /Falta .*outra\.txt/);
 });
 
+test('a instalação usa o próprio resultado, e não o de um roteiro que ela rodou', () => {
+  const transcricao = ({ roteiro = '2 de 2', instalacao = '3 de 3' } = {}) => ({
+    'instalacao.txt': [
+      '29/11/2026 23:14 · Windows 10',
+      '$ git clone --depth 1 --branch v9.9.9 https://exemplo.test/repositorio.git',
+      '  commit: abc1234 Um commit',
+      '  {"status": "ok", "banco": "ok", "versao": "9.9.9"}',
+      '$ python e2e/persistencia.py',
+      `  Resultado: ${roteiro} conferências passaram.`,
+      'Conferências:',
+      '  ok    a primeira',
+      '  ok    a segunda',
+      '  ok    a terceira',
+      '',
+      `Resultado: ${instalacao} conferências passaram.`,
+    ].join('\n'),
+  });
+  const lida = com(transcricao()).instalacao();
+  assert.equal(lida.resultado, '3 de 3 conferências passaram');
+  assert.equal(lida.lista.length, 3);
+  // Um roteiro incompleto no meio reprova, mesmo que o resultado final diga que passou.
+  assert.throws(() => com(transcricao({ roteiro: '1 de 2' })).instalacao(), /só 1 de 2 passaram/);
+  assert.throws(() => com(transcricao({ instalacao: '4 de 4' })).instalacao(), /a lista tem 3 conferências/);
+});
+
 test('um caso que não passou para a geração, menos no rascunho', () => {
   const registro = {
     navegador: 'Edge',
@@ -89,4 +114,5 @@ test('as evidências reais desta entrega são lidas sem falha', () => {
   assert.equal(e.casos().passaram, e.casos().total);
   assert.equal(e.casos('casos-chrome.json').navegador.includes('Chrome'), true);
   assert.ok(Number(e.telas().total) > 0);
+  assert.equal(e.instalacao().resultado, `${e.instalacao().lista.length} de ${e.instalacao().lista.length} conferências passaram`);
 });
