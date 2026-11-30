@@ -371,8 +371,10 @@ documento já entregue (CLAUDE.md, seção 7).
 
 **Antes de entregar, confira o PDF.** O Word não avisa quando uma página fica em branco ou quando uma parte
 antiga muda. O `conferir_pdf.py` compara cada parte já entregue com o PDF enviado: o texto, as páginas e
-**cada página como imagem**. Basta uma letra apagada para ele reprovar. Também aponta as páginas quase vazias
-e grava miniaturas das partes novas, para uma pessoa olhar. Ele usa o `pypdfium2` (BSD-3 e Apache-2.0) e o
+**o que há em cada página**, com cada letra, linha, fundo e figura. Basta uma letra apagada ou uma figura meio
+ponto fora do lugar para ele reprovar. Uma atualização do Word pode redesenhar as páginas com diferenças que não
+aparecem. O script aceita isso se tudo for igual e se nada se mover mais que 0,25 ponto (0,09 mm), e informa quantas
+páginas mudaram assim. Ele também aponta as páginas quase vazias e grava miniaturas das partes novas, para uma pessoa olhar. Ele usa o `pypdfium2` (BSD-3 e Apache-2.0) e o
 `Pillow` (MIT-CMU), num ambiente à parte: os dois não entram nas dependências do projeto.
 
 ```bash

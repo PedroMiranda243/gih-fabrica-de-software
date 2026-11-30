@@ -5,8 +5,10 @@ Word não avisa quando uma página fica em branco, quando uma figura é cortada 
 quando uma parte antiga muda de página. Este roteiro confere:
 
 1. **as partes entregues**, contra o PDF enviado: o texto, quantas páginas cada uma
-   ocupa, onde começa e **cada página como imagem** — é o que pega a figura trocada,
-   que o texto não mostra;
+   ocupa, onde começa e **tudo o que há em cada página**: cada letra, com a fonte, o
+   tamanho e a cor, cada linha, cada fundo e cada figura, no mesmo lugar. É o que pega a
+   figura trocada, que o texto não mostra. A imagem da página só conta quantas o Word
+   redesenhou;
 2. **as páginas quase vazias**, pela altura que o conteúdo ocupa;
 3. **as miniaturas** das partes pedidas, para uma pessoa olhar página por página.
 
@@ -25,13 +27,15 @@ uma seção às vezes é curto.
 from __future__ import annotations
 
 import argparse
+import ctypes
 import difflib
 import re
 import sys
 from pathlib import Path
 
 import pypdfium2 as pdfium
-from PIL import Image, ImageChops, ImageDraw
+import pypdfium2.raw as pdfium_c
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 RODAPE = re.compile(r"^Growth Intelligence Hub · Grupo 18 · .+ · \d+$")
@@ -40,11 +44,20 @@ ESCALA = 0.5
 TOPO, BASE, ESQUERDA, DIREITA = 0.05, 0.93, 0.06, 0.94
 # Abaixo disto, a página tem pouco conteúdo e merece ser olhada.
 OCUPACAO_MINIMA = 0.25
-# Quanto um pixel pode mudar, de 0 a 255, entre duas exportações da mesma página. Medido
-# nas 244 páginas das Partes I a VIII, do PDF da Sprint 08 para o da Sprint 10: 243 são
-# idênticas e uma muda até 7, na suavização. Qualquer pixel acima disto é mudança. O
-# primeiro critério era uma fração de pixels e deixava passar meia figura apagada.
+# Quanto um pixel pode mudar, de 0 a 255, sem que a página conte como redesenhada, ou a
+# figura com outra resolução, como outra figura. Medido nas 244 páginas das Partes I a
+# VIII, do PDF da Sprint 08 para o da Sprint 10: 243 são idênticas e uma muda até 7.
 TOLERANCIA = 16
+# Uma atualização do Word desenha as mesmas páginas com diferenças que não aparecem. De um
+# PDF da Sprint 10 para outro da 11, com o Word atualizado no meio, a imagem mudou em 264
+# das 304 páginas. Nada mudou no conteúdo, e o que mais se moveu andou 0,03 ponto (0,01 mm).
+# Aceitar mais diferença na imagem esconderia erros de verdade: a linha branca de um
+# cabeçalho, redesenhada, muda tanto quanto uma borda apagada. E a imagem reduzida não
+# mostra uma figura que andou meio ponto. Por isso, em toda página, vale o conteúdo dela.
+# Este é o maior deslocamento aceito, em pontos (0,09 mm).
+DESLOCAMENTO_MAXIMO = 0.25
+# O rodapé fica abaixo desta altura, em pontos, e muda a cada entrega ("Sprint 10 · 12").
+ALTURA_DO_RODAPE = 50
 
 
 class Pdf:
@@ -102,9 +115,105 @@ def util(imagem: Image.Image) -> Image.Image:
 
 
 def mudou(a: Image.Image, b: Image.Image) -> bool:
-    """Se algum pixel da área útil mudou mais do que a suavização explica."""
+    """Se a página foi redesenhada: algum pixel mudou mais do que a suavização explica."""
     a, b = util(a), util(b)
     return a.size != b.size or ImageChops.difference(a, b).getextrema()[1] > TOLERANCIA
+
+
+def limites(objeto: pdfium.PdfObject) -> tuple[float, ...]:
+    v = [ctypes.c_float() for _ in range(4)]
+    pdfium_c.FPDFPageObj_GetBounds(objeto.raw, *(ctypes.byref(x) for x in v))
+    return tuple(x.value for x in v)
+
+
+def cor(ler, *de) -> tuple[int, ...] | None:
+    v = [ctypes.c_uint() for _ in range(4)]
+    return tuple(x.value for x in v) if ler(*de, *(ctypes.byref(x) for x in v)) else None
+
+
+def letras(pagina: pdfium.PdfPage) -> list[tuple]:
+    """Cada letra acima do rodapé: o que ela é, com a fonte, o tamanho e a cor, e onde está."""
+    texto = pagina.get_textpage()
+    nome = ctypes.create_string_buffer(256)
+    caixa = [ctypes.c_double() for _ in range(4)]
+    achadas = []
+    for k in range(texto.count_chars()):
+        letra = pdfium_c.FPDFText_GetUnicode(texto, k)
+        if letra in (0, 9, 10, 13, 32, 0xA0):
+            continue
+        pdfium_c.FPDFText_GetCharBox(texto, k, *(ctypes.byref(x) for x in caixa))
+        onde = tuple(x.value for x in caixa)
+        if onde[2] < ALTURA_DO_RODAPE:
+            continue
+        nome.value = b""
+        pdfium_c.FPDFText_GetFontInfo(texto, k, nome, len(nome), None)
+        # O começo do nome ("ABCDEF+") é sorteado a cada exportação.
+        fonte = nome.value.rsplit(b"+", 1)[-1]
+        tamanho = round(pdfium_c.FPDFText_GetFontSize(texto, k), 2)
+        achadas.append(((letra, fonte, tamanho, cor(pdfium_c.FPDFText_GetFillColor, texto, k)), onde))
+    return achadas
+
+
+def tracos(objetos: list[pdfium.PdfObject]) -> list[tuple]:
+    """Cada linha, borda ou fundo: as cores, a espessura e a forma, e onde está."""
+    achados = []
+    for objeto in objetos:
+        if objeto.type != pdfium_c.FPDF_PAGEOBJ_PATH:
+            continue
+        preenche, contorna, espessura = ctypes.c_int(), ctypes.c_int(), ctypes.c_float()
+        pdfium_c.FPDFPath_GetDrawMode(objeto.raw, ctypes.byref(preenche), ctypes.byref(contorna))
+        pdfium_c.FPDFPageObj_GetStrokeWidth(objeto.raw, ctypes.byref(espessura))
+        achados.append((
+            (preenche.value, cor(pdfium_c.FPDFPageObj_GetFillColor, objeto.raw) if preenche.value else None,
+             contorna.value, cor(pdfium_c.FPDFPageObj_GetStrokeColor, objeto.raw) if contorna.value else None,
+             round(espessura.value, 2) if contorna.value else 0,
+             pdfium_c.FPDFPath_CountSegments(objeto.raw)),
+            limites(objeto),
+        ))
+    return achados
+
+
+def mesma_figura(a: pdfium.PdfObject, b: pdfium.PdfObject) -> bool:
+    """Se a figura é a mesma, ainda que com outra resolução.
+
+    O Word guarda cada imagem uma vez só, no maior tamanho em que ela aparece. Quando
+    uma parte nova usa maior uma figura antiga, a antiga também ganha resolução.
+    """
+    x, y = (o.get_bitmap(render=False).to_pil().convert("RGB") for o in (a, b))
+    if x.size == y.size:
+        return x.tobytes() == y.tobytes()
+    if abs(x.width * y.height - y.width * x.height) > max(x.width * y.height, 1) * 0.005:
+        return False  # outra proporção
+    menor = min(x.size, y.size)
+    x, y = (i.resize(menor, Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)) for i in (x, y))
+    return max(v for _, v in ImageChops.difference(x, y).getextrema()) <= TOLERANCIA
+
+
+def por_dentro(a: pdfium.PdfPage, b: pdfium.PdfPage) -> tuple[str | None, float]:
+    """O que muda no conteúdo de duas páginas, ou `None`, e o maior deslocamento, em pontos."""
+    objetos = [list(p.get_objects(max_depth=8)) for p in (a, b)]
+    figuras = [[o for o in lista if o.type == pdfium_c.FPDF_PAGEOBJ_IMAGE] for lista in objetos]
+    # O tipo, na ordem: um objeto a mais, como um fundo branco por cima do texto, também aparece.
+    outros = [[o.type for o in lista if o.type not in (pdfium_c.FPDF_PAGEOBJ_TEXT, pdfium_c.FPDF_PAGEOBJ_FORM)]
+              for lista in objetos]
+    if outros[0] != outros[1]:
+        return f"{len(outros[0])} linhas, fundos e figuras (enviado: {len(outros[1])}), ou em outra ordem", 0.0
+    if not all(mesma_figura(x, y) for x, y in zip(*figuras)):
+        return "uma figura mudou", 0.0
+    maior = 0.0
+    partes = [
+        ("uma letra, a fonte, o tamanho ou a cor", letras(a), letras(b)),
+        ("uma linha ou um fundo", tracos(objetos[0]), tracos(objetos[1])),
+        ("uma figura", *([((), limites(o)) for o in lista] for lista in figuras)),
+    ]
+    for nome, do_novo, do_enviado in partes:
+        if [x[0] for x in do_novo] != [x[0] for x in do_enviado]:
+            return f"{nome} mudou", maior
+        for (_, x), (_, y) in zip(do_novo, do_enviado):
+            maior = max(maior, *(abs(p - q) for p, q in zip(x, y)))
+    if maior > DESLOCAMENTO_MAXIMO:
+        return f"algo se moveu {maior:.2f} ponto(s)", maior
+    return None, maior
 
 
 def ocupacao(imagem: Image.Image) -> float:
@@ -116,7 +225,8 @@ def ocupacao(imagem: Image.Image) -> float:
 
 def comparar(novo: Pdf, entregue: Pdf) -> int:
     print("\n== as partes entregues, contra o PDF enviado")
-    mudaram = 0
+    mudaram = redesenhadas = 0
+    maior = 0.0
     for parte in entregue.partes:
         if parte not in novo.partes:
             print(f"Parte {parte}: NÃO ESTÁ no PDF novo")
@@ -129,24 +239,32 @@ def comparar(novo: Pdf, entregue: Pdf) -> int:
                 f"começa na {comeco[0]} (enviado: {comeco[1]})")
         # A última página do PDF enviado divide a folha com o fim do documento, e não com a parte nova.
         pares = range(min(paginas))
-        imagens = [
-            novo.inicio[parte] + i + 1 for i in pares
-            if mudou(novo.imagem(novo.inicio[parte] + i), entregue.imagem(entregue.inicio[parte] + i))
-        ]
+        paginas_mudadas = []
+        for i in pares:
+            p, q = novo.inicio[parte] + i, entregue.inicio[parte] + i
+            motivo, andou = por_dentro(novo.documento[p], entregue.documento[q])
+            if motivo:
+                paginas_mudadas.append(f"{p + 1} ({motivo})")
+            else:
+                redesenhadas += mudou(novo.imagem(p), entregue.imagem(q))
+                maior = max(maior, andou)
         problemas = []
         if a != b:
             problemas.append("o texto muda")
         if paginas[0] != paginas[1] or comeco[0] != comeco[1]:
             problemas.append("a paginação muda")
-        if imagens:
-            problemas.append(f"a imagem muda nas páginas {', '.join(map(str, imagens[:12]))}"
-                             + ("…" if len(imagens) > 12 else ""))
+        if paginas_mudadas:
+            problemas.append(f"mudam as páginas {', '.join(paginas_mudadas[:12])}"
+                             + ("…" if len(paginas_mudadas) > 12 else ""))
         print(f"Parte {parte}: {'DIFERE — ' + '; '.join(problemas) if problemas else 'igual'} · {onde}")
         if a != b:
             trocas = [o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != "equal"]
             for _, i1, i2, j1, j2 in trocas[:5]:
                 print(f"   novo    «{a[max(0, i1 - 50):i2 + 50]}»\n   enviado «{b[max(0, j1 - 50):j2 + 50]}»")
         mudaram += bool(problemas)
+    if redesenhadas:
+        print(f"{redesenhadas} página(s) com outro desenho e o mesmo conteúdo: "
+              f"o que mais se moveu andou {maior:.3f} ponto ({maior * 25.4 / 72:.3f} mm).")
     return mudaram
 
 
