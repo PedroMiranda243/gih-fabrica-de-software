@@ -136,6 +136,7 @@ Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada 
 | O tamanho do corpo do pedido antes do login ([#309](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/309)) | A API guarda no máximo 2 MB, descarta o resto e responde 413, mesmo quando o pedido não diz o tamanho ou mente. Antes, num teste sem login, ela lia e guardava os 8 MB enviados |
 | Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços ([#307](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/307)) | A regra foi aprovada na issue e virou a RN12. O cadastro recusa o nome escrito de outro jeito, e a importação usa o parceiro que já existe. Se houver dois com o mesmo nome, ela recusa a linha em vez de escolher um. Não houve mudança no banco |
 | O total da fila de aprovação não mudava depois de uma decisão ([#357](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/357)) | Apareceu no teste de gravação dos vídeos. O total agora desconta as mensagens que já saíram da lista |
+| Textos com a concordância errada quando o número é 1 ([#358](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/358)) | "1 mudaram" e "1 repetições" viraram "1 mudou" e "1 repetição". Uma busca na interface achou os outros casos |
 
 ## O que ficou, e por quê
 
