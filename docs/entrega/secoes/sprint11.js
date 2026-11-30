@@ -534,7 +534,7 @@ function pendencias(c, d) {
   c.push(table([5200, 4438], [
     ['Pendência', 'Próximo passo'],
     ...abertas.map((i) => [`#${i.numero} — ${i.titulo}`, acoes[i.numero] ?? 'a definir']),
-    ['O Manual do Usuário testado por alguém de fora (RNF20)', 'Uma pessoa que não participou do desenvolvimento segue dois fluxos só com o manual. Um integrante acompanha e registra o resultado, sem dizer quem testou'],
+    ['O Manual do Usuário testado por alguém de fora (RNF20 e #301)', 'Uma pessoa que não participou do desenvolvimento segue dois fluxos só com o manual. Um integrante acompanha e registra o resultado, sem dizer quem testou'],
     ['Os Pull Requests aprovados por um colega (RNF25)', `${d.repositorio.pull_requests.com_aprovacao_de_colega} de ${d.repositorio.pull_requests.mesclados} têm a aprovação no GitHub. Cada dono aprova os próximos antes do merge`],
     ['A CI obrigatória na main (RNF26)', 'Depende de uma decisão da equipe sobre as regras da main'],
     ['O aval da equipe para a trava do último administrador (#21)', 'Cada integrante responde na issue. A trava já funciona e tem teste'],
