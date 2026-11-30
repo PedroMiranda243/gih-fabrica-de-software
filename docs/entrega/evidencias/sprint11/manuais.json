@@ -1,6 +1,6 @@
 {
   "versao": "1.0.0-rc.2",
-  "commit": "88e8b508350f51d46b40dd05454e17408ce2f629",
+  "commit": "a2c6ad7509d6fc3ec2fe743978f53105b4d160fd",
   "manuais": {
     "usuario": {
       "capitulos": [
@@ -31,15 +31,19 @@
         "Manutenção e continuidade",
         "Limitações conhecidas"
       ],
-      "figuras": 3
+      "figuras": 7
     }
   },
   "arquivos": {
     "15-manual-do-usuario.md": "8dfbf8a00ab1bee23d6c96a9c3776aa3aa63184d4c01859c70db5d8f6f48f672",
-    "16-manual-tecnico.md": "b007c3347fe8f2e85955d356fe6ff7c9fc8eaa96700a69347bfcbee726f59d72",
+    "16-manual-tecnico.md": "4d5e68d5300123918c6c75d718bd12289aa5d0a840d8d0cf1ea0b1a3f082159a",
     "entrega/diagramas/arquitetura-geral.png": "01fe0cdcf0533c03a741f5912fb43721a92aa8110badc91e7854668ef28e8f00",
     "entrega/diagramas/fluxo-entre-modulos.png": "e00ef4a758b41359b24d7279c9a3c2cba124e59902c5fff004820a1e18c4ace8",
-    "entrega/diagramas/mer-conceitual.png": "dc8cfbff837753aa8a60d5ceb66a45eac2d2d3f84b7a87865bbad18ad8a0e598",
+    "entrega/diagramas/mer-acesso.png": "8b48761a8e7996f97ea3f02119f521e643375ddb80c44df36bfe5e22bfcf5902",
+    "entrega/diagramas/mer-campanha.png": "7b4265a18cfdbd6ac9f77432db6161e0a00209ef112b02cae39171df691f2531",
+    "entrega/diagramas/mer-comunicacao.png": "799bff044d3f563600aed06a81267c95c1c725e411bfbf7c1f59c8558d615b53",
+    "entrega/diagramas/mer-desempenho.png": "39b14224196d94e4397d589a52bf5bb6c50869122b38ade6adad9cf6cf1f650a",
+    "entrega/diagramas/mer-previsao.png": "754fe51fe4fdf4df5d47d61fdaaf4ec07b736b2356d4af5d18b804b765626f34",
     "manual/telas/ajuda.jpg": "913338b9c538be4493a2032b2e4d1a61652224381a37ec61cd20f6aa6d15ee4a",
     "manual/telas/alteracoes-nao-salvas.jpg": "fc396e342b9e8d6d6b8bc40ae39f8465f1e56f0060a3e7ce85bbb51707e4f853",
     "manual/telas/aprovacao-fila.jpg": "c19f1fbd7465e5eff28ca2a729d1e6c406ba430a19ad37ed83de5ae69b9bd288",
