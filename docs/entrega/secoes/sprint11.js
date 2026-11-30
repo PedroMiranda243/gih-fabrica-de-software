@@ -28,7 +28,7 @@
  */
 const { AlignmentType } = require('docx');
 const { p, rich, bullet, table, espaco, mono } = require('../comum/estilos');
-const { h1, h2 } = require('../comum/titulos');
+const { h1, h2, h3 } = require('../comum/titulos');
 const { parte } = require('../comum/markdown');
 const { trecho } = require('../comum/evidencias');
 const { leitores, commitDaTag, arvore } = require('../comum/leitores');
@@ -430,8 +430,8 @@ function correcoesEMelhorias(c, d) {
 
   c.push(h2('6.2 Os defeitos'));
   for (const b of d.bugs) {
-    c.push(espaco(50));
-    c.push(rich([{ t: `#${b.numero} — ${limpo(b.titulo)}`, b: true, s: 19 }]));
+    // Um título de verdade, para não ficar sozinho no fim da página.
+    c.push(h3(`#${b.numero} — ${limpo(b.titulo)}`));
     c.push(p(`Apareceu: ${limpo(b.apareceu)}`, { size: 17 }));
     c.push(p(`Causa: ${limpo(b.causa)}`, { size: 17 }));
     c.push(p(`${b.situacao === 'corrigido' ? 'Correção' : 'O que fazer'}: ${limpo(b.correcao)}`, { size: 17 }));
@@ -534,7 +534,7 @@ function pendencias(c, d) {
   c.push(table([5200, 4438], [
     ['Pendência', 'Próximo passo'],
     ...abertas.map((i) => [`#${i.numero} — ${i.titulo}`, acoes[i.numero] ?? 'a definir']),
-    ['O Manual do Usuário testado por alguém de fora (RNF20)', 'Uma pessoa que não participou do desenvolvimento segue dois fluxos só com o manual. Um integrante acompanha e registra o resultado, sem dizer quem testou'],
+    ['O Manual do Usuário testado por alguém de fora (RNF20 e #301)', 'Uma pessoa que não participou do desenvolvimento segue dois fluxos só com o manual. Um integrante acompanha e registra o resultado, sem dizer quem testou'],
     ['Os Pull Requests aprovados por um colega (RNF25)', `${d.repositorio.pull_requests.com_aprovacao_de_colega} de ${d.repositorio.pull_requests.mesclados} têm a aprovação no GitHub. Cada dono aprova os próximos antes do merge`],
     ['A CI obrigatória na main (RNF26)', 'Depende de uma decisão da equipe sobre as regras da main'],
     ['O aval da equipe para a trava do último administrador (#21)', 'Cada integrante responde na issue. A trava já funciona e tem teste'],

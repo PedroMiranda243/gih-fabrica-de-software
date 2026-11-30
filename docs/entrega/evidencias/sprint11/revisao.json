@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-11-30T00:12",
-  "commit": "4bba4155ae3861969566e6a2d29fd813ae57addd",
+  "gerado_em": "2026-11-30T01:04",
+  "commit": "b6f92304e936d3490369fe76594b0b505abdf724",
   "tamanho": {
     "modulos": [
       {
@@ -71,7 +71,7 @@
       {
         "nome": "docs/entrega",
         "arquivos": 42,
-        "linhas": 15178
+        "linhas": 15296
       }
     ],
     "maiores_arquivos": [
@@ -306,7 +306,7 @@
       }
     ],
     "segredos": {
-      "commits": 587,
+      "commits": 615,
       "achados": 0,
       "controle": 2
     },

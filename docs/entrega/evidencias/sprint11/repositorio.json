@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-11-29T23:23",
+  "gerado_em": "2026-11-30T00:39",
   "endereco": "https://github.com/PedroMiranda243/gih-fabrica-de-software",
   "descricao": "Growth Intelligence Hub (GIH) — plataforma de inteligência de crescimento para redes de parceiros de delivery: BI, segmentação determinística, previsão com modelo próprio e otimização de campanhas acelerada em GPU. Projeto integrador de Fábrica de Software e Tópicos Avançados — UNINASSAU 2026.2.",
   "visibilidade": "public",
   "ramo_principal": "main",
-  "ponta": "78e3ded56224bb23c173be0b700e7fc2922f8767",
+  "ponta": "a2fde50d1b6798707307a66e9680712ac69cdf1b",
   "topicos": [
     "business-intelligence",
     "cuda",
@@ -54,8 +54,8 @@
     "main"
   ],
   "pull_requests": {
-    "mesclados": 132,
-    "com_revisao_pedida": 125,
+    "mesclados": 133,
+    "com_revisao_pedida": 126,
     "com_aprovacao_de_colega": 0
   },
   "marcos": [
@@ -182,8 +182,8 @@
       "titulo": "Sprint 11 acadêmica · Documentação e organização",
       "situacao": "aberto",
       "prazo": "2026-11-28",
-      "issues_abertas": 6,
-      "issues_fechadas": 23
+      "issues_abertas": 3,
+      "issues_fechadas": 26
     },
     {
       "titulo": "Sprint 13 · Assistente e fechamento",
@@ -194,7 +194,7 @@
     }
   ],
   "issues": {
-    "fechadas": 200,
+    "fechadas": 203,
     "abertas": [
       {
         "numero": 164,
@@ -214,21 +214,6 @@
       {
         "numero": 301,
         "titulo": "H111 · O Manual do Usuário, com as telas e o passo a passo",
-        "marco": "Sprint 11 acadêmica · Documentação e organização"
-      },
-      {
-        "numero": 302,
-        "titulo": "H112 · O Manual Técnico, da instalação à manutenção",
-        "marco": "Sprint 11 acadêmica · Documentação e organização"
-      },
-      {
-        "numero": 303,
-        "titulo": "H113 · A documentação final, coerente com o sistema",
-        "marco": "Sprint 11 acadêmica · Documentação e organização"
-      },
-      {
-        "numero": 304,
-        "titulo": "H114 · A revisão completa do código e as correções",
         "marco": "Sprint 11 acadêmica · Documentação e organização"
       },
       {
