@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.7 — 30/11/2026 · a senha atual errada na troca (UC01, A4), as primeiras linhas recebidas (UC03, A4) e o registro da consulta demorada (UC05, E1) (2.6 — 28/11/2026, os fluxos conferidos no sistema, um a um: quem só lê cada caso de uso, o bloqueio por tentativas, a importação, a categoria sugerida, o painel, a mobilidade, a configuração dos limiares e a campanha; 2.5 — 16/11/2026, a categoria nova pelo cadastro, no UC04; 2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
+**Versão:** 2.7 — 30/11/2026 · a senha atual errada na troca (UC01, A4), o nome escrito de outro jeito (UC03, A3, e UC04, E1), as primeiras linhas recebidas (UC03, A4) e o registro da consulta demorada (UC05, E1) (2.6 — 28/11/2026, os fluxos conferidos no sistema, um a um: quem só lê cada caso de uso, o bloqueio por tentativas, a importação, a categoria sugerida, o painel, a mobilidade, a configuração dos limiares e a campanha; 2.5 — 16/11/2026, a categoria nova pelo cadastro, no UC04; 2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
 
 ---
 
@@ -292,7 +292,7 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 | **Objetivo** | Incorporar ao sistema os dados de desempenho de um período |
 | **Pré-condições** | Usuário autenticado com perfil Gestor ou Analista; relatório disponível em texto ou CSV |
 | **Pós-condições** | Métricas do período gravadas, segmentação recalculada e importação registrada no histórico |
-| **Requisitos** | RF09, RF10, RF11, RF12, RF13, RF20; regras RN03, RN04 |
+| **Requisitos** | RF09, RF10, RF11, RF12, RF13, RF20; regras RN03, RN04 e RN12 |
 
 **Fluxo principal**
 
@@ -319,6 +319,8 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 - **A3 — Parceiros novos detectados.** No passo 5, a prévia marca como "novo" cada nome ainda não cadastrado.
   Ao gravar, se o nome aponta uma categoria só, ela entra como **sugestão não confirmada** (RN05); se não, o
   parceiro fica sem categoria. Confirmar, corrigir ou deixar em branco é no cadastro do parceiro (UC04, A3).
+  Maiúsculas, acentos e espaços a mais não criam outro parceiro. Se o nome já for de mais de um, a linha é
+  rejeitada e mostra quais (RN12).
 - **A4 — Formato não reconhecido.** Se o conteúdo estiver vazio, sem um separador conhecido, sem as colunas
   necessárias ou sem nenhuma linha de dados, o sistema diz o que não reconheceu e o que o relatório precisa
   ter. Ele também mostra as três primeiras linhas recebidas, sem contar as que estão em branco. Cada uma
@@ -344,7 +346,7 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 | **Objetivo** | Manter o cadastro da rede e a classificação por ramo de atuação |
 | **Pré-condições** | Usuário autenticado com perfil Gestor ou Analista |
 | **Pós-condições** | Parceiro cadastrado, editado ou desativado; categoria confirmada quando aplicável |
-| **Requisitos** | RF14, RF15, RF16; regra RN05 |
+| **Requisitos** | RF14, RF15, RF16; regras RN05 e RN12 |
 
 **Fluxo principal**
 
@@ -379,7 +381,8 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 **Exceções**
 
 - **E1 — Nome já cadastrado.** O sistema recusa a duplicata e mostra o parceiro existente, para o usuário
-  decidir entre corrigir o nome e editar o registro que já existe.
+  decidir entre corrigir o nome e editar o registro que já existe. O nome que só muda em maiúsculas, acentos ou
+  espaços a mais também é duplicata (RN12). Corrigir a escrita do próprio nome é permitido.
 
 ---
 

@@ -666,8 +666,8 @@ As limitações e o que fazer com cada uma estão no
 requisitos não funcionais, **23 estão atendidos, 6 em parte e 1 em aberto** (a instalação por outro integrante). A
 [rastreabilidade](11-rastreabilidade.md) diz o que falta em cada um. Entre as limitações do sistema:
 
-- Dois nomes que só diferem em maiúsculas, acentos ou espaços viram parceiros diferentes (#307). Falta decidir a
-  regra.
+- Dois cadastros feitos no mesmo instante ainda podem criar o mesmo nome com grafias diferentes. Nesse caso, a
+  importação recusa as linhas desse nome, em vez de escolher um dos dois (RN12).
 - O sistema tem uma só instância da API, e não é possível rodar várias ao mesmo tempo. Os cálculos em segundo
   plano dependem dela.
 - O sistema não envia as mensagens nem busca dados nos aplicativos de delivery. Isso ficou fora do escopo.

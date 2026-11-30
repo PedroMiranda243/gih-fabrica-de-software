@@ -880,7 +880,7 @@ sugerida.
 
 | Limitação | Efeito | Acompanhamento |
 |---|---|---|
-| Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços são aceitos como parceiros diferentes | O mesmo comércio pode aparecer duas vezes | [#307](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/307): depende de uma regra da equipe |
+| Dois cadastros feitos no mesmo instante podem criar o mesmo nome com grafias diferentes | A importação recusa as linhas desse nome, em vez de escolher um dos dois (RN12). O assistente responde sobre um deles | Mude um dos nomes em **Parceiros**. Uma trava no banco prenderia conexões durante uma importação grande (ADR-009) |
 | A API lê o corpo do pedido antes de conferir a sessão | Cada pedido sem sessão ainda pode ocupar até 2 MB. Não há limite de pedidos ao mesmo tempo | Desde a 1.0.0, só 2 MB são guardados. O resto é descartado, até 32 MB ou 10 segundos. O sistema só atende a própria máquina e a rede privada |
 | O Starlette em uso tem avisos de segurança, e as versões corrigidas pedem outro FastAPI | Um só ainda atinge o sistema, com impacto muito baixo: um arquivo grande ocupa a API por um instante | [#343](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/343): depois da entrega, com todos os testes |
 | As sessões vencidas e as tentativas de login continuam no banco | As duas tabelas crescem devagar | A ADR-007 já prevê a limpeza das sessões |

@@ -626,6 +626,19 @@ o limite do leitor de CSV do Python recusa a linha, ou o arquivo, se estiver no 
 até 200 caracteres cada. A tela as mostra junto do erro. Elas voltam só para quem enviou o relatório e não vão para
 o log.
 
+**Adendo de 30/11/2026 (#307, RN12) — quando dois nomes são o mesmo:**
+
+- **Uma chave só.** A leitura, a prévia, a gravação e o cadastro comparam por `chave_do_nome()`, que é a
+  `normalizar()` com os espaços repetidos juntos. A `normalizar()` não mudou, porque ela gera a coluna
+  `nome_normalizado` e também serve ao assistente e à guarda numérica.
+- **A gravação usa os parceiros que ela mesma conferiu**, sem uma segunda consulta. Antes, com dois parceiros de
+  mesmo nome, a semana ia para o último lido, sem aviso. Agora a linha é recusada, e o motivo mostra os dois.
+- **Sem migração e sem trava no banco.** Um índice único recusaria uma base que já tem nomes repetidos. Uma trava
+  prenderia conexões durante uma importação grande.
+- **O preço:** dois cadastros no mesmo instante ainda podem criar o mesmo nome com grafias diferentes. A
+  importação recusa as linhas desse nome, e o assistente responde sobre um dos dois até alguém corrigir os
+  cadastros.
+
 ---
 
 ### ADR-010 — Modelo preditivo: pacote próprio, treino em segundo plano, pesos no banco
