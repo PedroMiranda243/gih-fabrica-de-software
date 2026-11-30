@@ -137,7 +137,9 @@ function conferirVersao({ rodada, copia, tag, instalacao, repositorio }) {
     problemas.push(`a instalação do zero é da ${instalacao.referencia}`);
   }
   if (!repositorio.releases.some((r) => r.tag === tag)) problemas.push(`não há um Release da ${tag}`);
-  if (repositorio.ci_da_ponta.some((x) => x.resultado !== 'success')) problemas.push('a CI da main não está verde');
+  // Sem nenhuma execução, não há prova de que a CI passou.
+  const ci = repositorio.ci_da_ponta;
+  if (!ci.length || ci.some((x) => x.resultado !== 'success')) problemas.push('a CI da main não está verde');
   if (problemas.length && !RASCUNHO) throw new Error(`As evidências não são da mesma versão: ${problemas.join('; ')}.`);
   return { commit, problemas };
 }
