@@ -119,6 +119,9 @@ Cada número leva à issue, com a causa e a correção.
   administrador. Outros falavam no futuro do que já existe ou apontavam para o arquivo errado.
 - **CI:** saíram passos que sobraram da Sprint 3 e a exceção para uma pasta que não existe. Os avisos do `oxlint`
   passaram a reprovar, e os scripts também têm os erros conferidos.
+- **Nomes dos testes (#347):** três testes da interface rodam em quatro telas e tinham o mesmo título em todas. O
+  registro das quatro suítes contaria 9 testes a menos, então se recusou a gravar. O endereço da tela foi para o
+  título, e a conferência do registro ficou como estava.
 
 ## O que ficou, e por quê
 
