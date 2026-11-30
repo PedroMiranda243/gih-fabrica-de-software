@@ -1,0 +1,786 @@
+{
+  "salvo_em": "2026-11-29T22:03",
+  "main": "f6868a0f5b9ebf1816695688a6ace26c6a25f99c",
+  "ramos_antes": 130,
+  "apagados": [
+    {
+      "ramo": "chore/255-destravar-ferramentas",
+      "commit": "ae79deb00a900c9bc2bdd589e57b2ad34a29966b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "chore/305-organizacao-do-repositorio",
+      "commit": "284833e5f35fada183469f660c7618d445bb200a",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "chore/compose-reinicio",
+      "commit": "a42432ec29265eecc9f5d314bf4fca3761988ee1",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/117-rn10-rn11-e-adr-011",
+      "commit": "4118366c924ab220f4d2f5e49f546bd3c9c13a11",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/118-campanha-nos-documentos",
+      "commit": "5c72e2f295847f965ea0b8459494a37bd76e91d7",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/185-parte-vi",
+      "commit": "ca31aa315f81b01507bc173c65e1ca8a72ab8f9e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/185-pdf-sprint-06",
+      "commit": "cdc1e80e64f3ea74b6f5c0f72d46a5bdadd4ba5e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/206-evidencias-sprint07",
+      "commit": "b379d2a820318e57e12ddb6f3f92cafcfb1fbefc",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/206-parte-vii",
+      "commit": "61d1ffc4237e8dfb5ccf8a12105ce5ac446201ac",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/222-rastreabilidade",
+      "commit": "6db4e06b697e2a359f132a0f30652e37df30800f",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/225-evidencias-sprint08",
+      "commit": "03a2c2aca30faa983bbdec209f15aae4d6bdb3b7",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/225-parte-viii",
+      "commit": "53f06ffe015cae3b7f4fa4188fa0576dea1e906c",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/254-documentacao-atual",
+      "commit": "f2b8c7d850bd9c552a9f83eee00b99a5084bc40d",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/255-fechamento-s09",
+      "commit": "feddb187c8e7c70d14972f48140762c6baa96731",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/255-parte-ix",
+      "commit": "d01e2bf7f68b899d662a615635c77b541dc8666a",
+      "tipo": "equivalente",
+      "motivo": "cada commit tem um igual na main"
+    },
+    {
+      "ramo": "docs/260-api-documentada",
+      "commit": "75ec7a1ec357c101478fbb2a5554470e3b7e9ba4",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/261-banco-final",
+      "commit": "7af46d563f3ad25697462943e710198471687e9d",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/262-readme",
+      "commit": "c53fe1ee6c125e5284237e8732b3541a6f64c7b0",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/263-release-candidate",
+      "commit": "777ae28133b6bb69ea4f09b6b9119c614519dd31",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/264-pdf-sprint-10",
+      "commit": "2454cb60c919bc4f47cdf3271c9d8d9c7a6f2d0b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/303-documentacao-coerente",
+      "commit": "346d46c395a0797da92453b7a036b3002e68772b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/85-rn09-e-adr-010",
+      "commit": "d6f8c8a47bc63099618b0bcdb385924d901d4d99",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/congela-evidencias-sprint03",
+      "commit": "383053aeb2bfea8a7a9ce8230308671f9ae52307",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/entrega-sprint-02-academica",
+      "commit": "555f237e6de01d1862cfcf66b03cf8513aa570f7",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/entrega-sprint-03-atualizada",
+      "commit": "3e1320ff3cf42605d0fcd349849626818974228f",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/entrega-sprint-04",
+      "commit": "7e4e0ecc588d8e6b27d1227e5663912407ae3961",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/entrega-sprint-04-pdf",
+      "commit": "86703e0b08bbbecea220ebc668f29e904b9e8318",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/entrega-sprint-05",
+      "commit": "0f902110e232b2bd68f8cf600d255bdef7e3702f",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/modelagem-e-navegacao",
+      "commit": "5ea726449a0e38df6a418916b712143961c041a3",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/pdf-sprint-05",
+      "commit": "49710434668927eb935a8849d39c8b5005641f18",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/registros-da-sprint-05",
+      "commit": "dd848b1a0ceb3f9ddb472158738b98e97efc4460",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "docs/telas-de-administracao",
+      "commit": "cfe911be1b567581c55293e252c37ad5a5f64e3b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/119-medicao-do-otimizador-main",
+      "commit": "e2d2fef2716f98900ada6d587402c3074a873d67",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/119-otimizador-serial",
+      "commit": "66c9fdc4469e8a3bac1a34613e2a2b0c2689e3dd",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/120-campanha-na-api",
+      "commit": "e2056a8965b88224174cc998daca04e387e608e5",
+      "tipo": "substituido",
+      "motivo": "2 commits feitos depois do merge do #126; o recurso entrou pelo #191 (issue #190), com outro código",
+      "commits_fora_da_main": [
+        "29ada1704e8d69d390e3543263703d36ba4bdee7",
+        "e2056a8965b88224174cc998daca04e387e608e5"
+      ]
+    },
+    {
+      "ramo": "feat/120-tela-campanha",
+      "commit": "a0fb75011263ccdbf5a8aeb681f8a7ddbbb2109f",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/122-meu-desempenho",
+      "commit": "63e5c80734076e07fde75f8ae81d10ee56208228",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/132-otimizador-em-cpp",
+      "commit": "dfea6b495f739ea83498181761f22784280d9085",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/133-openmp",
+      "commit": "a38d6f273503173e81da73195ad76b0d4cd9383b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/134-modo-de-execucao",
+      "commit": "64a2e86be4a26d02d3d51eca46b42fc1028e75d8",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/135-cair-para-cpu",
+      "commit": "fe1188a9a94aa472f406963bd2e5628fb32b1dc7",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/136-historico-de-execucoes",
+      "commit": "102a1cad8a070780a7dedf8ca20fb4017a2c9448",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/141-estruturas-na-gpu",
+      "commit": "f4f44383d524e63dd164da2a9e2acf3de4f55ff1",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/142-kernel-de-avaliacao",
+      "commit": "234e4321b4d2a058b32fd432b47c2d72e4813bf4",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/143-laco-na-gpu",
+      "commit": "301bd747e7bb06cfecdfaac830b39e46ad69f8a3",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/144-benchmark",
+      "commit": "d69e08816f3af508ef00206b57cbc8c2cbdc3131",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/145-testes-de-seguranca",
+      "commit": "27b4bd42c947f9cb32570a62ee5ab14d2f00c330",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/146-comparar-planos",
+      "commit": "8ac5ea74858dc72dd1492210a25b0965a57a55fb",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/154-adr013-redator",
+      "commit": "b60a51119db5a1941647652dc4f1498e70faf5de",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/155-gerar-mensagens",
+      "commit": "ef0dff76506cb88261353a6160e1cee03b6d75a7",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/155-tela-de-mensagens",
+      "commit": "276c1605b4b739adfb715ef6b6044f20c934b975",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/156-fila-e-decisao",
+      "commit": "928224f805c65e055d011ac20b1d3b40498348db",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/156-tela-da-fila",
+      "commit": "44d356b89047f061dc13f0d78e02c720357117ad",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/159-historico-das-mensagens",
+      "commit": "a10c77b2221909ab79efb2fb4c39115243e41c68",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/160-assistente-catalogo",
+      "commit": "794ea0170a3d9decd689f2b3d5a409217fcd6318",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/160-tela-do-assistente",
+      "commit": "a4153a10f53443f3fdba77c1cc7c6c89d1e98047",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/161-assistente-fonte-guarda-abstencao",
+      "commit": "ddcb957207253406f2be024cee13b96db0eb89e8",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/164-readme-avaliacao",
+      "commit": "54a7a56ff15a2a1b9ae44380c05f261d8d8bf373",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/165-documentacao-final",
+      "commit": "ca57f1ae24b5a467fcfac4f5b5d6c074450d27ee",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/168-acessibilidade",
+      "commit": "85b501246a5566604568bc2e053843b066b4ef03",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/17-autenticacao",
+      "commit": "9d80653cdd3a05f42d830331b6cbe124707dbe4a",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/182-navegacao-por-modulo",
+      "commit": "891aa11e0a828f9370053cbeacaf82a87d62ceb8",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/183-risco-na-lista",
+      "commit": "c16e9617f5bd6725d5ea1fb99094e9337f5ba6f4",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/184-links-entre-modulos",
+      "commit": "f58fda0e90276e563f9c225a028541d257e98b6d",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/185-evidencias-sprint06",
+      "commit": "0b094f7a2f082deabc2d00d301dd17795f399256",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/196-painel-com-filtros",
+      "commit": "817ee7939fff290b9486c061f5a3cfcb7b68882f",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/198-relatorios-na-api",
+      "commit": "6e136c1df1bcff53ef05cf45e54f0796ad4d411b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/202-relatorios-na-tela",
+      "commit": "27bc822501f4c0afb31ed5c14948c55f698a3b20",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/203-auditoria-na-tela",
+      "commit": "f9525f761abcfed6b4debdc302e25330b5c9876c",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/205-filtros-e-csv-do-plano",
+      "commit": "d2728f84034a5da0f3fdc2de761e8b1db8141b21",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/216-minha-conta-e-redefinicao",
+      "commit": "cddee6c4e29886c46af53297b71b81abc743e11b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/218-sem-acesso-teclado-e-sessao",
+      "commit": "8e9b97ad19360cf5b0d8f487f65c1df1b4d5be67",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/219-ajuda-e-glossario",
+      "commit": "7f62782749cea5423f11425fee5e368acdd94906",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/239-acesso-remoto-por-rede-privada",
+      "commit": "3cc9c2a44d46cb97dbd3c2d33ee32405fdd59db0",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/241-interface-etiqueta-e-lacre",
+      "commit": "9069515c696c17f96fcd11f94b162abcac10abe6",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/27-autorizacao-por-perfil",
+      "commit": "f51b62119ba26b29f3f38195d296fece814df458",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/27-sugestao-de-categoria",
+      "commit": "bc43f338450474fc6f8677b3ca91b9fd32c60b20",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/44-medicao-painel",
+      "commit": "ed0b30b45f4bd4dca2bb0f7446ce9ac2e2c9fca9",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/53-segmentacao",
+      "commit": "b93ef28fee62878392fac7a567ebcccd24b1f7d4",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/54-mobilidade-e-painel",
+      "commit": "0aa1f84a0d65017c4a8d35ab20ae623d3d2f1bed",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/55-limiares",
+      "commit": "59b93257b832ccdfada93f14a4bbc40f3d791f2e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/56-filtros-e-exportacao",
+      "commit": "47421a6419d4d13a9f9ec8859b8e1c68d9283018",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/58-testes-do-nucleo",
+      "commit": "41aae6c980fd9a9a47981afd451a9003d801b041",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/87-modelo-preditivo",
+      "commit": "eb714e4d4e0af3c51225c0c903557f6443fdf428",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/91-tela-do-modelo",
+      "commit": "a44f73ea30968da0176e4519f81dcbb319c06ceb",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/92-treino-pela-api",
+      "commit": "368a9eb46bda8b0fa8740f32b1af8977479693cb",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/busca-sem-acento",
+      "commit": "633d26d6665f337f73b90ad1a8fc8e505e5e4a08",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/crud-parceiros-sprint-03",
+      "commit": "35fd441bd9a42175b52897eeb0e2c82b4a2f5938",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/evidencias-sprint-05",
+      "commit": "fb0115dbf223fcfd755dd754eff839f6f2ba216e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/evidencias-sprint04",
+      "commit": "0df1cccefdb721d472aec055ef6912b4b7dc5e6a",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/importacao-ver-no-painel",
+      "commit": "f03afff477dc9b0b48ab04681397a2c0994a7a54",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/ingestao-completa-sprint-06",
+      "commit": "b678b6d2b31f7d9c79e5f05ea7dda4aeca041435",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/interface-painel",
+      "commit": "58e5f3d2554a6c39e8c3b76cfea8bedae7f94746",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/menu-e-historico",
+      "commit": "9bd0f2392bd13ec892c1761a2a92aeb48e34a7d6",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/painel-indicadores-ranking-series",
+      "commit": "081be572d6a1637e9ccf3b399b975442e93982a7",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/tela-de-limiares",
+      "commit": "07909fa912e8f13549ceb0f9e5c90f312cf55aa3",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/tela-de-usuarios",
+      "commit": "8dac19d9138847cf2f15f5867634c62a70f4273d",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/telas-por-perfil",
+      "commit": "0d91ef378007f9b24b74754409dc9482d3dbbf72",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "feat/uc04-mensagens-do-cadastro",
+      "commit": "8947136b8ed33216e8f56c70f8d261d455eb82b1",
+      "tipo": "equivalente",
+      "motivo": "cada commit tem um igual na main"
+    },
+    {
+      "ramo": "feat/uc04-tela-de-parceiro",
+      "commit": "cdabb5d797cb58bae3a822fb9c1c8d7dfaae33a3",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/192-rolagem-768",
+      "commit": "41f94ceeb4471b33ee0397ab1c064f433dfb372b",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/208-medicoes-das-partes-entregues",
+      "commit": "d5fba2d84b2e1729ed6752cb8a8cdb4c2643f27e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/223-revisao-das-regras",
+      "commit": "37445ce07084f6e71ea6594d631b9e57087f8789",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/235-semana-dita-pelo-nome",
+      "commit": "c067337e6830674e09ef4073b54d1e785f130f3e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/265-parte-v-diagrama-congelado",
+      "commit": "c9bf333b243f447b9b78e408d9ded368d57cad77",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/266-configuracao",
+      "commit": "3c12ecbd4ff537b1dc4a8ad4623a538f86def122",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/269-nova-categoria",
+      "commit": "51c6ffffc9bfacd676760f1f2bfdca7c88bccb94",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/276-revisao-da-interface",
+      "commit": "e58dd43bf76475a8c81addff77a03a5a59911673",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/286-ensaio-da-instalacao",
+      "commit": "a33d2ec069ac2f7d3b4d213c6228a4ce184b5417",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/289-exemplos-dos-erros",
+      "commit": "ccba6f80cec7e3cd265d5d5962773e48bf36debc",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/291-executor-espera",
+      "commit": "2e5843c614e6e003cc48d81e4563373fd8156485",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/293-campanha-manual",
+      "commit": "49d723a8f84a84a6e60bbb97767029c62f90d57c",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/304-erros-visiveis-na-interface",
+      "commit": "abbdf895dab270c86b2edac3c85ef7ef1f83bce8",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/304-leitura-da-importacao",
+      "commit": "cada8a71fcd34dd10c1267b8119791ae61ac9e21",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/304-seguranca-e-erros-da-api",
+      "commit": "3e9a2b6b8fdbe94304c1ec7fed0b0ca7d5368f0a",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/329-categoria-sugerida",
+      "commit": "e7d8f0ac65e9cf3a8f02ab284591e491fa576d16",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/336-eixo-e-textos",
+      "commit": "bd4bcda9a49d8d436f8b8bcb6e1f987ab8febb1a",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/340-leitura-de-formularios",
+      "commit": "b7deecd88036e0677615ce00dac5f91aa795c871",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/60-sazonalidade-do-gerador",
+      "commit": "61c557cc3575c64c4be762f01444298f1af90f7a",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/erros-sempre-em-portugues",
+      "commit": "826a77c8ce9c9a0afd119d968765bd989d7e29b2",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/hora-de-conclusao-do-treino",
+      "commit": "aaf850ccdc06d0992e45691ce69c71fbcc8eab62",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/recusa-do-periodo-sem-jargao",
+      "commit": "81fe2568993e85c7fbefe4511740394813b7ba8e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/reset-reabre-o-acesso",
+      "commit": "b9ab449bea24c750e33e2c9aa84a3ccb5d09960e",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "fix/verificacao-sem-residuo",
+      "commit": "c961b408dc961220ac15ca9a04c416bcde44ef30",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "refactor/304-limpeza-e-rc2",
+      "commit": "f7984ea19f67966f9623dcacc04c8c413d22a920",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "spike/123-nucleo-no-conteiner",
+      "commit": "46a88b6f494beb9ac2d204e8ab24cc02ea21761a",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "spike/h47-toolchain-nativo",
+      "commit": "ddc5c0743af25750958aadda0309036bb665dcb4",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "test/224-revisao-das-permissoes",
+      "commit": "af43d277ae868908926cfc538e8cd6b1dd55d700",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    },
+    {
+      "ramo": "test/252-testes-na-tela",
+      "commit": "900f81800b6b593c60b2730ee6fec25d127e9766",
+      "tipo": "incorporado",
+      "motivo": "incorporado na main"
+    }
+  ],
+  "mantidos": []
+}
