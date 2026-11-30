@@ -92,6 +92,19 @@ describe("a campanha", () => {
     expect(corpoDe("POST /api/otimizacoes").modo).toBe("SERIAL");
   });
 
+  it("ao escolher a GPU, avisa que ela compensa nas campanhas grandes (RF32, ADR-012)", async () => {
+    const usuario = userEvent.setup();
+    abrir("/campanha", { rotas: ROTAS() });
+    const aviso = "A GPU leva uns décimos de segundo para começar: compensa nas campanhas grandes.";
+
+    const modo = await screen.findByLabelText("Modo de execução");
+    expect(modo).toHaveAccessibleDescription(/Sem escolha, roda na GPU, se houver/);
+    await usuario.selectOptions(modo, "GPU");
+    expect(modo).toHaveAccessibleDescription(aviso);
+    await usuario.selectOptions(modo, "CPU_PARALELO");
+    expect(modo).not.toHaveAccessibleDescription(aviso);
+  });
+
   it("sem solução viável, diz qual restrição não fechou e por quê (RF31)", async () => {
     const usuario = userEvent.setup();
     abrir("/campanha", {
