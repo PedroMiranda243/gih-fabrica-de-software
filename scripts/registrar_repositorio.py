@@ -101,6 +101,13 @@ def pull_requests() -> dict:
     }
 
 
+def dia_local(quando: str | None) -> str:
+    """A data no fuso desta máquina: a API responde em UTC, e à noite já é o dia seguinte lá."""
+    if not quando:
+        return ""
+    return datetime.fromisoformat(quando.replace("Z", "+00:00")).astimezone().date().isoformat()
+
+
 def registro() -> dict:
     repo = api("")
     principal = repo["default_branch"]
@@ -139,7 +146,7 @@ def registro() -> dict:
         "tags": [t["name"] for t in api("/tags?per_page=100", paginas=True)],
         "releases": [
             {"tag": r["tag_name"], "nome": r["name"], "pre_lancamento": r["prerelease"],
-             "publicado_em": (r["published_at"] or "")[:10]}
+             "publicado_em": dia_local(r["published_at"])}
             for r in api("/releases?per_page=100", paginas=True) if not r["draft"]
         ],
     }
