@@ -43,7 +43,8 @@ jobs:
                    docs/01-visao-do-produto.md docs/02-requisitos.md \
                    docs/03-casos-de-uso.md docs/04-product-backlog.md \
                    docs/05-cronograma.md docs/06-equipe-e-processo.md \
-                   docs/07-arquitetura-preliminar.md; do
+                   docs/07-arquitetura-preliminar.md \
+                   docs/15-manual-do-usuario.md docs/16-manual-tecnico.md; do
             test -f "$f" || { echo "::error::Documento ausente: $f"; exit 1; }
           done
           echo "OK — documentação completa."
