@@ -1,4 +1,4 @@
-"""Revisa as regras de negócio RN01 a RN11 contra o que o sistema faz — história H99.
+"""Revisa as regras de negócio RN01 a RN12 contra o que o sistema faz — história H99.
 
 A oitava entrega da disciplina pede a **revisão geral das regras de negócio**:
 identificar o que está incoerente e ajustar. "Revisamos e está tudo certo" não é
@@ -790,12 +790,94 @@ def rn06_e_rn08(gestor, analista, execucao: dict):
     return rn06, rn08
 
 
+def rn12(analista, ids: dict[str, int]) -> Regra:
+    from sqlalchemy import func, select
+
+    from app.db import Sessao
+    from app.modelos import Metrica, Parceiro, Periodo
+
+    r = Regra(
+        "RN12", "Um nome, um parceiro",
+        ("`api/app/texto.py`, `chave_do_nome`: a comparação, a mesma no cadastro e na importação",
+         "`api/app/rotas/parceiros.py`: a recusa aponta o parceiro que já usa o nome",
+         "`api/app/servico_importacao.py`: a linha de um nome com dois parceiros é recusada, na "
+         "prévia e na gravação"),
+        ("api/tests/test_parceiros.py::test_o_nome_escrito_de_outro_jeito_e_o_mesmo_nome",
+         "api/tests/test_parceiros.py::test_corrigir_a_escrita_do_proprio_nome_e_permitido",
+         "api/tests/test_importacao.py::"
+         "test_a_importacao_acha_o_parceiro_escrito_de_outro_jeito",
+         "api/tests/test_importacao.py::"
+         "test_a_linha_que_corresponde_a_dois_parceiros_e_recusada"),
+        "Com a rede pronta, o analista tenta cadastrar a Loja 01 escrita de outro jeito e dar a "
+        'uma loja o nome de outra. Depois, dois parceiros, "Casa Azul" e "CASA AZUL", são '
+        "gravados direto no banco, como uma repetição antiga. Uma semana nova traz esse nome, a "
+        "Loja 02 escrita de outro jeito e uma segunda linha dela.",
+    )
+
+    def quantos() -> int:
+        with Sessao() as s:
+            return s.scalar(select(func.count()).select_from(Parceiro))
+
+    antes = quantos()
+    repetido = analista.post("/api/parceiros", json={"nome": "LÓJA   01"})
+    r.confere("LÓJA 01, com mais espaços, é a Loja 01: o cadastro é recusado", 409,
+              repetido.status_code)
+    existente = (repetido.json().get("detail") or {}).get("existente") or {}
+    r.confere("e a recusa aponta a Loja 01", ["Loja 01", ids["Loja 01"]],
+              [existente.get("nome"), existente.get("id")])
+    troca = analista.patch(f"/api/parceiros/{ids['Loja 05']}", json={"nome": "loja 06"})
+    r.confere("dar à Loja 05 o nome da Loja 06, escrito de outro jeito, também", 409,
+              troca.status_code)
+    r.confere("e a Loja 05 continua com o nome dela", "Loja 05",
+              analista.get(f"/api/parceiros/{ids['Loja 05']}").json()["nome"])
+    propria = analista.patch(f"/api/parceiros/{ids['Loja 05']}", json={"nome": "LOJA 05"})
+    r.confere("corrigir a escrita do próprio nome é permitido", [200, "LOJA 05"],
+              [propria.status_code, propria.json().get("nome")])
+    outra = analista.post("/api/parceiros", json={"nome": "Loja 01 Centro"})
+    r.confere("um nome parecido, mas diferente, é aceito", 201, outra.status_code)
+    r.confere("no total, só esse parceiro foi criado", antes + 1, quantos())
+
+    with Sessao() as s:
+        s.add_all([Parceiro(nome="Casa Azul"), Parceiro(nome="CASA AZUL")])
+        s.commit()
+    inicio, fim = periodo(SEMANAS + 1)
+    semana = {
+        "periodo_inicio": inicio.isoformat(), "periodo_fim": fim.isoformat(),
+        "texto": "Parceiro;Faturamento;Pedidos\n"
+                 "casa azul;100,00;5\n"
+                 "LÓJA 02;200,00;8\n"
+                 "loja   02;300,00;9\n",
+    }
+    motivos = {
+        2: "Mais de um parceiro tem este nome: 'Casa Azul' e 'CASA AZUL'. Corrija os cadastros "
+           "e importe de novo.",
+        4: "Parceiro repetido — já aparece na linha 3.",
+    }
+    previa = analista.post("/api/importacoes/previa", json=semana).json()
+    r.confere("na prévia, só a Loja 02 entra, e ela não é nova", [["LÓJA 02"], []],
+              [[x["nome"] for x in previa["reconhecidos"]], previa["parceiros_novos"]])
+    r.confere("as outras duas linhas são recusadas, cada uma com o seu motivo", motivos,
+              {x["linha"]: x["motivo"] for x in previa["rejeitados"]})
+    gravada = analista.post("/api/importacoes", json=semana).json()
+    r.confere("a gravação faz o mesmo: uma linha gravada e duas recusadas", [1, 2],
+              [gravada.get("total_gravado"), gravada.get("total_rejeitado")])
+    with Sessao() as s:
+        donos = s.scalars(
+            select(Parceiro.nome).join(Metrica, Metrica.parceiro_id == Parceiro.id)
+            .join(Periodo, Periodo.id == Metrica.periodo_id)
+            .where(Periodo.data_inicio == inicio)
+        ).all()
+    r.confere("e o faturamento da semana é da Loja 02", ["Loja 02"], list(donos))
+    r.confere("a importação não criou nenhum parceiro", antes + 3, quantos())
+    return r
+
+
 # ---------------------------------------------------------------- o documento
 def montar(regras: list[Regra], ambiente: dict[str, str]) -> str:
     total = sum(len(r.linhas) for r in regras)
     passaram = sum(ok for r in regras for *_, ok in r.linhas)
     saida = [
-        "# Revisão das regras de negócio — RN01 a RN11",
+        "# Revisão das regras de negócio — RN01 a RN12",
         "",
         "> **Gerado por `scripts/revisar_regras.py`. Não edite à mão:** rode o roteiro de novo.",
         "",
@@ -858,7 +940,7 @@ def montar(regras: list[Regra], ambiente: dict[str, str]) -> str:
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Revisa as regras RN01 a RN11 (H99).")
+    p = argparse.ArgumentParser(description="Revisa as regras RN01 a RN12 (H99).")
     p.add_argument("--banco", default="gih_regras", help="nome do banco da revisão")
     p.add_argument("--relatorio", default=str(RAIZ / "docs" / "medicoes" / "regras.md"))
     args = p.parse_args()
@@ -935,8 +1017,12 @@ def main() -> int:
         print("\nRN06 e RN08 — as mensagens")
         da_rn06, da_rn08 = rn06_e_rn08(gestor, analista, execucao)
 
+        # Por último: cria parceiros e importa mais uma semana, o que mudaria as outras regras.
+        print("\nRN12 — os nomes escritos de outro jeito")
+        da_rn12 = rn12(analista, ids)
+
         regras = [da_rn01, da_rn02, regras[0], da_rn04, da_rn05, da_rn06, da_rn07, da_rn08,
-                  da_rn09, da_rn10, da_rn11]
+                  da_rn09, da_rn10, da_rn11, da_rn12]
 
     s = Sessao()
     try:
