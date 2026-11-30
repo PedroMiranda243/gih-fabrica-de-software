@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 08 acadêmica — história **H98**
-**Versão:** 1.4 — 28/11/2026 · a substituição por arquivo no RF12, a lista no RF15, as instalações do zero no RNF07 e no RNF27, e o RNF25 e o RNF26 como a `main` está configurada (1.3 — 26/10/2026, a RNF08 com a navegação conferida também no Chrome, pelos casos do plano de testes; 1.2 — 22/10/2026, as citações de teste da interface apontam para a suíte da interface nova, na H103; 1.1 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.0 — 02/10/2026)
+**Versão:** 1.5 — 29/11/2026 · no RNF25, quantos Pull Requests tiveram revisão pedida (1.4 — 28/11/2026, a substituição por arquivo no RF12, a lista no RF15, as instalações do zero no RNF07 e no RNF27, e o RNF25 e o RNF26 como a `main` está configurada; 1.3 — 26/10/2026, a RNF08 com a navegação conferida também no Chrome, pelos casos do plano de testes; 1.2 — 22/10/2026, as citações de teste da interface apontam para a suíte da interface nova, na H103; 1.1 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.0 — 02/10/2026)
 
 > **Para que serve.** "Todas as funcionalidades implementadas" é uma frase que qualquer documento escreve.
 > Esta matriz a transforma em algo que se confere: para cada requisito, **onde** ele está — o caso de uso, a
@@ -211,7 +211,7 @@ configuração do repositório — e o que a conferência diz hoje.
 | **RNF22** | Contraste de 4,5:1 | `web/src/estilos/contraste.test.js`<br>`docs/medicoes/acessibilidade.md` | Atende |
 | **RNF23** | Progresso em operações longas | `web/src/paginas/Campanha.test.jsx`<br>`web/src/paginas/Importacao.test.jsx`<br>`web/src/paginas/Modelo.test.jsx` | Atende |
 | **RNF24** | Cobertura de 70% no núcleo de regras | `.github/workflows/ci.yml` | Atende: a CI reprova abaixo de 70% |
-| **RNF25** | Pull Request revisado; nenhum push direto | `CONTRIBUTING.md` | Parcial: os 123 Pull Requests mesclados até 28/11/2026 tiveram revisão pedida, mas nenhum tem a aprovação de outro integrante. A proteção do ramo principal pede uma aprovação, mas não vale para os administradores ([06](06-equipe-e-processo.md)) |
+| **RNF25** | Pull Request revisado; nenhum push direto | `CONTRIBUTING.md` | Parcial: 116 dos 123 Pull Requests mesclados até 28/11/2026 tiveram revisão pedida, e nenhum tem a aprovação de outro integrante. A proteção do ramo principal pede uma aprovação, mas não vale para os administradores ([06](06-equipe-e-processo.md)) |
 | **RNF26** | CI com análise estática e testes, obrigatória e verde antes da mesclagem | `.github/workflows/ci.yml` | Parcial: a CI roda em cada Pull Request, mas a proteção do ramo principal não exige que ela passe. Esperar a CI verde é combinado da equipe |
 | **RNF27** | Um terceiro sobe o sistema só com o README | `docs/validacao-do-readme.md`<br>`README.md` | Em aberto: o roteiro está escrito, e o script instalou a 1.0.0-rc.1 do zero seguindo o README. Mas quem precisa fazer isso é alguém que não escreveu o código: é a H72 |
 | **RNF28** | Sem entidade de consumidor final | `docs/08-modelo-de-dados.md` | Atende |

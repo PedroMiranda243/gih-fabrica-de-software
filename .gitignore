@@ -1,6 +1,7 @@
-# Segredos e configuração local
+# Segredos e configuração local. O .env.example fica: só tem valores fictícios.
 .env
-.env.local
+.env.*
+!.env.example
 *.pem
 *.key
 
@@ -10,6 +11,12 @@ dados/
 *.csv
 *.xlsx
 *.xls
+
+# Cópias de segurança do banco: trazem os hashes das senhas
+backups/
+*.dump
+*.backup
+*.sql.gz
 
 # Python
 __pycache__/
@@ -21,6 +28,7 @@ venv/
 .ruff_cache/
 htmlcov/
 .coverage
+.coverage.*
 dist/
 build/
 *.egg-info/
@@ -57,9 +65,16 @@ docs/entregas/*.docx
 .vite/
 web/dist/
 
-# Editores e sistema operacional
+# Relatórios de teste
+coverage/
+test-results/
+playwright-report/
+junit*.xml
+
+# Editores, assistentes e sistema operacional. As regras comuns estão no CLAUDE.md.
 .vscode/
 .idea/
+.claude/
 .DS_Store
 Thumbs.db
 desktop.ini

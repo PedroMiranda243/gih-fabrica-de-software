@@ -325,7 +325,9 @@ gih-fabrica-de-software/
 ├── docker-compose.gpu.yml    a GPU para a API e para o modelo de linguagem
 ├── .env.example              a configuração, com valores fictícios
 ├── CLAUDE.md                 as regras e convenções do projeto, para pessoas e assistentes de IA
-└── CONTRIBUTING.md           ramos, commits e Pull Requests
+├── CONTRIBUTING.md           ramos, commits e Pull Requests
+├── SECURITY.md               como avisar de um problema de segurança
+└── LICENSE                   os direitos autorais
 ```
 
 ---
@@ -372,6 +374,8 @@ ver [`docs/06-equipe-e-processo.md`](docs/06-equipe-e-processo.md).
 | [Validação do README](docs/validacao-do-readme.md) | O roteiro para instalar o sistema numa máquina limpa, só com o README, e os ensaios já feitos |
 | [Documentação técnica final](docs/entregas/GRUPO-18-GIH-DOCUMENTACAO-TECNICA.pdf) | A arquitetura e as ADRs, o modelo de dados, as classes e os resultados medidos, num documento só (H73) |
 | [Como contribuir](CONTRIBUTING.md) | Ramos, commits, Pull Requests |
+| [Segurança](SECURITY.md) | O que fazer ao achar um problema de segurança ou um segredo publicado |
+| READMEs das pastas | [`web/`](web/README.md), [`nucleo/`](nucleo/README.md), [`modelo/`](modelo/README.md), [`remoto/`](remoto/README.md) e [as migrações](api/migrations/README): o que há em cada uma e os comandos |
 
 ## Entregas da disciplina
 
@@ -401,7 +405,7 @@ documentação deste repositório**, e não escrito à parte; como gerá-lo est�
 
 Projeto acadêmico. © 2026 os autores — todos os direitos reservados.
 O repositório é público para fins de avaliação e portfólio; isso não concede licença de uso, cópia,
-modificação ou redistribuição do código.
+modificação ou redistribuição do código. O mesmo aviso está em [`LICENSE`](LICENSE).
 
 Os dados utilizados são **inteiramente sintéticos**. O sistema não coleta nem armazena dados pessoais de
 consumidores finais.
