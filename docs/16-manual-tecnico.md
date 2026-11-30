@@ -730,6 +730,28 @@ recusadas pelo banco não aparecem. Mesmo assim, **leia o trecho antes de enviá
 principal do banco ainda pode citar um valor. **Recriar os contêineres apaga o log.** Copie o trecho antes de
 atualizar o sistema.
 
+### Encontrar consultas demoradas
+
+Quando uma consulta do painel ou dos parceiros passa de 2 segundos, o log guarda a rota e o tempo. A busca e o
+parceiro consultado não aparecem:
+
+```bash
+docker compose logs api --no-log-prefix | grep "consulta demorada"
+```
+
+No PowerShell:
+
+```powershell
+docker compose logs api --no-log-prefix | Select-String "consulta demorada"
+```
+
+```text
+2026-11-30T10:22:42-0300 WARNING gih: consulta demorada: GET /api/parceiros levou 2.7 s, e o limite é 2.0 s
+```
+
+Uma linha isolada pode ser só um momento em que o computador estava ocupado. Se elas se repetirem, meça com
+`scripts/medir_painel.py`, que também mostra o plano de cada consulta no banco.
+
 ### Solução de problemas
 
 | O que acontece | Causa provável | O que fazer |
@@ -862,8 +884,6 @@ sugerida.
 | Errar a senha atual ao trocar a senha não tem limite nem registro | Quem já está na conta pode tentar a senha atual sem limite | [#308](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/308): depende de uma regra da equipe |
 | A API lê o corpo do pedido antes de conferir a sessão | Um pedido grande e sem sessão gasta memória | [#309](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/309). O sistema só atende a própria máquina e a rede privada |
 | O Starlette em uso tem avisos de segurança, e as versões corrigidas pedem outro FastAPI | Um só ainda atinge o sistema, com impacto muito baixo: um arquivo grande ocupa a API por um instante | [#343](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/343): depois da entrega, com todos os testes |
-| Quando não reconhece o formato do relatório, o sistema não mostra as primeiras linhas recebidas | Fica mais difícil achar o erro | [#332](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/332) |
-| As consultas mais lentas que o limite não são registradas | Só as medições mostram uma piora | [#333](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/333) |
 | As sessões vencidas e as tentativas de login continuam no banco | As duas tabelas crescem devagar | A ADR-007 já prevê a limpeza das sessões |
 | A API não limita o tempo total de espera pelo executável do otimizador | Se ele travar, o cálculo continua marcado como em andamento até a API reiniciar | A busca já tem o limite de 120 segundos |
 | Há uma só instância da API | Os cálculos em segundo plano dependem dela, e mais cópias em paralelo não são suportadas | Faz parte da arquitetura atual (ADR-010) |

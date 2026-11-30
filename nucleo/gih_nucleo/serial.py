@@ -39,9 +39,9 @@ GERACOES = 150
 PARTIDAS = 4
 # Mutações esperadas por filho, e não por gene: com 500 ou com 2.000
 # parceiros, cada filho muda em média um gene. Uma taxa fixa por gene mudaria
-# 4x mais genes na base de 2.000 do que na de 500. Um é o medido: com dois ou
-# quatro, o genético não saiu dos planos gulosos em duas de três campanhas de
-# teste; com um, os superou em até 13% (`docs/medicoes/otimizador.md`).
+# 4x mais genes na base de 2.000 do que na de 500. Um é o medido: em 120 buscas,
+# deu mais ganho que dois e que quatro em 69, o mesmo em 51 e nunca menos. Contra
+# quase nenhuma mutação, a vantagem é menor (`docs/medicoes/mutacao.md`).
 MUTACOES_POR_FILHO = 1
 
 

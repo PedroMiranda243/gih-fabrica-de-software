@@ -411,10 +411,8 @@ dizer** que a GPU seja sempre a melhor opção.
 
 Porque a diferença é de décimos de segundo, que quase não se percebe na tela, e a GPU compensa nas campanhas
 maiores. **O automático não promete o mais rápido.** A tela **Campanha** diz só que ele usa a GPU, se houver, e senão o
-CPU paralelo. O gestor pode escolher outro modo. A tela **Benchmark** explica quando a GPU não ganha e por quê.
-
-**O limite:** a primeira interface avisava, na própria **Campanha**, que a GPU compensa nas campanhas grandes. Esse
-aviso se perdeu na troca da interface ([#351](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/351)).
+CPU paralelo. O gestor pode escolher outro modo e, se escolher a GPU, vê o aviso de que ela compensa nas campanhas
+grandes. A tela **Benchmark** explica quando a GPU não ganha e por quê.
 
 **Mostre:** `ORDEM`, em [`servico_otimizacao.py`](../api/app/servico_otimizacao.py), e o adendo H54c da
 [ADR-012](07-arquitetura-preliminar.md#adr-012--o-núcleo-é-um-executável-dentro-da-imagem-da-api-chamado-por-processo).

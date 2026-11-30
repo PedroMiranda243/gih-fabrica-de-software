@@ -123,6 +123,16 @@ Cada número leva à issue, com a causa e a correção.
   registro das quatro suítes contaria 9 testes a menos, então se recusou a gravar. O endereço da tela foi para o
   título, e a conferência do registro ficou como estava.
 
+## O que foi corrigido depois da revisão
+
+Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada um com o seu teste:
+
+| Item | O que mudou |
+|---|---|
+| Mostrar as primeiras linhas quando o formato do relatório não é reconhecido ([#332](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/332)) | Toda recusa de formato devolve as três primeiras linhas, e a tela as mostra |
+| Registrar as consultas que passam do limite de tempo ([#333](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/333)) | A consulta do painel ou dos parceiros que passa de 2 segundos vai para o log, sem dados pessoais |
+| O aviso de que a GPU compensa nas campanhas grandes ([#351](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/351)) | Ele se perdeu na interface nova e só foi notado depois da revisão. Agora aparece ao escolher a GPU |
+
 ## O que ficou, e por quê
 
 ### Espera uma decisão
@@ -133,8 +143,6 @@ Cada número leva à issue, com a causa e a correção.
 | Errar a senha atual, na troca de senha, não tem limite nem registro (#308) | Precisa de uma regra |
 | O tamanho do corpo do pedido antes do login (#309) | Precisa de teste em todos os fluxos. No acesso remoto, a borda já limita a 2 MB |
 | A trava que impede o sistema de ficar sem administrador (#21) | Ela já existe e tem teste, mas falta o aval da equipe, pedido na issue |
-| Mostrar as primeiras linhas quando o formato do relatório não é reconhecido (#332) | Está no caso de uso, mas não foi feito. A tela explica o formato aceito |
-| Registrar as consultas que passam do limite de tempo (#333) | Está no caso de uso, mas não foi feito |
 
 ### Fica para depois da entrega
 
