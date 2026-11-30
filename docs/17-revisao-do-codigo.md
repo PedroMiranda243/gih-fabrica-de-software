@@ -1,7 +1,7 @@
 # 17 — Revisão do código
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.0 — 30/11/2026 · H114, Sprint 11 · o código do sistema na versão 1.0.0-rc.2
+**Versão:** 1.1 — 01/12/2026 · H114, Sprint 11, e H116, Sprint 12 · a revisão da versão 1.0.0-rc.2, com o que foi corrigido na 1.0.0
 **Responsáveis:** Pedro (API, núcleo e modelo), Ingryd (interface), João Pedro (banco, testes e scripts), Thiago (CI), Marcio (texto)
 
 Este documento conta como o código foi revisado, o que mudou, o que ficou como estava e por quê. Os números de
@@ -137,6 +137,9 @@ Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada 
 | Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços ([#307](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/307)) | A regra foi aprovada na issue e virou a RN12. O cadastro recusa o nome escrito de outro jeito, e a importação usa o parceiro que já existe. Se houver dois com o mesmo nome, ela recusa a linha em vez de escolher um. Não houve mudança no banco |
 
 ## O que ficou, e por quê
+
+Aqui estão as pendências do código. A lista do que quem usa ou instala o sistema pode notar, com o motivo, está
+nas [limitações](16-manual-tecnico.md#limitações-conhecidas) do Manual Técnico.
 
 ### Espera uma decisão
 

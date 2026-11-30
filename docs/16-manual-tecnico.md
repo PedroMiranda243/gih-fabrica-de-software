@@ -1,7 +1,7 @@
 # 16 — Manual Técnico
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.1 — 30/11/2026 · H112, Sprint 11 · para o sistema na versão 1.0.0-rc.2
+**Versão:** 1.2 — 01/12/2026 · H112, Sprint 11, e H116, Sprint 12 · para o sistema na versão 1.0.0
 **Responsáveis:** Marcio (texto), Pedro (API e núcleo), João Pedro (banco, backup e o teste que compara o manual com o sistema), Thiago (repositório)
 
 Um teste confere se as variáveis, as dependências, as tabelas, os comandos e os grupos da API deste manual são os
@@ -875,16 +875,50 @@ A instalação de teste usa as mesmas portas. Antes de testá-la, pare o sistema
 
 ## Limitações conhecidas
 
-Estas limitações existem na versão atual. As que têm issue estão no marco da Sprint 13, com o motivo e a solução
-sugerida.
+Esta é a **lista única** das limitações da versão 1.0.0, cada uma com o motivo. As pendências internas do código,
+que quem usa não percebe, estão na [revisão do código](17-revisao-do-codigo.md#o-que-ficou-e-por-quê).
 
-| Limitação | Efeito | Acompanhamento |
+### Os dados e os resultados
+
+| Limitação | O que significa | Por que ficou assim |
 |---|---|---|
-| Dois cadastros feitos no mesmo instante podem criar o mesmo nome com grafias diferentes | A importação recusa as linhas desse nome, em vez de escolher um dos dois (RN12). O assistente responde sobre um deles | Mude um dos nomes em **Parceiros**. Uma trava no banco prenderia conexões durante uma importação grande (ADR-009) |
-| A API lê o corpo do pedido antes de conferir a sessão | Cada pedido sem sessão ainda pode ocupar até 2 MB. Não há limite de pedidos ao mesmo tempo | Desde a 1.0.0, só 2 MB são guardados. O resto é descartado, até 32 MB ou 10 segundos. O sistema só atende a própria máquina e a rede privada |
-| O Starlette em uso tem avisos de segurança, e as versões corrigidas pedem outro FastAPI | Um só ainda atinge o sistema, com impacto muito baixo: um arquivo grande ocupa a API por um instante | [#343](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/343): depois da entrega, com todos os testes |
-| As sessões vencidas e as tentativas de login continuam no banco | As duas tabelas crescem devagar | A ADR-007 já prevê a limpeza das sessões |
-| A API não limita o tempo total de espera pelo executável do otimizador | Se ele travar, o cálculo continua marcado como em andamento até a API reiniciar | A busca já tem o limite de 120 segundos |
-| Há uma só instância da API | Os cálculos em segundo plano dependem dela, e mais cópias em paralelo não são suportadas | Faz parte da arquitetura atual (ADR-010) |
-| O assistente precisa de uma GPU para responder rápido | Na CPU, cada resposta demora bem mais | É opcional, e o restante do sistema não depende dele |
+| Os dados da demonstração são fictícios | Os resultados da rede neural valem para essa base. Numa rede de verdade, seria preciso treinar e medir de novo | Nenhum dado real pode entrar no projeto (RNF29) |
+| Os efeitos das ações comerciais não foram medidos | O ganho do plano é uma **estimativa**, feita com os valores do catálogo | Medir exigiria campanhas reais. O Gestor pode editar os valores |
+| A vantagem da rede sobre as contas simples é pequena | Se um treino não superar as duas contas, a versão anterior continua em uso | É o resultado medido, e a tela **Modelo** o mostra |
+| A placa de vídeo nem sempre é a mais rápida | Nas campanhas pequenas, o tempo para ela começar pode ser maior que o ganho | É uma característica da placa. O benchmark mostra quando ela compensa |
+
+### O funcionamento
+
+| Limitação | Efeito | Por que ficou assim |
+|---|---|---|
 | O sistema não envia mensagens nem recebe dados dos aplicativos de delivery | O relatório é importado, e as mensagens aprovadas são enviadas por uma pessoa | Fica fora do escopo, conforme a [visão do produto](01-visao-do-produto.md) |
+| O assistente precisa de uma GPU para responder rápido | Na CPU, cada resposta demora bem mais | Ele é opcional, e o restante do sistema não depende dele |
+| Há uma só instância da API | Os cálculos em segundo plano dependem dela, e mais cópias em paralelo não são suportadas | Faz parte da arquitetura atual (ADR-010) e atende a demonstração |
+| Dois cadastros feitos no mesmo instante podem criar o mesmo nome com grafias diferentes | A importação recusa as linhas desse nome, em vez de escolher um dos dois (RN12). O assistente responde sobre um deles | Uma trava no banco prenderia conexões durante uma importação grande (ADR-009). Para resolver, mude um dos nomes em **Parceiros** |
+| Duas importações da mesma semana ao mesmo tempo podem fazer a segunda falhar com um erro interno | Os dados não se repetem, porque o banco impede. É preciso importar de novo | O risco foi visto no código, e corrigi-lo perto da entrega exigiria testar toda a importação de novo |
+| A API não limita o tempo total de espera pelo executável do otimizador | Se ele travar, o cálculo continua como "em andamento" até a API reiniciar | A busca já para em 120 segundos. Para limitar a espera, é preciso antes medir a folga da GPU |
+| Em oito telas, a lista de um filtro que não carrega fica vazia, sem aviso | O resto da tela funciona | O ganho é pequeno, e a mudança mexeria em oito telas perto da entrega |
+| Alguns textos e dados ainda podem melhorar | Por exemplo, o benchmark diz "Uplift" em vez de "ganho esperado" | São detalhes. A lista está na [revisão do código](17-revisao-do-codigo.md#fica-para-depois-da-entrega) |
+
+### A segurança e a manutenção
+
+| Limitação | Efeito | Por que ficou assim |
+|---|---|---|
+| A API lê o corpo do pedido antes de conferir a sessão | Cada pedido sem sessão ainda pode ocupar até 2 MB. Não há limite de pedidos ao mesmo tempo | Desde a 1.0.0, só 2 MB são guardados. O resto é descartado, até 32 MB ou 10 segundos. O sistema só atende a própria máquina e a rede privada |
+| O Starlette em uso tem avisos de segurança, e as versões corrigidas pedem outro FastAPI | Um só ainda atinge o sistema, com impacto muito baixo: um arquivo grande ocupa a API por um instante | A troca pode mudar o momento em que os dados são gravados e precisa de todos os testes: [#343](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/343) |
+| As sessões vencidas e as tentativas de login continuam no banco | As duas tabelas crescem devagar | A ADR-007 prevê a limpeza das sessões, que não é urgente neste volume |
+| O log ainda pode citar um valor inválido que o PostgreSQL recusou | Só a primeira frase do erro vai para o log, e quem tem acesso à máquina pode lê-la | Tirar essa frase atrapalharia achar a causa de um erro |
+| O contêiner da API roda como administrador e não tem verificação de saúde. A borda do acesso remoto não envia uma política de conteúdo (CSP) | São proteções a mais que ainda faltam | O sistema só atende a própria máquina e a rede privada. Mudar a instalação perto da entrega exigiria refazer todos os testes dela |
+
+### Os requisitos que não estão completos
+
+A [rastreabilidade](11-rastreabilidade.md#4-requisitos-não-funcionais) mostra o que foi conferido em cada um.
+
+| Requisito | O que falta | Por que ficou assim |
+|---|---|---|
+| **RNF04** · 10.000 parceiros e 52 semanas | A medição com 52 semanas. A de 10.000 parceiros foi feita com 12 | Ela não foi feita antes do congelamento |
+| **RNF07** e **RNF27** · instalar só com o README | Alguém que não escreveu o código precisa instalar numa máquina limpa | Depende de uma pessoa da equipe: [#164](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/164). Por script, num clone novo, a instalação funciona |
+| **RNF08** · Chrome, Edge e Firefox | O teste no Firefox | Ele não está instalado na máquina de teste. No Edge e no Chrome, a navegação passou |
+| **RNF20** · usar sem treinamento | Observar alguém que nunca usou o sistema | Depende de uma pessoa de fora do desenvolvimento: [#301](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/301) |
+| **RNF25** · Pull Requests revisados | A aprovação de outro integrante nos Pull Requests | A proteção da `main` pede uma aprovação, mas não vale para os administradores ([06](06-equipe-e-processo.md)) |
+| **RNF26** · CI obrigatória | Impedir a mesclagem quando a CI não passa | A CI roda em todo Pull Request, mas a proteção da `main` não a exige. Esperar por ela é combinado da equipe |

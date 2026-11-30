@@ -661,8 +661,8 @@ e a [revisão do código](17-revisao-do-codigo.md).
 
 ### O que ainda não está pronto?
 
-As limitações e o que fazer com cada uma estão no
-[Manual Técnico](16-manual-tecnico.md#limitações-conhecidas). As que têm issue estão no marco da Sprint 13. Dos 30
+As limitações da 1.0.0, cada uma com o motivo, estão no
+[Manual Técnico](16-manual-tecnico.md#limitações-conhecidas). Dos 30
 requisitos não funcionais, **23 estão atendidos, 6 em parte e 1 em aberto** (a instalação por outro integrante). A
 [rastreabilidade](11-rastreabilidade.md) diz o que falta em cada um. Entre as limitações do sistema:
 

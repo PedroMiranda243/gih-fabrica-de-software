@@ -183,7 +183,8 @@ Rotas que não são de um requisito só: sustentam telas que juntam vários, ou 
 ## 4. Requisitos não funcionais
 
 Para cada um, onde a métrica de aceitação é conferida — por teste, por medição registrada ou por
-configuração do repositório — e o que a conferência diz hoje.
+configuração do repositório — e o que a conferência diz hoje. O motivo de cada um que não está completo está
+nas [limitações](16-manual-tecnico.md#limitações-conhecidas) do Manual Técnico.
 
 | ID | Métrica de aceitação | Onde é conferido | Situação |
 |---|---|---|---|
