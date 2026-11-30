@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.4 — 30/11/2026 · como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório (1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
+**Versão:** 1.5 — 30/11/2026 · a medição da taxa de mutação (1.4 — 30/11/2026, como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório; 1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -152,6 +152,13 @@ o RNF01 e o RNF02 no cenário de referência, a transferência para a GPU e o ke
 ```bash
 docker build -t gih-nucleo nucleo
 docker run --rm --gpus all -v "$PWD:/repo" -w /repo gih-nucleo python scripts/medir_nucleo.py
+```
+
+O `medir_mutacao.py` usa a mesma imagem, sem GPU, e compara o ganho do plano com outras taxas de mutação (ADR-011).
+Ele não mede tempo:
+
+```bash
+docker run --rm -v "$PWD:/repo" -w /repo gih-nucleo python scripts/medir_mutacao.py
 ```
 
 O `medir_painel.py` mede o tempo de resposta do painel (RNF03) e confere por `EXPLAIN` que as consultas têm
