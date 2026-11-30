@@ -31,7 +31,7 @@ const { p, rich, bullet, table, espaco, mono } = require('../comum/estilos');
 const { h1, h2 } = require('../comum/titulos');
 const { parte } = require('../comum/markdown');
 const { trecho } = require('../comum/evidencias');
-const { leitores, commitDaTag } = require('../comum/leitores');
+const { leitores, commitDaTag, arvore } = require('../comum/leitores');
 const { congelados } = require('../comum/manuais');
 const { montarManual, REPOSITORIO } = require('../comum/manual');
 const produto = require('../registrar_produto');
@@ -123,7 +123,7 @@ function md(texto, tag) {
 }
 
 /** Tudo precisa ser da mesma versão. No rascunho, devolve o que não bate em vez de parar. */
-function conferirVersao({ rodada, copia, tag, instalacao, repositorio }) {
+function conferirVersao({ rodada, copia, tag, instalacao, commitDasSuites, repositorio }) {
   const problemas = [];
   const commit = commitDaTag(tag);
   if (copia.versao !== rodada.versao) problemas.push(`os manuais são da ${copia.versao}, e a rodada, da ${rodada.versao}`);
@@ -132,6 +132,9 @@ function conferirVersao({ rodada, copia, tag, instalacao, repositorio }) {
     const mudou = produto.diferencas(rodada, commit);
     if (mudou.length) problemas.push(`o sistema da tag não é o da rodada (${mudou.join(', ')})`);
     if (instalacao && !commit.startsWith(instalacao.commit)) problemas.push(`a instalação do zero é do commit ${instalacao.commit}`);
+    if (commitDasSuites && arvore(commitDasSuites) !== arvore(commit)) {
+      problemas.push(`as suítes rodaram no commit ${commitDasSuites}, com outros arquivos`);
+    }
   }
   if (instalacao && (instalacao.versao !== rodada.versao || instalacao.referencia !== tag)) {
     problemas.push(`a instalação do zero é da ${instalacao.referencia}`);
@@ -325,7 +328,8 @@ function revisaoDoCodigo(c, d) {
   const [, vFalhas, vTotal] = falhou('verificacao.txt', /^(\d+) de (\d+) verificações falharam/m);
   const [, rOk, rTotal] = falhou('validacoes.txt', /Resultado: (\d+) de (\d+) respostas/);
   c.push(p(
-    'A rodada foi refeita a cada mudança no sistema depois dela. Os resultados desta parte são os da última, feita no '
+    'A rodada foi refeita a cada mudança no sistema depois dela. Fora as quatro suítes e a instalação do zero, os '
+    + 'resultados desta parte são os da última, feita no '
     + `commit ${d.rodada.commit.slice(0, 7)}. Os hashes dos arquivos desse commit são iguais aos da tag ${d.tag}.`,
   ));
   c.push(p(
@@ -335,6 +339,7 @@ function revisaoDoCodigo(c, d) {
     + 'roteiros rodaram de novo por inteiro.',
   ));
   if (d.suites) {
+    c.push(p(`As quatro suítes rodaram depois, no commit ${d.commitDasSuites}, com os mesmos arquivos da tag ${d.tag}:`));
     c.push(table([3638, 1200, 1200, 1200, 1200, 1200], [
       ['Suíte', 'Testes', 'Passaram', 'Falharam', 'Pulados', 'Tempo'],
       ...d.suites.map((x) => [x.suite, x.total, x.passaram, x.falharam, x.pulados, `${x.segundos} s`]),
@@ -452,9 +457,14 @@ function correcoesEMelhorias(c, d) {
     }),
   ], { zebra: true, boldCol: 0, size: 15 }));
   c.push(espaco(60));
-  c.push(p('Outros dois pontos das partes anteriores:'));
+  c.push(p('Outros três pontos das partes anteriores:'));
   c.push(bullet('Página 280: a lista dos requisitos não funcionais "em parte" não traz o RNF26. Ele pede a CI obrigatória, e a main não a exige. Desde a versão 1.4 do docs/11, ele está "em parte".'));
   c.push(bullet('Página 282: a lista dos Pull Requests da Sprint 10 termina em 21/11 e não traz os cinco seguintes, #292 e #297 a #300. Eles estão na seção 7.'));
+  c.push(bullet(
+    'Páginas 281 e 283: a instalação do zero da 1.0.0-rc.1 aparece com 16 de 16 conferências. O registro traz '
+    + `${leitores('sprint10').instalacao().resultado.replace(/ conferências passaram$/, '')}. O documento usou por engano o `
+    + 'resultado da persistência, que roda dentro da instalação. Nenhuma conferência falhou.',
+  ));
 }
 
 function repositorio(c, d) {
@@ -544,6 +554,7 @@ function montar() {
   const copia = congelados(S);
   const [usuario, tecnico] = copia.manuais;
   const instalacao = opcional(() => e.instalacao());
+  const commitDasSuites = opcional(() => e.achar('testes.txt', /^Gerado em .+, no commit ([0-9a-f]{7,40})$/m)[1]);
   const dadosDoRepositorio = e.json('repositorio.json');
   const bugs = e.json('bugs.json');
   const revisoes = e.json('revisoes.json');
@@ -552,9 +563,9 @@ function montar() {
   e.aprovado('revisao.txt');
 
   const d = {
-    rodada, tag, copia, usuario, tecnico, instalacao, bugs, revisoes, revisao,
+    rodada, tag, copia, usuario, tecnico, instalacao, commitDasSuites, bugs, revisoes, revisao,
     repositorio: dadosDoRepositorio,
-    versao: conferirVersao({ rodada, copia, tag, instalacao, repositorio: dadosDoRepositorio }),
+    versao: conferirVersao({ rodada, copia, tag, instalacao, commitDasSuites, repositorio: dadosDoRepositorio }),
     corrigidos: bugs.filter((b) => b.situacao === 'corrigido'),
     aprovados: revisoes.filter((r) => r.aprovado).length,
     edge: e.casos(),
