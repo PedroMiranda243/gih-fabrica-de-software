@@ -567,10 +567,20 @@ frente com alguma, a resposta já está aqui.
   Rode o teste novo também no código antigo, e confira que ele falha pelo motivo certo.
 
 - **O corpo do pedido é lido antes do login.** O FastAPI monta o formulário ou o JSON e só depois chama a
-  dependência da sessão (#309). Por isso, um aviso de segurança do leitor de formulários vale também para quem
+  dependência da sessão. O `CorpoLimitado` guarda no máximo 2 MiB (#309), que é o limite da borda e comporta o maior
+  relatório válido: os dois mudam juntos. Um aviso de segurança do leitor de formulários vale também para quem
   não entrou. O formulário simples é recusado antes da leitura (`SemFormularioSimples`, #340), e os limites
   do `multipart` vêm da versão do `python-multipart`: não a volte atrás. Antes de atualizar o FastAPI ou o
   Starlette, veja se a saída das dependências com `yield` continua antes da resposta: o commit depende disso.
+
+- **Não responda enquanto o pedido ainda está chegando.** O uvicorn fecha a conexão, e o servidor da interface, que
+  ainda está enviando, troca a resposta por um 502. Foi assim que o 413 de um arquivo grande sumiu na tela (#309). Os
+  clientes de teste não mostraram isso, só o navegador. Leia e descarte o resto antes de responder, com limite de
+  tamanho e de tempo, e teste envios grandes pela porta 5173.
+
+- **Uma exceção desfaz a transação do pedido, mesmo a de uma recusa.** Se a recusa precisa gravar algo, como o fim
+  de uma sessão, grave antes de levantar a exceção (#308). Confira o banco depois da resposta: só o código HTTP
+  não prova que a gravação ficou.
 
 - **Não use `request.url` para registrar nem para decidir nada.** Ele é montado com o cabeçalho `Host`, que
   vem de quem pede, e a auditoria podia guardar um caminho que não era o pedido (#341). Use `request.scope["path"]`;

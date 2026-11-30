@@ -1,7 +1,7 @@
 # 07 — Arquitetura
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 2.8 — 30/11/2026, o que a 1.0.0 corrigiu nas ADRs 009 e 012 (2.7 — 30/11/2026, a medição da mutação na ADR-011 e o aviso da GPU que se perdeu na ADR-012; 2.6 — 28/11/2026, os adendos das ADRs 002, 009, 011, 013, 014 e 015, com o que mudou depois de cada decisão, e a entrada do fluxo entre os módulos; 2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura; 2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
+**Versão:** 2.8 — 30/11/2026, o que a 1.0.0 corrigiu nas ADRs 007, 009 e 012 e na segurança (2.7 — 30/11/2026, a medição da mutação na ADR-011 e o aviso da GPU que se perdeu na ADR-012; 2.6 — 28/11/2026, os adendos das ADRs 002, 009, 011, 013, 014 e 015, com o que mudou depois de cada decisão, e a entrada do fluxo entre os módulos; 2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura; 2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
 
 > **O sistema como está, e as decisões que o trouxeram até aqui.** Este documento começou como a arquitetura
 > preliminar da Sprint 1. Cada decisão tomada na construção entrou como uma ADR, na seção 5, com a data e o
@@ -505,6 +505,18 @@ cada requisição, onde um hash lento custaria caro. O que se protege é o vazam
   dedicado
 - **Pendente:** a tabela de sessões só cresce. A limpeza das expiradas não foi implementada e vira tarefa
   quando o volume justificar
+
+**Adendo de 30/11/2026 (#308) — os erros da senha atual:**
+
+- **A contagem é por sessão.** Cinco erros seguidos na troca da própria senha encerram só aquela sessão. A conta
+  reaproveita `tentativa_login` e os limites da entrada, com a origem `sessao:<id>`, que nunca é um endereço. Não
+  há migração.
+- **Por que não por origem:** quem usasse uma sessão aberta bloquearia a entrada de todos da mesma origem. **Por
+  que não por pessoa:** impediria a dona da conta de trocar a própria senha.
+- **O fim da sessão é gravado antes do 401.** A exceção desfaz a transação da requisição, e a sessão continuaria
+  aberta.
+- **Um limite aceito:** pedidos feitos ao mesmo tempo podem passar um pouco de cinco antes do encerramento. Cada
+  erro continua na auditoria.
 
 ---
 
@@ -1319,12 +1331,12 @@ Cada um desses pontos tem teste automatizado, e todos rodam na CI a cada Pull Re
 | Requisito | O vetor | O teste que o fecha |
 |---|---|---|
 | RNF10 | Cookie legível por script; fixação de sessão | `test_cookie_de_sessao_tem_as_marcacoes_do_rnf10`, `test_novo_login_invalida_o_identificador_anterior` |
-| RNF11 | Adivinhar senha; descobrir quais logins existem | `test_bloqueia_apos_cinco_falhas`, `test_usuario_inexistente_e_senha_errada_respondem_igual` |
+| RNF11 | Adivinhar senha, na entrada e na troca da própria senha; descobrir quais logins existem | `test_bloqueia_apos_cinco_falhas`, `test_os_erros_seguidos_encerram_so_aquela_sessao`, `test_usuario_inexistente_e_senha_errada_respondem_igual` |
 | RNF12 | Script do usuário executado no navegador | `test_seguranca.py` (a API só devolve JSON ou CSV, com `nosniff`, e o texto volta como foi gravado); `web/src/seguranca.test.jsx` (nenhum código da tela pula o escape do React; telas renderizadas com carga de script) |
 | RNF12 | Fórmula na planilha exportada (injeção de CSV) | `test_a_exportacao_neutraliza_a_formula` (parceiros), `test_a_exportacao_neutraliza_formula_no_texto_da_mensagem` (mensagens); as duas passam por `app/planilha.py` |
 | RNF13 | Injeção SQL | `test_nenhuma_consulta_e_montada_com_texto` (lê o código de `app/`); `test_carga_de_injecao_em_todo_parametro_de_toda_rota_de_leitura`; o login, a busca e o cadastro com carga |
 | RNF14 | Rota sem autorização no servidor | `test_autorizacao.py`: toda rota contra todo perfil; `test_troca_de_perfil_vale_na_requisicao_seguinte`, `test_desativar_derruba_as_sessoes_abertas`, `test_o_cookie_forjado_nao_abre_nada` |
-| RNF15 | Entrada grande demais | `test_entrada_grande_demais_e_recusada`, `test_arquivo_grande_demais_e_recusado` |
+| RNF15 | Entrada grande demais, inclusive sem login: o FastAPI lê o corpo antes de conferir a sessão, e `CorpoLimitado` guarda no máximo 2 MB. O resto é lido e descartado, até 32 MB ou 10 segundos, para a recusa chegar a quem enviou | `test_entrada_grande_demais_e_recusada`, `test_arquivo_grande_demais_e_recusado`, `test_o_que_passa_do_limite_nao_fica_na_memoria`, `test_a_recusa_do_tamanho_sai_depois_de_o_envio_terminar` |
 | RNF18, RNF19 | Rastreamento de pilha na resposta | `test_falha_inesperada_responde_generico_com_correlacao` |
 | RNF30 | O sistema alcançável pela internet ou pela rede local | `scripts/conferir_acesso_remoto.py`, contra o ambiente no ar: toda porta presa a `127.0.0.1`, e o acesso remoto sem Funnel (ADR-014) |
 

@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 1.6 — 28/11/2026 · a contagem por prioridade, o UC06 no RF21 e os requisitos que faltavam na cobertura inversa (1.5 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.4 — 02/10/2026, a revisão das regras de negócio, na H99; 1.3 — 02/10/2026, a coluna Perfis conferida contra as rotas; 1.2 — 02/10/2026, o módulo 8; 1.1 — 01/10/2026, o módulo 7; 1.0 — 03/09/2026)
+**Versão:** 1.7 — 30/11/2026 · no RNF11, a senha atual errada na troca da senha (#308), e no RNF15, o tamanho de todo envio (#309) (1.6 — 28/11/2026, a contagem por prioridade, o UC06 no RF21 e os requisitos que faltavam na cobertura inversa; 1.5 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.4 — 02/10/2026, a revisão das regras de negócio, na H99; 1.3 — 02/10/2026, a coluna Perfis conferida contra as rotas; 1.2 — 02/10/2026, o módulo 8; 1.1 — 01/10/2026, o módulo 7; 1.0 — 03/09/2026)
 
 ---
 
@@ -159,11 +159,11 @@ própria senha — já existia e ganha a tela nesta sprint, sem mudar de texto.
 |---|---|---|
 | **RNF09** | As senhas devem ser armazenadas exclusivamente como hash com algoritmo de derivação lenta e sal por usuário. | bcrypt ou Argon2; nenhuma senha em texto claro no banco ou em log |
 | **RNF10** | A sessão deve trafegar em cookie com as marcações `HttpOnly` e `SameSite`, e o identificador de sessão deve ser renovado no momento da autenticação. | Verificado por teste automatizado de segurança |
-| **RNF11** | O sistema deve bloquear temporariamente novas tentativas de autenticação após sucessivas falhas a partir de uma mesma origem, e deve responder de forma idêntica para usuário inexistente e senha incorreta. | Bloqueio após 5 falhas; resposta indistinguível entre os dois casos |
+| **RNF11** | O sistema deve bloquear temporariamente novas tentativas de autenticação após sucessivas falhas a partir de uma mesma origem, e deve responder de forma idêntica para usuário inexistente e senha incorreta. Na troca da própria senha, cada senha atual errada deve entrar na auditoria, sem a senha digitada. Depois de 5 erros seguidos na mesma sessão, em até 15 minutos, só essa sessão é encerrada, e acertar a senha atual zera a contagem. A conta, as outras sessões e as outras pessoas não são bloqueadas (regra aprovada na #308). | Bloqueio após 5 falhas; resposta indistinguível entre os dois casos; na troca da senha, só a sessão dos erros é encerrada |
 | **RNF12** | Toda saída de dado originado do usuário ou do modelo de linguagem deve ser escapada antes de chegar ao navegador. | Teste automatizado com carga de injeção de script |
 | **RNF13** | Todo acesso ao banco deve usar consultas parametrizadas, sem concatenação de entrada do usuário. | Revisão de código e teste automatizado com carga de injeção SQL |
 | **RNF14** | A autorização por perfil deve ser verificada no servidor em todos os endpoints, nunca apenas na interface. | Teste automatizado tentando acessar cada endpoint com cada perfil |
-| **RNF15** | O sistema deve limitar o tamanho das entradas aceitas para evitar consumo excessivo de recursos. | Limite explícito para relatório importado e para pergunta ao assistente |
+| **RNF15** | O sistema deve limitar o tamanho das entradas aceitas para evitar consumo excessivo de recursos. | Limite explícito para relatório importado e para pergunta ao assistente; todo envio limitado a 2 MB, antes de conferir a sessão |
 | **RNF30** | O ambiente não deve ficar alcançável pela internet nem pela rede local: as portas ficam presas à própria máquina, e o acesso de fora dela só acontece por **rede privada autenticada**, nunca por link ou túnel público. | Nenhuma porta publicada fora de `127.0.0.1`; o acesso remoto restrito à rede privada, sem exposição pública; conferido por script contra o ambiente no ar |
 
 > O RNF30 entrou em 04/10/2026, com a H102, e fica aqui por ser de segurança — os identificadores não se

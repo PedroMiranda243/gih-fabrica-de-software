@@ -201,7 +201,7 @@ Request, um teste compara o documento, as migrações e o banco.
 | **Acesso e auditoria** | |
 | `usuario` | As contas, com o hash da senha, o perfil e a situação |
 | `sessao_acesso` | As sessões abertas e encerradas. O identificador fica guardado só como hash |
-| `tentativa_login` | Cada tentativa de entrada, usada no bloqueio |
+| `tentativa_login` | Cada tentativa de entrada, usada no bloqueio. Também guarda se a senha atual conferiu na troca da própria senha, para encerrar a sessão depois de erros seguidos |
 | `auditoria` | Quem fez o quê e quando |
 | **Parceiros e desempenho** | |
 | `categoria` | Os ramos de atuação |
@@ -881,8 +881,7 @@ sugerida.
 | Limitação | Efeito | Acompanhamento |
 |---|---|---|
 | Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços são aceitos como parceiros diferentes | O mesmo comércio pode aparecer duas vezes | [#307](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/307): depende de uma regra da equipe |
-| Errar a senha atual ao trocar a senha não tem limite nem registro | Quem já está na conta pode tentar a senha atual sem limite | [#308](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/308): depende de uma regra da equipe |
-| A API lê o corpo do pedido antes de conferir a sessão | Um pedido grande e sem sessão gasta memória | [#309](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/309). O sistema só atende a própria máquina e a rede privada |
+| A API lê o corpo do pedido antes de conferir a sessão | Cada pedido sem sessão ainda pode ocupar até 2 MB. Não há limite de pedidos ao mesmo tempo | Desde a 1.0.0, só 2 MB são guardados. O resto é descartado, até 32 MB ou 10 segundos. O sistema só atende a própria máquina e a rede privada |
 | O Starlette em uso tem avisos de segurança, e as versões corrigidas pedem outro FastAPI | Um só ainda atinge o sistema, com impacto muito baixo: um arquivo grande ocupa a API por um instante | [#343](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/343): depois da entrega, com todos os testes |
 | As sessões vencidas e as tentativas de login continuam no banco | As duas tabelas crescem devagar | A ADR-007 já prevê a limpeza das sessões |
 | A API não limita o tempo total de espera pelo executável do otimizador | Se ele travar, o cálculo continua marcado como em andamento até a API reiniciar | A busca já tem o limite de 120 segundos |

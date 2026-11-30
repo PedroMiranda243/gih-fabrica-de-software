@@ -627,8 +627,9 @@ definida reprova os testes.
 - **Sessões:** o navegador guarda um código aleatório, e o banco, só o hash dele. Sair encerra a sessão na hora.
   Trocar a senha encerra as **outras** sessões da pessoa, e desativar a conta encerra todas. Com um token JWT comum, o
   acesso só acabaria quando ele vencesse.
-
-**O limite:** trocar a própria senha ainda não limita as tentativas de acertar a senha atual (#308).
+- **Troca da própria senha:** cada senha atual errada fica na auditoria. Cinco erros seguidos encerram só aquela
+  sessão, e ninguém mais é bloqueado.
+- **Envios grandes:** a API guarda no máximo 2 MB de cada envio, mesmo sem login. O resto é descartado.
 
 **Mostre:** a [ADR-007](07-arquitetura-preliminar.md#adr-007--sessão-com-estado-no-servidor-não-token-autocontido)
 e a [seção 8 da arquitetura](07-arquitetura-preliminar.md#8-segurança).
