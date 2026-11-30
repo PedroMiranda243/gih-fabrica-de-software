@@ -72,7 +72,8 @@ const TELAS = [
 describe.each(TELAS)("o andamento em $rota, quando a consulta falha (RNF23)", (tela) => {
   beforeEach(() => recarregar.mockClear());
 
-  it("sem contato: avisa, diz que a operação pode não ter falhado, e continua esperando", async () => {
+  /* O endereço vai no nome de cada teste: o registro da entrega identifica o teste pelo arquivo e pelo título. */
+  it(`sem contato em ${tela.rota}: avisa, diz que a operação pode não ter falhado, e continua esperando`, async () => {
     abrir(tela.rota, { rotas: { ...tela.rotas(tela.atual()), [tela.consulta]: semRede } });
 
     const titulo = await screen.findByText("Sem contato com o servidor; tentando de novo");
@@ -83,7 +84,7 @@ describe.each(TELAS)("o andamento em $rota, quando a consulta falha (RNF23)", (t
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
-  it("o servidor responde com erro: diz que ele não informou o andamento", async () => {
+  it(`o servidor responde com erro em ${tela.rota}: diz que ele não informou o andamento`, async () => {
     abrir(tela.rota, {
       rotas: { ...tela.rotas(tela.atual()), [tela.consulta]: { status: 500, corpo: { erro: "Não foi possível concluir a operação." } } },
     });
@@ -92,7 +93,7 @@ describe.each(TELAS)("o andamento em $rota, quando a consulta falha (RNF23)", (t
     expect(tela.ocupado()).toBeInTheDocument();
   });
 
-  it("a operação que o servidor não conhece: para de esperar, e a saída é recarregar", async () => {
+  it(`a operação de ${tela.rota} que o servidor não conhece: para de esperar, e a saída é recarregar`, async () => {
     const usuario = userEvent.setup();
     abrir(tela.rota, {
       rotas: { ...tela.rotas(tela.atual()), [tela.consulta]: { status: 404, corpo: { detail: "Não encontrada." } } },
