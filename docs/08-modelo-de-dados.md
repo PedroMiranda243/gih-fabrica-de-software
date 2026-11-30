@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Entrega:** Sprint 02 acadêmica — itens 3 (MER), 4 (modelo relacional) e 6 (banco criado)
-**Versão:** 3.3 — 28/11/2026, o motivo da redefinição de senha, o que cada índice atende, o nome do índice de trigrama e os campos que o sistema não usa (3.2 — 16/11/2026, a versão final do banco conferida por teste: as cardinalidades, a entidade do lote de mensagens e a integridade; 3.1 — 01/10/2026, os índices da trilha de auditoria; 3.0 — 28/09/2026, o banco construído)
+**Versão:** 3.4 — 30/11/2026, o que `tentativa_login` guarda na troca da senha (3.3 — 28/11/2026, o motivo da redefinição de senha, o que cada índice atende, o nome do índice de trigrama e os campos que o sistema não usa; 3.2 — 16/11/2026, a versão final do banco conferida por teste: as cardinalidades, a entidade do lote de mensagens e a integridade; 3.1 — 01/10/2026, os índices da trilha de auditoria; 3.0 — 28/09/2026, o banco construído)
 
 > **Como o esquema cresceu.** A versão 1.0 tinha 14 tabelas; a 2.0, da entrega da Sprint 02, **16**: a
 > autenticação acrescentou `sessao_acesso` e `tentativa_login`. A construção trouxe mais quatro, cada uma
@@ -198,7 +198,7 @@ mesma condição, nos dois sentidos.
 | criada_em | timestamptz | | padrão `now()` |
 | expira_em | timestamptz | | |
 | revogada_em | timestamptz | | nulo enquanto a sessão vale |
-| motivo_revogacao | varchar(40) | | LOGOUT, NOVO_LOGIN, SENHA_ALTERADA, SENHA_REDEFINIDA, USUARIO_DESATIVADO |
+| motivo_revogacao | varchar(40) | | LOGOUT, NOVO_LOGIN, SENHA_ALTERADA, SENHA_REDEFINIDA, SENHA_ATUAL_INCORRETA, USUARIO_DESATIVADO |
 | origem | varchar(45) | | cabe IPv6 |
 | agente | varchar(255) | | |
 
@@ -208,7 +208,7 @@ mesma condição, nos dois sentidos.
 |---|---|---|---|
 | id | serial | **PK** | |
 | login | varchar(60) | | **texto livre, não FK** — ver seção 1 |
-| origem | varchar(45) | | |
+| origem | varchar(45) | | o endereço, na entrada; `sessao:<id>`, quando a senha atual é conferida na troca da própria senha (#308) |
 | sucesso | boolean | | |
 | ocorrido_em | timestamptz | | padrão `now()` |
 

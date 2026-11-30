@@ -37,8 +37,9 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
+from app.config import config
 from app.db import Sessao
-from app.main import app
+from app.main import CorpoLimitado, app
 from app.modelos import Auditoria, Categoria, Parceiro, Perfil, Usuario
 from app.planilha import numero, texto
 from tests.conftest import SENHA_PADRAO
@@ -415,6 +416,179 @@ def test_a_parte_com_cabecalhos_sem_fim_e_recusada(cliente, cabecalhos):
         headers={"Content-Type": "multipart/form-data; boundary=limite"},
     )
     assert r.status_code == 400
+
+
+# ==================================== o corpo maior que o limite (RNF15, #309)
+PARTE = 65_536
+TRES_MB = 3 * 1024 * 1024 // PARTE
+JSON = ("/api/sessao", b"application/json", b'{"login": "')
+ARQUIVO = (
+    IMPORTAR_ARQUIVO, b"multipart/form-data; boundary=limite",
+    b'--limite\r\nContent-Disposition: form-data; name="arquivo"; filename="a.csv"\r\n\r\n',
+)
+DOIS_TIPOS = pytest.mark.parametrize(
+    ("caminho", "tipo", "comeco"), [JSON, ARQUIVO], ids=["json", "arquivo"]
+)
+
+
+class _Pedido:
+    """Chama a aplicação direto, com um corpo em partes, e anota quando ela responde."""
+
+    def __init__(self, caminho: str, cabecalhos: list, partes) -> None:
+        self.enviadas: list[dict] = []
+        self.lidas = 0
+        self.acabou = False
+        self.acabou_antes_da_resposta = None
+        partes = iter(partes)
+        proxima = next(partes)
+
+        async def receber():
+            nonlocal proxima
+            self.lidas += 1
+            atual, proxima = proxima, next(partes, None)
+            self.acabou = proxima is None
+            return {"type": "http.request", "body": atual, "more_body": not self.acabou}
+
+        async def enviar(mensagem):
+            if mensagem["type"] == "http.response.start":
+                self.acabou_antes_da_resposta = self.acabou
+            self.enviadas.append(mensagem)
+
+        asyncio.run(app(
+            {
+                "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1",
+                "method": "POST", "scheme": "http", "path": caminho,
+                "raw_path": caminho.encode(), "query_string": b"", "root_path": "",
+                "client": ("127.0.0.1", 1), "server": ("127.0.0.1", 8000),
+                "headers": [(b"host", b"localhost"), *cabecalhos],
+            },
+            receber,
+            enviar,
+        ))
+
+    def confere_a_recusa(self) -> None:
+        assert self.enviadas[0]["status"] == 413
+        assert (b"x-content-type-options", b"nosniff") in self.enviadas[0]["headers"]
+        assert json.loads(self.enviadas[1]["body"])["detail"] == {
+            "erro": "O envio passa do limite de 2 MB.",
+            "ajuda": "Envie o relatório de um período por vez.",
+        }
+
+
+def _partes(comeco: bytes, quantas: int | None = None):
+    yield comeco
+    n = 0
+    while quantas is None or n < quantas:
+        # Uma parte nova a cada vez, como na rede: a mesma não ocuparia memória.
+        yield bytes(PARTE)
+        n += 1
+
+
+@pytest.mark.parametrize("tamanho", [
+    None, str(4 * 1024 * 1024), "9" * 20, "10", "abc", "-5", "",
+], ids=["sem tamanho", "declarado", "enorme", "falso", "não é número", "negativo", "vazio"])
+@DOIS_TIPOS
+def test_a_recusa_do_tamanho_sai_depois_de_o_envio_terminar(caminho, tipo, comeco, tamanho):
+    """O tamanho declarado pode faltar ou mentir: o que vale também é o que chegou.
+
+    **A resposta espera o envio acabar.** Se ela saísse no meio, o servidor fecharia a
+    conexão, e o da interface, que ainda estaria enviando, trocaria o 413 por um 502: a
+    pessoa não saberia que o arquivo é grande demais. Aconteceu no sistema de verdade, e
+    os clientes de teste não mostram isso.
+    """
+    cabecalhos = [(b"content-type", tipo)]
+    if tamanho is not None:
+        cabecalhos.append((b"content-length", tamanho.encode()))
+
+    pedido = _Pedido(caminho, cabecalhos, _partes(comeco, TRES_MB))
+
+    pedido.confere_a_recusa()
+    assert pedido.lidas == TRES_MB + 1
+    assert pedido.acabou_antes_da_resposta
+
+
+def test_um_tamanho_declarado_que_nem_vira_inteiro_e_recusado():
+    """O Python recusa converter um número de milhares de dígitos, e isso viraria um 500."""
+    pedido = _Pedido("/api/sessao", [(b"content-length", b"9" * 5000)], [b"{}"])
+
+    pedido.confere_a_recusa()
+
+
+@DOIS_TIPOS
+@pytest.mark.parametrize("declarado", [False, True], ids=["sem tamanho", "declarado"])
+def test_o_envio_sem_fim_para_no_limite_do_descarte(caminho, tipo, comeco, declarado):
+    cabecalhos = [(b"content-type", tipo)]
+    if declarado:
+        cabecalhos.append((b"content-length", b"9" * 12))
+
+    pedido = _Pedido(caminho, cabecalhos, _partes(comeco))
+
+    pedido.confere_a_recusa()
+    assert not pedido.acabou_antes_da_resposta
+    # Com o tamanho declarado, tudo é descartado desde a primeira parte.
+    maximo = CorpoLimitado.DESCARTE + (0 if declarado else CorpoLimitado.LIMITE)
+    assert maximo // PARTE <= pedido.lidas <= maximo // PARTE + 3
+
+
+def test_o_envio_parado_nao_prende_a_resposta(monkeypatch):
+    """Quem para de enviar no meio do descarte também recebe a recusa."""
+    monkeypatch.setattr(CorpoLimitado, "ESPERA_S", 0.05)
+    enviadas = []
+
+    async def receber():
+        await asyncio.sleep(60)
+
+    async def enviar(mensagem):
+        enviadas.append(mensagem)
+
+    async def chamar():
+        await asyncio.wait_for(CorpoLimitado(app)(
+            {"type": "http", "headers": [(b"content-length", b"9" * 12)]}, receber, enviar,
+        ), timeout=5)
+
+    asyncio.run(chamar())
+
+    assert enviadas[0]["status"] == 413
+
+
+@DOIS_TIPOS
+def test_o_que_passa_do_limite_nao_fica_na_memoria(caminho, tipo, comeco):
+    """Sem o limite, os 16 MB deste pedido sem login ficariam na memória ao mesmo tempo."""
+    import tracemalloc
+
+    dezesseis_mb = 16 * 1024 * 1024 // PARTE
+    tracemalloc.start()
+    try:
+        pedido = _Pedido(caminho, [(b"content-type", tipo)], _partes(comeco, dezesseis_mb))
+        _, pico = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+
+    pedido.confere_a_recusa()
+    assert pedido.lidas == dezesseis_mb + 1
+    assert pico < 3 * CorpoLimitado.LIMITE, f"pico de {pico / 1048576:.1f} MB"
+
+
+def test_o_maior_relatorio_que_a_tela_aceita_passa_do_limite_do_corpo(cliente):
+    """O texto vai até 500 mil caracteres, e cada um pode ocupar 4 bytes. Ele tem de chegar
+    à conferência da sessão: o limite do corpo não pode recusar um relatório válido."""
+    texto = "😀" * config.tamanho_maximo_relatorio
+    corpo = json.dumps(
+        {"periodo_inicio": "2026-11-16", "periodo_fim": "2026-11-22", "texto": texto},
+        ensure_ascii=False,
+    ).encode()
+    assert 2_000_000 < len(corpo) <= CorpoLimitado.LIMITE
+
+    r = cliente.post(
+        "/api/importacoes/previa", content=corpo, headers={"Content-Type": "application/json"}
+    )
+
+    assert r.status_code == 401
+
+
+def test_a_recusa_do_tamanho_e_uma_excecao_nova_a_cada_pedido():
+    """Uma exceção guardada e relançada acumularia os dados dos pedidos (#310)."""
+    assert CorpoLimitado.recusa() is not CorpoLimitado.recusa()
 
 
 # ======================================== o caminho que vai para a trilha (#341)

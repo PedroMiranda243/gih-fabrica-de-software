@@ -82,7 +82,8 @@ tela aberta, a página de entrada avisa. Depois de entrar de novo, você volta p
 3. Clique em **Trocar a senha**.
 
 A troca **encerra as suas outras sessões**, em outros aparelhos e navegadores. A sessão que você está usando
-continua. Se a senha atual estiver errada, o aviso aparece embaixo do campo.
+continua. Se a senha atual estiver errada, o aviso aparece embaixo do campo. **Depois de vários erros seguidos, o
+sistema encerra a sua sessão**, por segurança. Basta entrar de novo: a sua conta não é bloqueada.
 
 ![Minha conta, com o aviso de senha atual incorreta embaixo do campo](manual/telas/conta-senha-atual-errada.jpg "Minha conta: a senha atual não confere")
 
@@ -613,7 +614,7 @@ Nas tabelas abaixo, as reticências (…) ficam no lugar de um nome ou de um nú
 |---|---|---|
 | "Login ou senha inválidos." | O login não existe, a senha está errada ou a conta está desativada | Confira se a tecla Caps Lock está ligada e tente de novo. Se não der certo, fale com um administrador |
 | "Muitas tentativas. Aguarde alguns minutos antes de tentar de novo." | Houve senhas erradas demais na mesma origem | Espere alguns minutos |
-| "A sua sessão terminou. Entre de novo para continuar de onde parou." | A sessão venceu ou foi encerrada pelo sistema | Entre de novo. Você volta para a mesma tela |
+| "A sua sessão terminou. Entre de novo para continuar de onde parou." | A sessão venceu ou foi encerrada pelo sistema, como depois de vários erros da senha atual na troca da senha | Entre de novo. Você volta para a mesma tela |
 | "A senha atual está incorreta." | A senha atual que você digitou não confere | Digite de novo. Se tiver esquecido, peça a redefinição a um administrador |
 | "As duas digitações da senha nova não são iguais." | As duas senhas novas estão diferentes | Digite as duas de novo |
 | "A senha precisa ter pelo menos … caracteres." | A senha é curta demais | Use uma frase mais longa |
@@ -637,6 +638,7 @@ Nas tabelas abaixo, as reticências (…) ficam no lugar de um nome ou de um nú
 | "Número de pedidos inválido: …" | O número não está num formato aceito ou tem parte decimal, como em `12,5` | Escreva um número inteiro |
 | "Parceiro repetido — já aparece na linha …" | O mesmo parceiro aparece duas vezes | Deixe só uma linha dele |
 | "O arquivo passa do limite de … bytes." | O arquivo é grande demais | Confira se é o relatório certo, com uma semana só |
+| "O envio passa do limite de 2 MB." | O arquivo ou o texto colado é grande demais | Confira se é o relatório certo, com uma semana só |
 | "… não é um arquivo de texto." | O arquivo é uma planilha do Excel ou outro formato | Salve como CSV e envie de novo |
 
 ### Cadastros e contas

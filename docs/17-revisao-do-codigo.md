@@ -132,6 +132,8 @@ Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada 
 | Mostrar as primeiras linhas quando o formato do relatório não é reconhecido ([#332](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/332)) | Toda recusa de formato devolve as três primeiras linhas, e a tela as mostra |
 | Registrar as consultas que passam do limite de tempo ([#333](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/333)) | A consulta do painel ou dos parceiros que passa de 2 segundos vai para o log, sem dados pessoais |
 | O aviso de que a GPU compensa nas campanhas grandes ([#351](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/351)) | Ele se perdeu na interface nova e só foi notado depois da revisão. Agora aparece ao escolher a GPU |
+| Errar a senha atual, na troca de senha, não tinha limite nem registro ([#308](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/308)) | Cada erro entra na auditoria, e cinco seguidos encerram só aquela sessão. A regra foi aprovada na issue e está no RNF11 |
+| O tamanho do corpo do pedido antes do login ([#309](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/309)) | A API guarda no máximo 2 MB, descarta o resto e responde 413, mesmo quando o pedido não diz o tamanho ou mente. Antes, num teste sem login, ela lia e guardava os 8 MB enviados |
 
 ## O que ficou, e por quê
 
@@ -140,8 +142,6 @@ Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada 
 | Item | Por que não foi feito agora |
 |---|---|
 | Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços (#307) | Precisa de uma regra de negócio e talvez de uma mudança no banco |
-| Errar a senha atual, na troca de senha, não tem limite nem registro (#308) | Precisa de uma regra |
-| O tamanho do corpo do pedido antes do login (#309) | Precisa de teste em todos os fluxos. No acesso remoto, a borda já limita a 2 MB |
 | A trava que impede o sistema de ficar sem administrador (#21) | Ela já existe e tem teste, mas falta o aval da equipe, pedido na issue |
 
 ### Fica para depois da entrega

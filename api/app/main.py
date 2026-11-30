@@ -5,12 +5,13 @@ São públicos: `/api/health`, a abertura de sessão e a documentação da API
 bloqueia. Todo o resto exige sessão válida, e a autorização por perfil é verificada no servidor
 a cada requisição (RF05, RNF14) — ver `app/dependencias.py`.
 """
+import asyncio
 import logging
 import time
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from python_multipart.multipart import parse_options_header
@@ -158,6 +159,95 @@ class SemFormularioSimples:
         await self.aplicacao(escopo, receber, enviar)
 
 
+class CorpoLimitado:
+    """Recusa com 413 o corpo maior que o limite, antes de ele ocupar a memória (RNF15, #309).
+
+    O FastAPI lê o corpo inteiro antes de conferir a sessão, e os limites dos campos
+    só valem depois. Um pedido sem login ocupava a memória que quisesse.
+
+    **São 2 MiB**, o mesmo limite da borda do acesso remoto (`remoto/nginx.conf`). Um
+    relatório colado tem até 500 mil caracteres, e cada um pode ocupar 4 bytes: um
+    limite menor recusaria um relatório válido. O arquivo tem o limite dele, menor, e
+    a rota continua a explicá-lo.
+
+    O tamanho que o pedido declara pode faltar ou mentir. Por isso, o que chega também é
+    contado, e nada além do limite é guardado.
+
+    **O resto do envio é lido e descartado antes da resposta.** Se a recusa saísse no
+    meio, o uvicorn fecharia a conexão. O servidor da interface, que ainda estaria
+    enviando, trocaria o 413 por um 502, e a pessoa não saberia que o arquivo é grande
+    demais. O descarte não ocupa memória e também tem limite, de tamanho e de tempo.
+    """
+
+    LIMITE = 2 * 1024 * 1024
+    DESCARTE = 32 * 1024 * 1024
+    ESPERA_S = 10
+
+    def __init__(self, aplicacao) -> None:
+        self.aplicacao = aplicacao
+
+    @staticmethod
+    def recusa() -> HTTPException:
+        """Uma exceção nova a cada pedido: guardada, ela acumularia os dados deles (#310)."""
+        return HTTPException(
+            status_code=413,
+            detail={
+                "erro": "O envio passa do limite de 2 MB.",
+                "ajuda": "Envie o relatório de um período por vez.",
+            },
+        )
+
+    def _declara_demais(self, escopo) -> bool:
+        for nome, valor in escopo["headers"]:
+            if nome == b"content-length" and valor.isdigit():
+                # O número de dígitos vem antes: o Python recusa converter um longo demais.
+                digitos = valor.lstrip(b"0")
+                return len(digitos) > len(str(self.LIMITE)) or int(digitos or b"0") > self.LIMITE
+        return False
+
+    async def _descartar(self, receber) -> None:
+        """Lê o resto do envio sem guardar, até ele acabar ou chegar a um dos limites."""
+        descartado = 0
+        try:
+            async with asyncio.timeout(self.ESPERA_S):
+                while descartado < self.DESCARTE:
+                    mensagem = await receber()
+                    if mensagem["type"] != "http.request" or not mensagem.get("more_body"):
+                        return
+                    descartado += len(mensagem.get("body", b""))
+        except TimeoutError:
+            pass  # Quem parou de enviar recebe a recusa assim mesmo.
+
+    async def __call__(self, escopo, receber, enviar):
+        if escopo["type"] != "http":
+            await self.aplicacao(escopo, receber, enviar)
+            return
+        if self._declara_demais(escopo):
+            await self._descartar(receber)
+            recusa = self.recusa()
+            resposta = JSONResponse(
+                status_code=recusa.status_code, content={"detail": recusa.detail}
+            )
+            await resposta(escopo, receber, enviar)
+            return
+
+        recebidos = 0
+
+        async def contando():
+            nonlocal recebidos
+            mensagem = await receber()
+            if mensagem["type"] == "http.request":
+                recebidos += len(mensagem.get("body", b""))
+                if recebidos > self.LIMITE:
+                    if mensagem.get("more_body"):
+                        await self._descartar(receber)
+                    # O FastAPI repassa sem mudar a HTTPException levantada na leitura.
+                    raise self.recusa()
+            return mensagem
+
+        await self.aplicacao(escopo, contando, enviar)
+
+
 class ConsultaDemorada:
     """Registra no log a consulta que passa do tempo do RNF03 (UC05, E1, #333).
 
@@ -204,8 +294,9 @@ class ConsultaDemorada:
         await self.aplicacao(escopo, receber, cronometrada)
 
 
-# O último a entrar fica por fora: a recusa do formulário também sai com o `nosniff`.
+# O último a entrar fica por fora: as recusas dos outros também saem com o `nosniff`.
 app.add_middleware(ConsultaDemorada)
+app.add_middleware(CorpoLimitado)
 app.add_middleware(SemFormularioSimples)
 app.add_middleware(SemAdivinharOTipo)
 

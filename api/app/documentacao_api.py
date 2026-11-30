@@ -66,11 +66,13 @@ Parceiro. A permissão é conferida **no servidor**, em toda chamada: o perfil s
 | `403` | O perfil não pode fazer isto | `{"detail": "..."}` |
 | `404` | O registro não existe | `{"detail": "..."}` ou `{"detail": {"erro", "ajuda"}}` |
 | `409` | A regra de negócio recusa o pedido | `{"detail": {"erro", "ajuda", ...}}` |
-| `413` | O arquivo passa do limite | `{"detail": {"erro", "ajuda"}}` |
+| `413` | O envio passa de 2 MB, ou o arquivo, do limite dele | `{"detail": {"erro", "ajuda"}}` |
 | `415` | O corpo veio como formulário simples (`x-www-form-urlencoded`) | `{"detail": "..."}` |
 | `422` | Um campo não passa na validação | `{"erro", "campos": [{"campo", "mensagem", "ajuda"}]}` |
 | `429` | Tentativas de entrada demais | `{"detail": "..."}` |
 | `500` | Falha inesperada; o detalhe fica no log, com o identificador | `{"erro", "correlacao"}` |
+
+O limite de 2 MB vale para qualquer rota e é conferido antes da sessão.
 
 O `409` é o da regra de negócio: o período já importado, o nome que já existe, um cálculo que já
 está em andamento. Toda mensagem está em português, escrita para quem usa o sistema, e diz o que
@@ -452,7 +454,7 @@ RESPOSTAS_DE_ERRO = {
     409: _resposta(
         "A regra de negócio recusa o pedido, e diz o que fazer.", ErroComAjuda, ErroSimples
     ),
-    413: _resposta("O arquivo passa do limite de tamanho.", ErroComAjuda),
+    413: _resposta("O arquivo ou o envio inteiro passa do limite de tamanho.", ErroComAjuda),
     422: _resposta(
         "Um ou mais campos não passaram na validação; cada um diz o que corrigir.", ErroDeCampos
     ),

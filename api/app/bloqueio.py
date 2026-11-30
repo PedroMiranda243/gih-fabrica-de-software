@@ -5,6 +5,12 @@ certa: contar falhas por login deixaria qualquer um travar a conta de um colega
 só errando a senha dele cinco vezes. O custo aceito é que duas pessoas atrás do
 mesmo endereço compartilham o contador.
 
+**A troca da própria senha usa a mesma conta, com outra chave** (#308): a origem é
+`sessao:<id>`, que nunca é um endereço. Cinco erros seguidos da senha atual encerram
+só aquela sessão. Se ela contasse com a entrada, quem usasse uma sessão aberta
+bloquearia o login de todos da mesma origem. Se contasse por pessoa, impediria a
+dona da conta de trocar a própria senha.
+
 As tentativas gravam em transação própria, pelo mesmo motivo da auditoria: a
 falha de login termina em 401, e um `rollback` levaria junto o registro da
 tentativa — a defesa apagaria as próprias evidências e nunca chegaria a cinco.

@@ -35,6 +35,7 @@ ROTULOS: dict[Acao, str] = {
     Acao.LOGOUT: "Saída do sistema",
     Acao.SENHA_ALTERADA: "Senha alterada",
     Acao.SENHA_REDEFINIDA: "Senha redefinida pelo administrador",
+    Acao.SENHA_ATUAL_INCORRETA: "Senha atual errada na troca da senha",
     Acao.IMPORTACAO_REALIZADA: "Importação de relatório",
     Acao.IMPORTACAO_SUBSTITUIDA: "Importação que substituiu um período",
     Acao.PARCEIRO_CRIADO: "Parceiro cadastrado",
@@ -262,6 +263,9 @@ _FORMATADORES = {
     Acao.CATEGORIA_CRIADA: lambda d: _valor(d.get("nome")),
     Acao.SEGMENTACAO_CONFIGURADA: _limiares,
     Acao.SENHA_REDEFINIDA: _senha_redefinida,
+    Acao.SENHA_ATUAL_INCORRETA: lambda d: (
+        "a sessão foi encerrada" if d.get("sessao_encerrada") else ""
+    ),
     Acao.USUARIO_CRIADO: lambda d: f"{d.get('login')}, perfil {_pelo_nome(d.get('perfil'))}" + (
         f", do parceiro {d['parceiro']}" if d.get("parceiro") else ""
     ),

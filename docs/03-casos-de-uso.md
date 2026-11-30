@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.7 — 30/11/2026 · as primeiras linhas recebidas (UC03, A4) e o registro da consulta demorada (UC05, E1) (2.6 — 28/11/2026, os fluxos conferidos no sistema, um a um: quem só lê cada caso de uso, o bloqueio por tentativas, a importação, a categoria sugerida, o painel, a mobilidade, a configuração dos limiares e a campanha; 2.5 — 16/11/2026, a categoria nova pelo cadastro, no UC04; 2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
+**Versão:** 2.7 — 30/11/2026 · a senha atual errada na troca (UC01, A4), as primeiras linhas recebidas (UC03, A4) e o registro da consulta demorada (UC05, E1) (2.6 — 28/11/2026, os fluxos conferidos no sistema, um a um: quem só lê cada caso de uso, o bloqueio por tentativas, a importação, a categoria sugerida, o painel, a mobilidade, a configuração dos limiares e a campanha; 2.5 — 16/11/2026, a categoria nova pelo cadastro, no UC04; 2.4 — 26/10/2026, o diagrama com os dezesseis casos de uso, e as telas pela interface v2, na H103; 2.3 — 02/10/2026, como a matriz de permissões é conferida, na H100; 2.2 — 02/10/2026, o UC16 e os fluxos de senha; 2.1 — 01/10/2026, o UC15; 2.0 — 16/09/2026)
 
 ---
 
@@ -219,7 +219,9 @@ anterior do mesmo domínio, e nenhum dos três aparece no caminho feliz.
 - **A4 — Troca da própria senha** (RF07). Já autenticado, o usuário abre **Minha conta**, pelo nome dele no
   cabeçalho, e informa a senha atual e a nova. O sistema confere a atual, valida a força da nova, grava o
   hash e **encerra as outras sessões** da conta — a que fez a troca continua. A tela diz isso. O evento entra
-  na auditoria.
+  na auditoria. Cada senha atual errada também entra, sem a senha digitada. Cinco erros seguidos na mesma
+  sessão, em até 15 minutos, **encerram só essa sessão** (RNF11), e o sistema leva ao login, como em A5. A
+  conta não é bloqueada, e acertar a senha atual zera a contagem.
 - **A5 — Sessão encerrada no meio do uso.** Se a sessão expirar ou for revogada com a tela aberta, a
   requisição seguinte é recusada, e o sistema leva ao login **dizendo que a sessão terminou**; depois de
   entrar, a pessoa volta para onde estava.

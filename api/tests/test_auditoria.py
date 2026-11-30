@@ -273,6 +273,8 @@ def test_o_autor_nao_custa_uma_consulta_por_linha(admin, criar_usuario):
     ("acao", "detalhes", "esperado"),
     [
         (Acao.LOGIN_SUCESSO, None, ""),
+        (Acao.SENHA_ATUAL_INCORRETA, {"sessao_encerrada": False}, ""),
+        (Acao.SENHA_ATUAL_INCORRETA, {"sessao_encerrada": True}, "a sessão foi encerrada"),
         (Acao.PARCEIRO_CRIADO, {"alvo": 7, "nome": "Padaria Sol"}, "Padaria Sol"),
         (
             Acao.PARCEIRO_EDITADO,
@@ -331,7 +333,8 @@ def test_o_autor_nao_custa_uma_consulta_por_linha(admin, criar_usuario):
         (Acao.USUARIO_CRIADO, {"login": "t1.admin", "perfil": "ADMINISTRADOR"},
          "t1.admin, perfil Administrador"),
     ],
-    ids=["sem-detalhes", "criado", "editado", "status-e-contato", "classificado",
+    ids=["sem-detalhes", "senha-errada", "senha-errada-e-sessao-encerrada", "criado",
+         "editado", "status-e-contato", "classificado",
          "classificado-antigo", "limiares", "importacao", "plano", "plano-cpu", "inviavel",
          "rejeitada", "negado", "perfil-alterado", "usuario-criado"],
 )

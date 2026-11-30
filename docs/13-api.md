@@ -42,11 +42,13 @@ Parceiro. A permissão é conferida **no servidor**, em toda chamada: o perfil s
 | `403` | O perfil não pode fazer isto | `{"detail": "..."}` |
 | `404` | O registro não existe | `{"detail": "..."}` ou `{"detail": {"erro", "ajuda"}}` |
 | `409` | A regra de negócio recusa o pedido | `{"detail": {"erro", "ajuda", ...}}` |
-| `413` | O arquivo passa do limite | `{"detail": {"erro", "ajuda"}}` |
+| `413` | O envio passa de 2 MB, ou o arquivo, do limite dele | `{"detail": {"erro", "ajuda"}}` |
 | `415` | O corpo veio como formulário simples (`x-www-form-urlencoded`) | `{"detail": "..."}` |
 | `422` | Um campo não passa na validação | `{"erro", "campos": [{"campo", "mensagem", "ajuda"}]}` |
 | `429` | Tentativas de entrada demais | `{"detail": "..."}` |
 | `500` | Falha inesperada; o detalhe fica no log, com o identificador | `{"erro", "correlacao"}` |
+
+O limite de 2 MB vale para qualquer rota e é conferido antes da sessão.
 
 O `409` é o da regra de negócio: o período já importado, o nome que já existe, um cálculo que já
 está em andamento. Toda mensagem está em português, escrita para quem usa o sistema, e diz o que
@@ -187,6 +189,9 @@ servidor a cada requisição (regra 2.5, RNF14).
 **Quem pode:** Qualquer perfil, com sessão aberta.
 
 Troca a própria senha, exigindo a atual (RF07, H19).
+
+Cada senha atual errada fica na trilha, e cinco seguidas encerram esta sessão
+(RNF11, #308). Sem isso, quem usasse uma sessão aberta tentaria sem limite.
 
 **Corpo** (`application/json`): `TrocaSenha`.
 
@@ -785,7 +790,7 @@ Prévia do arquivo, antes de gravar (RF11, H22, H24).
 | `200` | Sucesso. — `PreviaImportacao` |
 | `401` | Sem sessão, ou a sessão terminou: entre de novo em `POST /api/sessao`. — `ErroSimples` |
 | `403` | O perfil desta sessão não pode fazer isto. A tentativa fica na trilha de auditoria. — `ErroSimples` |
-| `413` | O arquivo passa do limite de tamanho. — `ErroComAjuda` |
+| `413` | O arquivo ou o envio inteiro passa do limite de tamanho. — `ErroComAjuda` |
 | `422` | Um ou mais campos não passaram na validação; cada um diz o que corrigir. — `ErroDeCampos` |
 | `500` | Falha inesperada. O detalhe fica no log, com o identificador. — `ErroInterno` |
 
@@ -807,7 +812,7 @@ não traz data, e importar sem ela corrompe a linha do tempo em silêncio
 | `401` | Sem sessão, ou a sessão terminou: entre de novo em `POST /api/sessao`. — `ErroSimples` |
 | `403` | O perfil desta sessão não pode fazer isto. A tentativa fica na trilha de auditoria. — `ErroSimples` |
 | `409` | A regra de negócio recusa o pedido, e diz o que fazer. — `ErroComAjuda ou ErroSimples` |
-| `413` | O arquivo passa do limite de tamanho. — `ErroComAjuda` |
+| `413` | O arquivo ou o envio inteiro passa do limite de tamanho. — `ErroComAjuda` |
 | `422` | Um ou mais campos não passaram na validação; cada um diz o que corrigir. — `ErroDeCampos` |
 | `500` | Falha inesperada. O detalhe fica no log, com o identificador. — `ErroInterno` |
 
