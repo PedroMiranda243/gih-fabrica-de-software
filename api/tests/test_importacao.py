@@ -231,7 +231,10 @@ def test_formato_nao_reconhecido_mostra_o_que_chegou(analista):
 
     assert r.status_code == 422
     detalhe = r.json()["detail"]
-    assert detalhe["primeiras_linhas_recebidas"][0] == "isto aqui não é um relatório"
+    assert detalhe["primeiras_linhas_recebidas"] == [
+        "isto aqui não é um relatório",
+        "nem de longe",
+    ]
     assert "cabeçalho" in detalhe["ajuda"]
 
 

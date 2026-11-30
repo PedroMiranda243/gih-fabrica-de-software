@@ -21,6 +21,26 @@ import { comoDataHora, comoDinheiro, comoInteiro, comoPeriodo, plural, ROTULO_OR
 const EXEMPLO = "Parceiro;Faturamento;Pedidos\nComércio Alfa;12500,40;312";
 const TAMANHO = 10;
 
+/**
+ * O que a API recebeu, quando não reconheceu o formato (UC03, A4, #332). Fica fora do
+ * alerta, para o leitor de tela anunciar o erro sem ler o relatório junto.
+ */
+function LinhasRecebidas({ linhas }) {
+  if (!linhas?.length) return null;
+  const titulo = linhas.length === 1 ? "A primeira linha que chegou" : "As primeiras linhas que chegaram";
+  return (
+    <Nota titulo={titulo}>
+      <ul className="linhas-recebidas" aria-label={titulo}>
+        {linhas.map((linha, i) => (
+          <li key={i}>
+            <code>{linha}</code>
+          </li>
+        ))}
+      </ul>
+    </Nota>
+  );
+}
+
 export default function Importacao() {
   useTitulo("Importação de relatório", "Importação");
   const { usuario } = useSessao();
@@ -131,6 +151,7 @@ function FormularioDeImportacao({ aoGravar }) {
 
       <form onSubmit={verPrevia} noValidate className="formulario">
         <ResumoDeErros erros={erros} rotulos={{ periodo_inicio: "Início do período", periodo_fim: "Fim do período", texto: "Relatório", arquivo: "Arquivo" }} />
+        <LinhasRecebidas linhas={erros.erro?.detalhe?.primeiras_linhas_recebidas} />
         <fieldset className="grupo-campos grupo-campos--linha">
           <legend className="grupo-campos__legenda">Período do relatório</legend>
           <Campo nome="periodo_inicio" rotulo="Início do período" obrigatorio erro={erros.campos.periodo_inicio} largura="220px">

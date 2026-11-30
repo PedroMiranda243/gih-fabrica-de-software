@@ -116,6 +116,44 @@ describe("a importação", () => {
     expect(screen.getByLabelText(/^Início do período/)).toHaveAttribute("aria-invalid", "true");
   });
 
+  it("formato não reconhecido: mostra as primeiras linhas como chegaram (UC03, A4)", async () => {
+    const usuario = userEvent.setup();
+    const linhas = ["isto não é um relatório", "<img src=x onerror=alert(1)>", "nem de longe"];
+    abrir("/importacao", {
+      rotas: ROTAS({
+        "POST /api/importacoes/previa": {
+          status: 422,
+          corpo: { detail: { erro: "Não foi possível identificar o separador das colunas.", ajuda: "O relatório precisa de uma linha de cabeçalho.", primeiras_linhas_recebidas: linhas } },
+        },
+      }),
+    });
+
+    await preencher(usuario, "isto não é um relatório");
+    await usuario.click(screen.getByRole("button", { name: "Ver a prévia" }));
+
+    const alerta = await screen.findByRole("alert");
+    expect(alerta).toHaveTextContent("Não foi possível identificar o separador das colunas.");
+    const recebidas = screen.getByRole("list", { name: "As primeiras linhas que chegaram" });
+    expect(within(recebidas).getAllByRole("listitem").map((l) => l.textContent)).toEqual(linhas);
+    // Fora do alerta, para o leitor de tela não ler o relatório junto com o erro.
+    expect(alerta).not.toContainElement(recebidas);
+  });
+
+  it("a recusa sem as linhas, como a do período, não mostra a lista", async () => {
+    const usuario = userEvent.setup();
+    abrir("/importacao", {
+      rotas: ROTAS({
+        "POST /api/importacoes/previa": { status: 422, corpo: { detail: { erro: "O conteúdo enviado está vazio.", ajuda: "Cole o relatório.", primeiras_linhas_recebidas: [] } } },
+      }),
+    });
+
+    await preencher(usuario);
+    await usuario.click(screen.getByRole("button", { name: "Ver a prévia" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("O conteúdo enviado está vazio.");
+    expect(screen.queryByText(/que cheg(ou|aram)/)).not.toBeInTheDocument();
+  });
+
   it("o botão diz que está conferindo enquanto a prévia não volta (RNF23)", async () => {
     const usuario = userEvent.setup();
     let responder;
