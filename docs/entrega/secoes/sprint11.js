@@ -217,9 +217,10 @@ function manualInteiro(c, d, manual, secao, arquivoPdf) {
   c.push(h1(`${secao}. ${manual.titulo}`, { novaPagina: true }));
   c.push(...md(
     `O manual completo, com o mesmo texto e as mesmas imagens do [PDF próprio](${ENTREGAS}/${arquivoPdf}). Ele também `
-    + `está no repositório, em [docs/${manual.arquivo}](docs/${manual.arquivo}). Um teste compara o manual com o `
-    + 'sistema a cada Pull Request ([test_manuais.py](api/tests/test_manuais.py)).',
-    d.tag,
+    + `está no repositório, em [docs/${manual.arquivo}](docs/${manual.arquivo}): o link abre o texto usado aqui. Um `
+    + 'teste compara o manual com o sistema a cada Pull Request ([test_manuais.py](api/tests/test_manuais.py)).',
+    // O commit da cópia, e não a tag: o Manual Técnico mudou depois dela.
+    d.copia.commit,
   ));
   c.push(table([4800, 4838], [['O que o enunciado pede', 'Onde está'], ...itensDoManual(manual, secao)], { zebra: true, boldCol: 0, size: 17 }));
   c.push(espaco(80));
@@ -260,6 +261,8 @@ function documentacaoFinal(c, d) {
     '  atual.',
     '- **Rastreabilidade:** o RNF26 passou de "atende" para "em parte". A CI roda em todo Pull Request, mas a `main` não',
     '  exige que ela passe.',
+    '- **Manual Técnico, depois da tag:** o modelo completo do banco ficava ilegível na página e deu lugar a cinco',
+    '  diagramas, com as mesmas ligações. O sistema não mudou.',
     '- **Números e datas:** a soma dos pontos e os totais foram refeitos por script, e o plano até 05/12 foi atualizado.',
     '',
     `Um teste confere cada requisito com a rota, a tela e o teste dele ([test_rastreabilidade.py](api/tests/test_rastreabilidade.py)), e`,
