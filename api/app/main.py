@@ -6,6 +6,7 @@ bloqueia. Todo o resto exige sessão válida, e a autorização por perfil é ve
 a cada requisição (RF05, RNF14) — ver `app/dependencias.py`.
 """
 import logging
+import time
 import uuid
 from contextlib import asynccontextmanager
 
@@ -157,7 +158,54 @@ class SemFormularioSimples:
         await self.aplicacao(escopo, receber, enviar)
 
 
+class ConsultaDemorada:
+    """Registra no log a consulta que passa do tempo do RNF03 (UC05, E1, #333).
+
+    Cobre o painel e os parceiros, que são as consultas com esse limite. Gravar,
+    calcular e conversar com o modelo de linguagem têm outros tempos.
+
+    **O que vai para o log é o modelo da rota**, como `/api/parceiros/{parceiro_id}`, e
+    o tempo. A busca pode ter o nome de um parceiro. O caminho que chegou pode ter uma
+    quebra de linha, que imitaria outra linha do log.
+
+    O tempo vai até a resposta começar: é o que a tela espera, com a consulta ao banco
+    e a montagem da resposta. Na exportação, as linhas saem depois disso, e não contam.
+    """
+
+    LIMITE_S = 2.0
+    ROTAS = ("/api/painel", "/api/parceiros")
+
+    def __init__(self, aplicacao) -> None:
+        self.aplicacao = aplicacao
+
+    async def __call__(self, escopo, receber, enviar):
+        if (
+            escopo["type"] != "http"
+            or escopo["method"] != "GET"
+            or not escopo["path"].startswith(self.ROTAS)
+        ):
+            await self.aplicacao(escopo, receber, enviar)
+            return
+
+        inicio = time.perf_counter()
+
+        async def cronometrada(mensagem):
+            if mensagem["type"] == "http.response.start":
+                levou = time.perf_counter() - inicio
+                if levou > self.LIMITE_S:
+                    # O roteador põe a rota no escopo; um endereço que não existe não tem uma.
+                    rota = getattr(escopo.get("route"), "path", "(endereço desconhecido)")
+                    log.warning(
+                        "consulta demorada: GET %s levou %.1f s, e o limite é %.1f s",
+                        rota, levou, self.LIMITE_S,
+                    )
+            await enviar(mensagem)
+
+        await self.aplicacao(escopo, receber, cronometrada)
+
+
 # O último a entrar fica por fora: a recusa do formulário também sai com o `nosniff`.
+app.add_middleware(ConsultaDemorada)
 app.add_middleware(SemFormularioSimples)
 app.add_middleware(SemAdivinharOTipo)
 
