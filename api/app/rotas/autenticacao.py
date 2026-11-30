@@ -13,7 +13,7 @@ from sqlalchemy import select
 from app import auditoria, bloqueio, seguranca, sessoes
 from app.auditoria import Acao
 from app.config import config
-from app.dependencias import Banco, SessaoAtual, UsuarioAtual, telas_de
+from app.dependencias import Banco, SessaoAtual, UsuarioAtual, nao_autenticado, telas_de
 from app.erros import erro_do_campo
 from app.esquemas import (
     Credenciais,
@@ -192,10 +192,30 @@ def trocar_senha(
     sessao: SessaoAtual,
     usuario: UsuarioAtual,
 ) -> Response:
-    """Troca a própria senha, exigindo a atual (RF07, H19)."""
-    # As duas recusas saem como erro **do campo**, e não como um 400 solto: a
-    # tela da conta (H92) mostra cada uma embaixo do campo a que pertence.
-    if not seguranca.conferir_senha(dados.senha_atual, usuario.senha_hash):
+    """Troca a própria senha, exigindo a atual (RF07, H19).
+
+    Cada senha atual errada fica na trilha, e cinco seguidas encerram esta sessão
+    (RNF11, #308). Sem isso, quem usasse uma sessão aberta tentaria sem limite.
+    """
+    chave = f"sessao:{sessao.id}"
+    certa = seguranca.conferir_senha(dados.senha_atual, usuario.senha_hash)
+    # O acerto também é registrado: é ele que zera a contagem.
+    bloqueio.registrar_tentativa(usuario.login, chave, sucesso=certa)
+    if not certa:
+        encerrar = bloqueio.esta_bloqueada(chave)
+        auditoria.registrar(
+            Acao.SENHA_ATUAL_INCORRETA,
+            usuario_id=usuario.id,
+            detalhes={"sessao_encerrada": encerrar},
+            origem=auditoria.origem_de(request),
+        )
+        if encerrar:
+            sessoes.revogar(s, sessao, Motivo.SENHA_ATUAL_INCORRETA)
+            # Grava antes do 401: a exceção desfaz a transação, e o fim da sessão iria junto.
+            s.commit()
+            raise nao_autenticado()
+        # As duas recusas saem como erro **do campo**, e não como um 400 solto: a
+        # tela da conta (H92) mostra cada uma embaixo do campo a que pertence.
         # Aqui não há o que esconder — o usuário já está autenticado, então
         # dizer que a senha atual está errada não entrega informação a ninguém.
         raise erro_do_campo("senha_atual", "A senha atual está incorreta.", "********")

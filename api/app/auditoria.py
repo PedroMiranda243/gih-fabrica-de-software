@@ -35,6 +35,8 @@ class Acao(enum.StrEnum):
     # dono da conta (RF54). "Quem mexeu na senha de fulano?" precisa ter resposta
     # no filtro, sem abrir cada registro para ver se o autor é o próprio.
     SENHA_REDEFINIDA = "SENHA_REDEFINIDA"
+    # Na troca da própria senha (RNF11, #308). A senha digitada não vai para a trilha.
+    SENHA_ATUAL_INCORRETA = "SENHA_ATUAL_INCORRETA"
     IMPORTACAO_REALIZADA = "IMPORTACAO_REALIZADA"
     # Ação própria, e não uma importação comum: substituir apaga dado que outros
     # períodos já podem ter lido. Se as duas ficassem sob o mesmo nome, a

@@ -1,10 +1,18 @@
 """Testes da troca de senha — história H19, requisito RF07."""
 from __future__ import annotations
 
-import pytest
+from datetime import timedelta
 
+import pytest
+from sqlalchemy import select, update
+
+from app import bloqueio
+from app.auditoria import Acao
 from app.config import config
+from app.db import Sessao
+from app.modelos import Auditoria, SessaoAcesso, TentativaLogin
 from app.seguranca import SenhaFraca, validar_forca
+from app.sessoes import Motivo
 from tests.conftest import SENHA_PADRAO
 
 COOKIE = config.sessao_cookie
@@ -98,6 +106,122 @@ def test_troca_derruba_as_outras_sessoes_e_mantem_a_atual(cliente, criar_usuario
 
     cliente.cookies.set(COOKIE, outro_dispositivo)
     assert cliente.get("/api/sessao/atual").status_code == 401
+
+
+# ------------------------------------------ a senha atual errada (RNF11, #308)
+ERRADA = "chute-errado-do-teste"
+LIMITE = config.login_falhas_para_bloquear
+
+
+def _errar(cliente, vezes: int = 1) -> list[int]:
+    return [
+        cliente.post(
+            "/api/sessao/senha", json={"senha_atual": ERRADA, "senha_nova": NOVA}
+        ).status_code
+        for _ in range(vezes)
+    ]
+
+
+def _trilha() -> list[Auditoria]:
+    with Sessao() as s:
+        return list(s.scalars(
+            select(Auditoria)
+            .where(Auditoria.acao == Acao.SENHA_ATUAL_INCORRETA)
+            .order_by(Auditoria.id)
+        ))
+
+
+def test_a_senha_atual_errada_entra_na_trilha_sem_a_senha(cliente, criar_usuario, autenticar):
+    usuario_id = criar_usuario(login="gestora")
+    autenticar("gestora")
+
+    assert _errar(cliente) == [422]
+
+    [registro] = _trilha()
+    assert registro.usuario_id == usuario_id
+    assert registro.detalhes == {"sessao_encerrada": False}
+    with Sessao() as s:
+        tentativas = list(s.scalars(select(TentativaLogin)))
+    gravado = [(t.login, t.origem) for t in tentativas] + [(registro.acao, registro.detalhes)]
+    assert ERRADA not in str(gravado)
+
+
+def test_os_erros_seguidos_encerram_so_aquela_sessao(cliente, criar_usuario, autenticar):
+    """Quem usa uma sessão aberta não pode tentar a senha sem limite. A conta, as outras
+    sessões e quem está na mesma origem continuam como estavam."""
+    criar_usuario(login="gestora")
+    criar_usuario(login="colega")
+    autenticar("gestora")
+    outro_dispositivo = cliente.cookies.get(COOKIE)
+    cliente.cookies.clear()
+    autenticar("gestora")
+    atacada = cliente.cookies.get(COOKIE)
+
+    assert _errar(cliente, LIMITE) == [422] * (LIMITE - 1) + [401]
+
+    # O fim da sessão está gravado, e não só na resposta: o 401 desfaz a transação.
+    assert cliente.get("/api/sessao/atual").status_code == 401
+    assert [r.detalhes["sessao_encerrada"] for r in _trilha()] == [False] * (LIMITE - 1) + [True]
+    with Sessao() as s:
+        motivos = list(s.scalars(
+            select(SessaoAcesso.motivo_revogacao).where(SessaoAcesso.revogada_em.is_not(None))
+        ))
+    assert motivos == [Motivo.SENHA_ATUAL_INCORRETA]
+
+    cliente.cookies.clear()
+    cliente.cookies.set(COOKIE, outro_dispositivo)
+    assert cliente.get("/api/sessao/atual").status_code == 200
+    assert atacada != outro_dispositivo
+
+    # A mesma pessoa e uma colega, da mesma origem, entram normalmente.
+    for login in ("gestora", "colega"):
+        cliente.cookies.clear()
+        r = cliente.post("/api/sessao", json={"login": login, "senha": SENHA_PADRAO})
+        assert r.status_code == 201, r.text
+
+
+def test_acertar_a_senha_atual_zera_a_contagem(cliente, criar_usuario, autenticar):
+    criar_usuario(login="gestora")
+    autenticar("gestora")
+
+    assert _errar(cliente, LIMITE - 1) == [422] * (LIMITE - 1)
+    # A senha nova é fraca, mas a atual está certa: é ela que zera.
+    r = cliente.post("/api/sessao/senha", json={"senha_atual": SENHA_PADRAO, "senha_nova": "curta"})
+    assert r.json()["campos"][0]["campo"] == "senha_nova"
+
+    assert _errar(cliente, LIMITE - 1) == [422] * (LIMITE - 1)
+    assert cliente.get("/api/sessao/atual").status_code == 200
+
+
+def test_os_erros_de_antes_da_janela_nao_contam(cliente, criar_usuario, autenticar):
+    criar_usuario(login="gestora")
+    autenticar("gestora")
+    _errar(cliente, LIMITE - 1)
+    with Sessao() as s:
+        s.execute(update(TentativaLogin).values(
+            ocorrido_em=TentativaLogin.ocorrido_em
+            - timedelta(minutes=config.login_janela_minutos + 1)
+        ))
+        s.commit()
+
+    assert _errar(cliente) == [422]
+    assert cliente.get("/api/sessao/atual").status_code == 200
+
+
+def test_os_erros_da_troca_e_os_da_entrada_nao_se_somam(cliente, criar_usuario, autenticar):
+    """Nos dois sentidos: cada contagem tem a sua chave."""
+    criar_usuario(login="gestora")
+    autenticar("gestora")
+    origem = "testclient"
+
+    _errar(cliente, LIMITE - 1)
+    assert not bloqueio.esta_bloqueada(origem)
+
+    for _ in range(LIMITE):
+        bloqueio.registrar_tentativa("alguem", origem, sucesso=False)
+    assert bloqueio.esta_bloqueada(origem)
+    r = cliente.post("/api/sessao/senha", json={"senha_atual": SENHA_PADRAO, "senha_nova": NOVA})
+    assert r.status_code == 204
 
 
 def test_sem_sessao_nao_troca_senha(cliente):

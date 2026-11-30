@@ -24,6 +24,10 @@
   "rotulo": "Senha redefinida pelo administrador"
  },
  {
+  "acao": "SENHA_ATUAL_INCORRETA",
+  "rotulo": "Senha atual errada na troca da senha"
+ },
+ {
   "acao": "IMPORTACAO_REALIZADA",
   "rotulo": "Importação de relatório"
  },
