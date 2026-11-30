@@ -1,7 +1,7 @@
 # 16 — Manual Técnico
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.0 — 29/11/2026 · H112, Sprint 11 · para o sistema na versão 1.0.0-rc.2
+**Versão:** 1.1 — 30/11/2026 · H112, Sprint 11 · para o sistema na versão 1.0.0-rc.2
 **Responsáveis:** Marcio (texto), Pedro (API e núcleo), João Pedro (banco, backup e o teste que compara o manual com o sistema), Thiago (repositório)
 
 Um teste confere se as variáveis, as dependências, as tabelas, os comandos e os grupos da API deste manual são os
@@ -196,8 +196,6 @@ O banco é o **PostgreSQL 16**. A estrutura vem só das migrações, e o modelo 
 [três níveis no documento próprio](08-modelo-de-dados.md): entidades, tabelas e banco criado. A cada Pull
 Request, um teste compara o documento, as migrações e o banco.
 
-![Modelo conceitual: as entidades do sistema e como elas se relacionam](entrega/diagramas/mer-conceitual.png "O modelo conceitual do banco")
-
 | Tabela | O que guarda |
 |---|---|
 | **Acesso e auditoria** | |
@@ -225,6 +223,27 @@ Request, um teste compara o documento, as migrações e o banco.
 | **Mensagens** | |
 | `lote_mensagens` | Cada geração de mensagens, com o público e as falhas |
 | `mensagem` | O texto gerado, o final, os dados usados e a decisão |
+
+**As ligações entre as tabelas** estão nos cinco diagramas abaixo, um por assunto. Juntos, eles mostram todas as
+ligações do [modelo completo](08-modelo-de-dados.md#1-modelo-conceitual-mer), que fica pequeno demais numa página.
+A tabela `tentativa_login` não aparece porque não se liga a nenhuma outra. Ela também guarda as tentativas com um
+login que não existe.
+
+**Como ler:** na ponta de cada linha, dois traços querem dizer um só. O círculo quer dizer que pode não haver nenhum,
+e a ponta que se abre, que pode haver vários.
+
+![Contas: cada sessão é de um usuário. O usuário também se liga à auditoria, ao parceiro que representa e à configuração](entrega/diagramas/mer-acesso.png "As contas e a auditoria")
+
+![Desempenho: a importação é de um usuário e de um período, e origina as métricas. As métricas e o histórico de segmentos ligam parceiro e período. A categoria classifica o parceiro](entrega/diagramas/mer-desempenho.png "Os parceiros e o desempenho")
+
+![Previsão: o treino e a previsão partem de um período, e cada previsão é de um parceiro. Uma linha tracejada liga o treino às previsões](entrega/diagramas/mer-previsao.png "O treino e as previsões, com os campos principais")
+
+Na figura acima, a linha tracejada **não é uma chave estrangeira**. O treino e as previsões se ligam pelo nome da
+versão, gravado em `modelo_versao`.
+
+![Campanha: a execução parte de um período e pode produzir um plano. Cada item do plano liga o plano, um parceiro e uma ação comercial. O benchmark se liga só ao usuário](entrega/diagramas/mer-campanha.png "A campanha, do cálculo ao plano")
+
+![Mensagens: cada mensagem é de um parceiro e pode vir de um lote e de um item do plano. Um usuário pede o lote e decide a mensagem](entrega/diagramas/mer-comunicacao.png "As mensagens e a decisão")
 
 **O banco recusa estados inválidos**, mesmo que o código erre. Por exemplo: uma medição repetida para o mesmo
 parceiro e período, uma execução sem solução viável e sem motivo, ou uma mensagem decidida sem autor. As
