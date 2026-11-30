@@ -257,6 +257,27 @@ test('a imagem cabe na página sem deformar nem crescer', () => {
   assert.deepEqual(medir({ largura: 4000, altura: 1000 }, 9999, 9999), { width: 642, height: 161 });
 });
 
+test('o diagrama usa mais espaço que a tela, para as letras não ficarem pequenas', async () => {
+  const pasta = fs.mkdtempSync(path.join(PASTA, 'tamanhos-'));
+  const arquivo = path.join(pasta, '16-tamanhos.md');
+  const larguraEAltura = async (caminho, [largura, altura]) => {
+    const imagem = path.join(pasta, caminho);
+    fs.mkdirSync(path.dirname(imagem), { recursive: true });
+    fs.writeFileSync(imagem, png(largura, altura));
+    fs.writeFileSync(arquivo, `# Manual\n\n## Capítulo\n\n![O texto alternativo](${caminho} "A legenda")\n`);
+    const { xml } = await abrir(montarManual({
+      arquivo, nivel: 1, prefixo: 'm', referencia: 'v9', titulos: [],
+    }));
+    const [, cx, cy] = /<wp:extent cx="(\d+)" cy="(\d+)"/.exec(xml);
+    return [Number(cx) / 9525, Number(cy) / 9525]; // de EMU para pixels
+  };
+  // Um diagrama largo usa toda a largura da página, e um alto, quase toda a altura.
+  assert.deepEqual(await larguraEAltura('manual/telas/larga.png', [1284, 400]), [600, 187]);
+  assert.deepEqual(await larguraEAltura('entrega/diagramas/largo.png', [1284, 400]), [642, 200]);
+  assert.deepEqual(await larguraEAltura('manual/telas/alta.png', [800, 1580]), [218, 430]);
+  assert.deepEqual(await larguraEAltura('entrega/diagramas/alto.png', [800, 1580]), [400, 790]);
+});
+
 test('as imagens de um manual saem na ordem em que aparecem', () => {
   assert.deepEqual(imagensDe(arquivoDoUsuario), ['telas/entrar.png', 'telas/painel.jpg']);
 });

@@ -372,6 +372,7 @@ ver [`docs/06-equipe-e-processo.md`](docs/06-equipe-e-processo.md).
 | [14 — Guia de operação](docs/14-guia-de-operacao.md) | O que a equipe usa: desenvolver fora do contêiner, os testes, as medições, a administração pelo terminal, o acesso remoto e as entregas |
 | [**15 — Manual do Usuário**](docs/15-manual-do-usuario.md) | **Como usar o sistema**, com as telas e o passo a passo: o acesso, os fluxos, os relatórios e as mensagens |
 | [**16 — Manual Técnico**](docs/16-manual-tecnico.md) | **Como instalar, configurar e manter**: as variáveis, as dependências e as licenças, o backup, o log e a solução de problemas |
+| [17 — Revisão do código](docs/17-revisao-do-codigo.md) | Como o código foi revisado, o que foi corrigido e o que ficou, com o motivo |
 | [Medições](docs/medicoes/) | O painel, o núcleo em CPU e GPU, o otimizador, o modelo preditivo, o assistente, a acessibilidade e as regras de negócio, geradas por script |
 | [Validação do README](docs/validacao-do-readme.md) | O roteiro para instalar o sistema numa máquina limpa, só com o README, e os ensaios já feitos |
 | [Documentação técnica final](docs/entregas/GRUPO-18-GIH-DOCUMENTACAO-TECNICA.pdf) | A arquitetura e as ADRs, o modelo de dados, as classes e os resultados medidos, num documento só (H73) |

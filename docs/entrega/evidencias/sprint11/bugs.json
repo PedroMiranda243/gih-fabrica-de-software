@@ -1,0 +1,232 @@
+[
+  {
+    "numero": 310,
+    "titulo": "O erro de acesso negado guardava na memória os dados de cada pedido recusado",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "A cada entrada recusada e a cada sessão inválida, a memória da API crescia e guardava dados do pedido recusado, inclusive a senha digitada, até a API reiniciar. Na reprodução, depois de 5 pedidos recusados, os 5 valores continuavam na memória.",
+    "causa": "As respostas 401 eram duas exceções criadas uma vez só, no módulo (`NAO_AUTENTICADO`, em `dependencias.py`, e `CREDENCIAL_INVALIDA`, em `rotas/autenticacao.py`), e relançadas a cada pedido. O Python pendura o traceback na própria exceção, e cada `raise` acrescenta a ele os frames do pedido, com as variáveis deles.",
+    "correcao": "Cada recusa cria a sua exceção (`nao_autenticado()` e `credencial_invalida()`). A mensagem e o código continuam os mesmos, então login inexistente e senha errada seguem indistinguíveis (RNF11). Um teste confere que duas recusas seguidas não compartilham a exceção.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), e reproduzido sem o banco, com o código da versão 1.0.0-rc.1."
+  },
+  {
+    "numero": 311,
+    "titulo": "O log de um erro do banco podia trazer os dados da consulta",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Quando o banco recusa uma operação, o erro traz dados, e a API grava no log a pilha de todo erro inesperado. Podiam ir junto o hash da senha, o contato do parceiro e o texto das mensagens. Há dois caminhos: 1. O SQLAlchemy mostra os valores da consulta. 2. O PostgreSQL repete **a linha recusada inteira** no `DETAIL` da mensagem. Na reprodução, um usuário sem nome, com dados fictícios, deixou o hash da senha no erro **mesmo depois de corrigido o primeiro caminho**.",
+    "causa": "O `create_engine` de `api/app/db.py` não usava `hide_parameters=True`, e nada tirava o `DETAIL` da pilha. Além disso, depois que a API responde 500, o servidor (uvicorn) registra o mesmo erro outra vez, no log dele. Ao falhar, a criação do administrador pelo terminal também mostrava o erro do banco.",
+    "correcao": "`hide_parameters=True`, e um filtro em `api/app/registro.py` que tira o `DETAIL` da pilha nos dois logs, o da API e o do servidor. O terminal usa a mesma limpeza. A restrição recusada, a consulta e a pilha continuam no log, para a investigação. Os testes usam um erro de verdade do PostgreSQL e conferem os dois logs e o terminal. Limite: o filtro cobre o `DETAIL`. A frase principal do erro do PostgreSQL ainda pode citar um valor inválido, como um texto onde se esperava um número.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), na configuração da conexão. O segundo caminho apareceu ao escrever o teste da correção."
+  },
+  {
+    "numero": 312,
+    "titulo": "O modelo de linguagem que cai no meio da resposta dava erro interno",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Se o serviço do modelo de linguagem fecha a conexão no meio da resposta, o erro escapa do tratamento. No assistente, aparece um erro interno em vez de \"indisponível\". Na geração das mensagens, o texto do modelo fixo não entra no lugar.",
+    "causa": "O `redator.py` tratava as falhas de rede (`OSError`), mas a resposta cortada (`IncompleteRead`) e a linha de status ilegível (`BadStatusLine`) são `http.client.HTTPException`, que não é um `OSError`.",
+    "correcao": "Os dois casos passam a dar \"O serviço do modelo de linguagem não respondeu.\", como as outras falhas de rede. Assim, as mensagens usam o modelo fixo. Os testes usam um servidor que corta a resposta e outro que responde uma linha de status ilegível.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), e reproduzido com um servidor local que anuncia 1.000 bytes e fecha a conexão antes."
+  },
+  {
+    "numero": 313,
+    "titulo": "Um caractere nulo no texto, ou um número fora da faixa, dava erro interno",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Um texto com o caractere nulo (`\\^@`) respondia erro 500 no login, que é público, na busca e no cadastro de parceiro. Um identificador grande demais no endereço, como `/api/parceiros/99999999999`, dava o mesmo erro. Nos dois casos, o pedido é que está errado, e não o sistema.",
+    "causa": "O PostgreSQL não grava o caractere nulo em texto, e o número não cabe na coluna. O erro de dado que ele devolve (`DataError`) caía no tratamento de falha inesperada.",
+    "correcao": "O que o cliente manda no corpo passa a herdar de uma base que recusa o caractere nulo e aponta o campo. Nos outros casos, como a busca e o endereço, o erro de dado do banco vira 422, com uma mensagem geral. A pilha vai para o log com o mesmo identificador da resposta, para não esconder um defeito do próprio sistema.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), e reproduzido pela API, no banco de testes."
+  },
+  {
+    "numero": 314,
+    "titulo": "Nome só com espaços era aceito e gravado vazio",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "A API aceitava um nome feito só de espaços em parceiro, categoria, usuário e ação do catálogo. Na criação, o nome era gravado vazio. Ao editar um parceiro, ficavam os espaços.",
+    "causa": "O tamanho mínimo era conferido antes de tirar os espaços, e na edição eles nem eram tirados (`api/app/esquemas.py`).",
+    "correcao": "Os espaços das pontas saem antes de conferir o tamanho, na criação e na edição. O nome só de espaços responde 422 no próprio campo.",
+    "encontrado": "28/11, ao corrigir os achados da revisão do código da Sprint 11 (#304), e reproduzido pela API, no banco de testes."
+  },
+  {
+    "numero": 315,
+    "titulo": "A senha redefinida pelo terminal aparecia na auditoria como troca feita pela própria pessoa",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Depois de `redefinir-senha` no terminal, a auditoria mostrava \"Senha alterada\", com a dona da conta como autora. Quem investigasse uma conta veria a própria pessoa trocando a senha, e o filtro \"Senha redefinida pelo administrador\" não mostrava o registro.",
+    "causa": "O comando gravava a ação `SENHA_ALTERADA`, com a dona da conta como autora, e um motivo de encerramento das sessões que não está na lista `Motivo` (`api/app/cli.py`).",
+    "correcao": "O comando grava `SENHA_REDEFINIDA`, sem autor, porque o terminal não sabe quem está nele. O registro traz a conta, e a frase diz \"pelo terminal\". As sessões encerradas usam o motivo `SENHA_REDEFINIDA`.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304)."
+  },
+  {
+    "numero": 316,
+    "titulo": "O log da API não mostrava a data nem o nível do erro",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "No contêiner, uma linha do log `gih` sai só com o texto da mensagem. O identificador do suporte leva ao erro certo, mas não diz quando ele aconteceu.",
+    "causa": "Nenhum formato era configurado, e o Python usava a saída de emergência dele, que só escreve a mensagem.",
+    "correcao": "O logger `gih` ganha uma saída própria, com data, fuso, nível e nome. Só ele muda: o log do servidor continua igual.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), e conferido no contêiner da API."
+  },
+  {
+    "numero": 317,
+    "titulo": "Com o núcleo travado, as telas Campanha e Benchmark esperavam sem limite",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "As telas Campanha e Benchmark perguntam ao núcleo em C++ quais modos ele tem. Se ele travar, por exemplo com o driver da placa parado, a pergunta nunca termina, e a tela fica carregando.",
+    "causa": "A chamada `gih-nucleo versao` não tinha limite de tempo (`nucleo/gih_nucleo/nativo.py`). Um caminho inválido na variável `GIH_NUCLEO` também escapava do tratamento e dava erro 500.",
+    "correcao": "A pergunta tem um limite de 10 s. Passado o limite, a tela mostra que o núcleo não respondeu. O caminho inválido conta como núcleo ausente. O cálculo do plano continua sem limite: a folga de que a GPU precisa tem de ser medida antes.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304). O caminho inválido foi reproduzido. A espera sem limite foi vista no código, e não numa placa travada."
+  },
+  {
+    "numero": 318,
+    "titulo": "Pequenos defeitos da API achados na revisão do código",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "1. A resposta de erro 500 saía sem o cabeçalho `X-Content-Type-Options`, que toda resposta deveria ter (RNF12). 2. Filtrar até 31/12/9999 dava erro 500 na importação, nas mensagens, nas execuções, na auditoria e no relatório de operações. No ano 1, a conversão da data também falhava. 3. A busca de parceiros não tinha limite de tamanho, como as outras têm (RNF15). 4. Uma execução com ganho ou custo zero gravava o valor como vazio na auditoria. 5. No terminal, `criar-usuario` com dados inválidos mostrava a mensagem em inglês e repetia o que foi digitado, inclusive parte da senha longa demais. 6. Na criação da categoria e na gravação da ação do catálogo, qualquer recusa de integridade do banco virava \"nome em uso\". 7. O exemplo de uso do comando `criar-usuario` trazia o primeiro nome de um integrante (CLAUDE.md, 2.1).",
+    "causa": "São casos pequenos e independentes. Na ordem: a resposta 500 é montada fora da camada que acrescenta o cabeçalho; somar um dia à data máxima passa do limite do calendário, e as datas muito antigas não convertem para o fuso; faltava o limite na rota; o código testava se o valor era verdadeiro, e zero não é; o erro do Pydantic ia direto para a tela; o código não olhava qual restrição o banco recusou; e o exemplo era antigo.",
+    "correcao": "Na mesma ordem: 1. O cabeçalho vai também na resposta 500. 2. Os filtros usam as mesmas funções de início e fim do dia, que limitam as datas extremas. 3. A busca aceita até 160 caracteres. 4. O zero é gravado como zero. 5. O terminal mostra cada campo com a mensagem da tela, sem o que foi digitado. 6. Só a restrição do nome vira \"nome em uso\". 7. O exemplo usa um login fictício.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304). Os itens 1, 2 e 5 foram reproduzidos. Os outros foram vistos no código."
+  },
+  {
+    "numero": 320,
+    "titulo": "A importação lia alguns números errado, sem avisar",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "O que não era dígito nem separador era apagado, e o resto virava número. Em pedidos, \"10,00\" virava 1.000 e \"12,5\" virava 125. No faturamento, \"12a34\" virava 1.234, \"1,23E+05\" virava 1,2305, e o negativo contábil \"(1.500,00)\" virava 1.500 positivo. Nos dois, \"12 mil\" virava 12. A prévia oferecia gravar esses valores, sem aviso. É o mesmo tipo de erro da #293.",
+    "causa": "`ler_inteiro` e `ler_decimal` (`api/app/leitor_relatorio.py`) tiravam do texto os caracteres que não reconheciam, em vez de conferir o formato inteiro.",
+    "correcao": "O leitor confere o texto inteiro e recusa a linha, com o motivo, se ele não estiver num formato conhecido. Em volta do número, só aceita \"R$\" antes e \"reais\" depois, no faturamento, e \"pedidos\" depois, nos pedidos. Em pedidos, casas decimais só com zeros: \"10,00\" e \"10.00\" viram 10, e \"12,5\" é recusado. A vírgula seguida de exatamente três dígitos, como em \"10,000\", tem dois sentidos possíveis, e a recusa mostra os dois. \"12.500\", \"1.312\", \"312 pedidos\", \"R$ 12.500,40\" e os outros formatos dos testes continuam valendo. Decidido pelo Pedro em 28/11.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), chamando as funções de leitura com cada formato."
+  },
+  {
+    "numero": 321,
+    "titulo": "Uma linha fora dos limites fazia a importação inteira falhar",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "A prévia aceitava nome com mais de 160 caracteres, faturamento acima de R$ 9.999.999.999,99 e pedidos acima de 2.147.483.647. Ao gravar, o banco recusa esses valores, e o arquivo inteiro falha com erro 500. Uma coluna com mais de 131.072 caracteres dava erro 500 já na prévia.",
+    "causa": "O leitor não conferia os limites das colunas do banco, e o erro do leitor de CSV do Python (`csv.Error`) não era tratado.",
+    "correcao": "Só a linha fora do limite é recusada, com o motivo, e as outras continuam (UC03-A5). Se a coluna grande demais estiver no cabeçalho, a importação é recusada como formato não reconhecido. Das linhas longas, a resposta mostra só o começo. Um teste compara os limites com os das colunas do banco.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304)."
+  },
+  {
+    "numero": 323,
+    "titulo": "Quando uma tela quebrava, a página inteira ficava em branco",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Se uma tela quebra ao ser desenhada, por exemplo com uma resposta inesperada do servidor, a página inteira fica em branco, sem menu e sem explicação. Se o arquivo da tela não carrega, o erro também não tem quem o trate.",
+    "causa": "O React desmonta a aplicação inteira quando um erro de desenho não é tratado, e a interface não tinha nenhum limite de erro.",
+    "correcao": "Dois limites de erro (`LimiteDeErro`). Um fica dentro da casca: o menu continua, e ir para outra tela tenta desenhar de novo. O outro fica em volta da aplicação inteira. Os dois explicam o que aconteceu e oferecem \"Recarregar a página\", sem mostrar o detalhe do erro. Os testes cobrem a tela que quebra, o arquivo que não carrega e a tela que já abre quebrada.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), e reproduzido no código da `main`, com uma linha vazia na lista de parceiros."
+  },
+  {
+    "numero": 324,
+    "titulo": "Sem contato com o servidor, as telas de cálculo continuavam \"calculando\" sem aviso",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Campanha, Benchmark, Modelo e Mensagens acompanham uma operação longa. Se a consulta ao andamento falha, a tela continua dizendo que está calculando, sem nenhum aviso. Se o servidor não conhece mais a operação (404), ela **para de consultar** e continua dizendo a mesma coisa, sem fim.",
+    "causa": "O `useAcompanhar` guardava o erro, mas nenhuma das quatro telas o mostrava. No 404, ele parava, e a tela não sabia.",
+    "correcao": "O aviso \"Sem contato com o servidor; tentando de novo\", ou \"O servidor não informou o andamento; tentando de novo\" quando ele responde com erro. Os dois dizem que isso não quer dizer que a operação falhou e somem quando a consulta volta a funcionar. No 404, a tela para de esperar e oferece \"Recarregar a página\".",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), e reproduzido nas quatro telas, no código da `main`. O caso do 404 apareceu ao preparar a correção."
+  },
+  {
+    "numero": 325,
+    "titulo": "Pequenos defeitos da interface achados na revisão do código",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "1. Em Mensagens, se a busca de parceiros falha, a tela não mostra nada. 2. Na mesma tela, se a última geração não carrega, aparece \"Nenhuma mensagem gerada ainda\". 3. Uma resposta de sucesso que não é JSON, como uma página HTML, virava um dado vazio, e a tela podia quebrar ao usá-lo.",
+    "causa": "As duas consultas não mostravam o erro que guardavam, e o cliente da API (`cliente.js`) trocava por vazio toda resposta que não conseguia ler.",
+    "correcao": "Na mesma ordem: 1. A busca mostra o erro, como a do cadastro de usuário já faz. 2. A última geração aparece como erro, com o identificador para o suporte. 3. A resposta de sucesso ilegível vira erro, com a orientação de recarregar a página. O sucesso sem corpo (204) e o cancelamento continuam como eram.",
+    "encontrado": "28/11, na revisão do código da Sprint 11 (#304), e reproduzido no código da `main`."
+  },
+  {
+    "numero": 326,
+    "titulo": "Na Campanha sem modelo treinado, o Analista via um botão que leva a \"Sem acesso\"",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Sem modelo treinado, a Campanha mostra \"Ir para o Modelo\" a todos. O Analista, que consulta a Campanha e não abre o Modelo, clica e cai em \"Sem acesso\". O servidor continua barrando o acesso: o problema é o botão.",
+    "causa": "A `Campanha.jsx` mostrava o botão sem conferir as telas do perfil. O Painel já conferia.",
+    "correcao": "O botão só aparece para quem abre a tela do Modelo, pela lista de telas que o servidor manda. O motivo continua aparecendo para todos.",
+    "encontrado": "28/11, no levantamento da documentação da Sprint 11 (#303), e reproduzido no código da `main`."
+  },
+  {
+    "numero": 329,
+    "titulo": "A categoria sugerida não aparece como sugerida, e não há como confirmá-la",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Depois de uma importação, o parceiro que recebe a categoria pelo nome aparece na lista sem o selo \"sugerida\", como se alguém já a tivesse confirmado. No cadastro, o aviso de categoria não confirmada também não aparece, e \"Salvar alterações\" fica desabilitado: quem concorda com a sugestão não consegue confirmá-la. Quem muda só o contato confirma a categoria sem saber. A RN05 e o RF15 pedem que a sugestão apareça como sugestão e só valha depois que alguém a confirma.",
+    "causa": "A interface nova (H103) compara a origem com `SUGERIDA_IA`, um valor que o sistema nunca grava: a importação grava `INFERIDA`. A primeira interface comparava com o valor certo e tinha teste na lista e no cadastro, mas esses testes não passaram para a suíte nova. O botão novo, além disso, só habilita quando um campo muda.",
+    "correcao": "A lista e o cadastro tratam como sugestão toda categoria que ninguém confirmou, qualquer que seja a origem. No cadastro, se nada mais mudou, o botão vira \"Confirmar a categoria\". Os testes voltam, nas duas telas.",
+    "encontrado": "28/11, ao conferir o UC04 do docs/03 no código, para a documentação da Sprint 11 (#303). A campanha manual e os 78 casos não pegaram, porque na base de demonstração todas as categorias estão confirmadas."
+  },
+  {
+    "numero": 330,
+    "titulo": "Confirmar a categoria ou mudar só o contato não aparece no histórico do cadastro",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Confirmar a categoria sugerida, sem trocá-la, muda as cotas e os públicos por categoria em que o parceiro conta (RN05, RN11), mas não fica no histórico do cadastro nem na auditoria. Mudar só o contato fica gravado, mas o histórico na tela só mostra a mudança quando a página é reaberta. O RF50 pede o histórico das alterações do cadastro, com autor e data.",
+    "causa": "A auditoria da edição só compara a categoria de antes com a de depois, e na confirmação as duas são iguais. Na tela, o histórico só recarrega quando mudam o nome, a situação, o status ou a categoria. A primeira interface recarregava a cada gravação, com teste, que também não passou para a suíte nova.",
+    "correcao": "A confirmação entra na trilha e no histórico, com quem confirmou, quando e a categoria, e a frase diz que antes ela era só sugestão. O histórico na tela recarrega depois de qualquer alteração gravada. Há testes na API e na interface.",
+    "encontrado": "28/11, junto com a categoria sugerida que não aparece, ao comparar os testes da primeira interface com os de hoje."
+  },
+  {
+    "numero": 331,
+    "titulo": "O eixo do gráfico da série pode mostrar faturamento negativo",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Quando o menor valor da série fica perto de zero, como no caso de um parceiro que quase parou de vender ou de um período com faturamento zero, o eixo do gráfico começa abaixo de zero (por exemplo, \"-1,00 mi\"). Faturamento não é negativo, e o gráfico passa uma ideia errada.",
+    "causa": "A escala deixa uma folga abaixo do menor valor, e não tinha o zero como limite.",
+    "correcao": "Se nenhum valor é negativo, o eixo não passa do zero. Há teste com uma série que chega perto de zero.",
+    "encontrado": "28/11, ao olhar as capturas da correção da categoria sugerida. Nenhum parceiro da base de demonstração cai nesse caso."
+  },
+  {
+    "numero": 336,
+    "titulo": "O eixo do gráfico da série repete o mesmo valor em marcas diferentes",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Na ficha do parceiro e no portal dele, o eixo do faturamento repete textos: \"4 mil, 4 mil, 4 mil, 3 mil, 3 mil\" ou \"900, 1 mil, 1 mil, 1 mil, 1 mil, 1 mil\". Cada marca vale um valor diferente, e quem lê não sabe qual. O último valor, escrito junto do ponto, também é arredondado: R$ 3.480,50 aparece como \"3 mil\". Na base de demonstração, uma simulação com a mesma conta da tela achou o problema em 266 dos 500 parceiros só com os valores medidos. Com a estimativa, que aparece na ficha, foram 243 dos 469 que a têm.",
+    "causa": "O texto do eixo arredonda para o milhar inteiro, qualquer que seja a distância entre as marcas. Quando elas ficam a menos de R$ 1.000 umas das outras, viram o mesmo texto. Está assim desde a interface nova (H103).",
+    "correcao": "O texto do eixo usa as casas decimais que a distância entre as marcas pede. Se ela for de R$ 250, sai \"1,25 mil\". Quando o milhar inteiro basta, o texto continua sem casas. O valor ao lado do ponto passa a ter três algarismos (\"3,48 mil\", \"79,4 mil\"), como já acontecia com \"1,84 mi\". Com as casas do eixo, o último valor e a estimativa ainda podiam sair iguais. Há testes para as marcas, para os valores e para o gráfico desenhado.",
+    "encontrado": "29/11, ao olhar as capturas do Manual do Usuário. A simulação rodou a mesma escala da tela com as séries dos 500 parceiros."
+  },
+  {
+    "numero": 337,
+    "titulo": "Mensagens com códigos internos, limite fixo na tela de entrada e caixa colada no botão",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Três detalhes nas telas. 1) Três mensagens mostram códigos internos da equipe: (RN03) quando falta o período na importação, e (RN10) e (RN11) na campanha. Quem usa o sistema não sabe o que são. 2) A tela de entrada diz que \"cinco tentativas falhas\" bloqueiam a entrada, mas esse número é configurável. 3) Na importação de um período repetido, a caixa que pergunta se deve substituir encosta no botão \"Ver a prévia\".",
+    "causa": "Os códigos serviam para a equipe localizar a regra e ficaram no texto que a tela mostra. O número de tentativas foi escrito direto na tela. Entre o formulário e a caixa da confirmação não havia espaço.",
+    "correcao": "As mensagens explicam o motivo em linguagem simples, sem os códigos, e a tela de entrada não diz mais um número. A caixa ganha o mesmo espaço dos outros blocos. Um teste lê os textos da API e reprova se um código interno voltar a uma mensagem.",
+    "encontrado": "29/11, ao olhar as capturas do Manual do Usuário e comparar cada texto com o código."
+  },
+  {
+    "numero": 338,
+    "titulo": "Textos do gráfico encobertos: a faixa sem medição cobre o eixo, e o valor cobre o último ponto",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "No gráfico da série, dois elementos ficam por cima de outros. 1. Quando um parceiro entrou na rede depois da primeira semana, a faixa cinza que marca a falta de medição passa por cima dos valores do eixo. Em 1.280 px, o fim do texto some (\"10,00 mi\"). Em 768 px, sobra só o começo (\"9,75 m\"). Na base de demonstração, isso afeta 31 dos 500 parceiros, na ficha e no portal deles. 2. Quando o último ponto fica perto da base, o valor escrito cobre o próprio ponto. Isso acontece em 13 dos 469 gráficos com estimativa. O texto da estimativa também encostava na borda.",
+    "causa": "1. A faixa tem o centro no período e metade da largura para cada lado. No primeiro período, a metade da esquerda sai da área do gráfico. 2. O valor fica embaixo do ponto quando a linha vem de cima. Sem espaço até a base, ele subia e parava em cima do ponto. Os dois vêm da interface nova (H103).",
+    "correcao": "A faixa não passa das bordas da área do gráfico. Quando não há espaço embaixo do ponto, o valor vai para o lado. A estimativa fica um pouco mais longe da borda. Há teste para os dois casos, e os dois reprovam o gráfico anterior.",
+    "encontrado": "29/11, ao conferir a correção da #336 com as telas do sistema em 1.280 e em 768 px, nos dois temas."
+  },
+  {
+    "numero": 340,
+    "titulo": "Um formulário malformado podia prender a API por segundos, antes do login",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "As duas rotas que importam um arquivo aceitam o pedido inteiro antes de conferir a sessão. Na medição, com o corpo de 2 MB que a borda do acesso remoto aceita, a API levou até 6,9 segundos para recusar um pedido sem login, e nesse tempo não atendia mais ninguém. Um arquivo normal do mesmo tamanho leva 0,02 s. O alcance é pequeno, porque o sistema só responde no próprio computador e na rede privada. Nenhum dado era lido nem alterado.",
+    "causa": "O FastAPI monta o formulário e só depois chama a conferência da sessão (#309). O leitor de formulários em uso, o `python-multipart` 0.0.20, não limita os cabeçalhos de cada parte. E, no formulário simples (`application/x-www-form-urlencoded`), o Starlette 0.41.3 não limita a quantidade de campos. Os avisos públicos dessas versões são o CVE-2026-40347, o CVE-2026-42561, o CVE-2026-53539 e o CVE-2026-54283.",
+    "correcao": "O `python-multipart` passa para a 0.0.34, que tem esses limites e a mesma licença (Apache 2.0). O formulário simples, que nenhuma rota usa, é recusado com 415 antes de o corpo ser lido. O limite de campos só existe no Starlette 1.3.1, e o FastAPI em uso não aceita essa versão. Trocar os dois agora é arriscado: a gravação no banco depende do momento em que o FastAPI encerra a sessão dela, que pode mudar entre versões. Depois da correção, todos os casos medidos são recusados em 0,00 s. Os testes conferem que o corpo nem chega a ser lido, que as partes com cabeçalhos sem fim são recusadas e que o envio normal de arquivo continua funcionando.",
+    "encontrado": "29/11, na auditoria das dependências da revisão do código (H114), com o `pip-audit` na lista de pacotes instalados na imagem da API. Depois, o problema foi medido na própria aplicação."
+  },
+  {
+    "numero": 341,
+    "titulo": "A auditoria podia guardar um endereço diferente do que a pessoa tentou abrir",
+    "situacao": "corrigido",
+    "prs": [],
+    "apareceu": "Quando um perfil sem permissão tenta abrir uma rota, a trilha de auditoria guarda o endereço. Com o cabeçalho `Host` alterado, uma pessoa que já entrou no sistema fazia a trilha guardar outro endereço. O acesso continuava negado: a permissão é conferida em cada rota e não depende desse valor. O mesmo valor também ia para o log dos erros.",
+    "causa": "O código usava `request.url.path`. O Starlette 0.41.3 monta esse endereço com o cabeçalho `Host`, que vem de quem faz o pedido, sem conferir o conteúdo dele (CVE-2026-48710).",
+    "correcao": "A auditoria e o log usam `request.scope[\"path\"]`, o caminho que o servidor recebeu. Um teste altera o cabeçalho e confere o que a trilha guardou. Outro lê o código da API e reprova o uso de `request.url`.",
+    "encontrado": "29/11, na auditoria das dependências da revisão do código (H114). O aviso do Starlette levou a conferir onde a API usa `request.url`, e a troca do endereço foi reproduzida."
+  }
+]

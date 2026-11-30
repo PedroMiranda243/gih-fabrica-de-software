@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.3 — 29/11/2026 · como refazer as telas dos manuais (1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
+**Versão:** 1.4 — 30/11/2026 · como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório (1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -351,7 +351,15 @@ api/.venv/Scripts/python scripts/registrar_testes.py --saida docs/entrega/eviden
 python scripts/registrar_bugs.py --desde AAAA-MM-DD --marco "Sprint NN acadêmica" --saida docs/entrega/evidencias/sprintNN
 python scripts/registrar_revisoes.py --depois-do-pr NNN --marco "Sprint NN acadêmica" --saida docs/entrega/evidencias/sprintNN
 node docs/entrega/registrar_commits.js > docs/entrega/evidencias/sprintNN/commits.txt
+node docs/entrega/registrar_produto.js > docs/entrega/evidencias/sprintNN/produto.json   # no começo da rodada final
+python scripts/registrar_repositorio.py --saida docs/entrega/evidencias/sprintNN
+api/.venv/Scripts/python scripts/revisar_codigo.py --auditorias PASTA --saida docs/entrega/evidencias/sprintNN
 ```
+
+O `registrar_produto.js` guarda o hash dos arquivos do sistema, e a geração para se algum mudar depois da
+rodada. O `registrar_repositorio.py` só lê o GitHub, com um `gh` de administrador. O `revisar_codigo.py` mede o
+código e junta as saídas das ferramentas externas, que estão no
+[17 — Revisão do código](17-revisao-do-codigo.md#como-repetir).
 
 Os registros de bugs e de revisões leem o GitHub, e pedem o `gh` autenticado; a janela das revisões começa
 depois do PR do PDF da entrega anterior. O `--marco` separa os defeitos e os PRs pelo marco: é o que divide duas
@@ -378,6 +386,16 @@ Em `--entregue` vai o último PDF enviado; em `--miniaturas`, a parte nova, em r
 **Mudou o conversor de Markdown** (`docs/entrega/comum/`)? Rode `npm ci` e `npm test` em `docs/entrega/`. Depois
 gere a última entrega antes e depois da mudança e compare os dois `.docx` por dentro: só o
 `docProps/core.xml`, que guarda a data, pode mudar.
+
+### Os PDFs dos manuais
+
+O manual no PDF próprio e o que está dentro da entrega saem da **mesma cópia congelada**. Congele depois da
+rodada final e com os manuais já no Git, e gere os dois documentos:
+
+```bash
+node docs/entrega/congelar_manuais.js sprintNN   # recusa se o sistema mudou desde a rodada
+node docs/entrega/gerar_manuais.js sprintNN
+```
 
 ### As telas dos manuais
 
