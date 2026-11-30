@@ -28,7 +28,7 @@
  */
 const { AlignmentType } = require('docx');
 const { p, rich, bullet, table, espaco, mono } = require('../comum/estilos');
-const { h1, h2 } = require('../comum/titulos');
+const { h1, h2, h3 } = require('../comum/titulos');
 const { parte } = require('../comum/markdown');
 const { trecho } = require('../comum/evidencias');
 const { leitores, commitDaTag, arvore } = require('../comum/leitores');
@@ -430,8 +430,8 @@ function correcoesEMelhorias(c, d) {
 
   c.push(h2('6.2 Os defeitos'));
   for (const b of d.bugs) {
-    c.push(espaco(50));
-    c.push(rich([{ t: `#${b.numero} — ${limpo(b.titulo)}`, b: true, s: 19 }]));
+    // Um título de verdade, para não ficar sozinho no fim da página.
+    c.push(h3(`#${b.numero} — ${limpo(b.titulo)}`));
     c.push(p(`Apareceu: ${limpo(b.apareceu)}`, { size: 17 }));
     c.push(p(`Causa: ${limpo(b.causa)}`, { size: 17 }));
     c.push(p(`${b.situacao === 'corrigido' ? 'Correção' : 'O que fazer'}: ${limpo(b.correcao)}`, { size: 17 }));
