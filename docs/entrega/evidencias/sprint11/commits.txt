@@ -1,25 +1,25 @@
 Commits do repositório
 https://github.com/PedroMiranda243/gih-fabrica-de-software
-Referência origin/main em 78e3ded · de 2026-09-03 a 2026-11-29
+Referência origin/main em a2fde50 · de 2026-09-03 a 2026-11-30
 Gerado a partir do git log; nenhum número foi escrito à mão.
 
 Totais
 ------
-  commits de trabalho              587
-  Pull Requests incorporados       131
+  commits de trabalho              615
+  Pull Requests incorporados       132
   commits direto na main            22   (até 15/09, antes de a main ser protegida)
 
 Por tipo (Conventional Commits)
 -------------------------------
-  docs      214   36%
-  feat      122   21%
-  test      111   19%
-  fix        80   14%
+  docs      231   38%
+  feat      127   21%
+  test      111   18%
+  fix        86   14%
   ci         20    3%
   chore      16    3%
   refactor   10    2%
   build       8    1%
-  spike       3    1%
+  spike       3    0%
   perf        2    0%
   fora        1  (fora da convenção:)
              2026-09-15  Revert "docs: corta a central de comunicação e torna o assistente…
@@ -38,17 +38,18 @@ Por semana (segunda a domingo)
   02/11 a 08/11    0  
   09/11 a 15/11    0  
   16/11 a 22/11   39  ███████
-  23/11 a 29/11   72  ██████████████
+  23/11 a 29/11   95  ██████████████████
+  30/11 a 06/12    5  █
 
 Autoria e coautoria
 -------------------
   Cada commit tem um autor e, por área, o colega responsável como coautor
   (trailer Co-authored-by, que o GitHub credita ao coautor).
-  autor     Pedro Miranda                             587
-  coautor   Marcio Maycom                             221
-  coautor   João Pedro Nunes de França                202
+  autor     Pedro Miranda                             615
+  coautor   Marcio Maycom                             242
+  coautor   João Pedro Nunes de França                219
   coautor   Ingryd Vitoria de Araújo Barbosa           93
-  coautor   Thiago José Falcão de Freitas              31
+  coautor   Thiago José Falcão de Freitas              32
   sem coautor                                         90
 
 Pull Requests incorporados, por janela de entrega
@@ -193,7 +194,7 @@ Pull Requests incorporados, por janela de entrega
     #299 27/11  docs: a Release Candidate — a Parte X, a tag v1.0.0-rc.1 e a instalação do…
     #300 27/11  docs: o PDF das Sprints 09 e 10 — as Partes I a VIII idênticas às entregues
 
-  Sprint 11 — de 28/11 em diante: 12
+  Sprint 11 — de 28/11 em diante: 13
     #319 28/11  fix(api): segurança, dados no log e tratamento de erros
     #322 28/11  fix(api): a importação não lê mais número errado sem avisar
     #327 28/11  fix(web): os erros da interface aparecem, e com saída
@@ -206,3 +207,4 @@ Pull Requests incorporados, por janela de entrega
     #345 29/11  feat(entrega): o gerador aceita os manuais, com imagens, links e conferência…
     #346 29/11  docs: o Manual do Usuário e o Manual Técnico (H111, H112)
     #347 29/11  test: cada teste do andamento tem o seu nome
+    #348 30/11  docs: a Parte XI, com os manuais, a revisão do código e as evidências

@@ -1,5 +1,5 @@
 Revisão do código: os números — gerado por scripts/revisar_codigo.py
-Commit 4bba415; gerado em 2026-11-30 00:12
+Commit 139bd0b; gerado em 2026-11-30 00:39
 
 Tamanho
   api/app                            60 arquivos   18092 linhas
@@ -36,7 +36,7 @@ Auditorias externas
   npm audit 11.12.1 (Artistic-2.0): avisos de segurança da interface e do gerador do PDF
   vulture 2.16 (MIT): código Python sem uso
   knip 6.49.0 (ISC): arquivos, dependências e exportações sem uso na interface
-  segredos: 0 em 587 commits do histórico público (controle: 2 segredos falsos achados)
+  segredos: 0 em 615 commits do histórico público (controle: 2 segredos falsos achados)
   Python da imagem da API: 45 pacotes, 3 com aviso
       pip 24.0: 6
       setuptools 79.0.1: 2
