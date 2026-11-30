@@ -1,0 +1,77 @@
+Registro das revisões dos Pull Requests — gerado do GitHub
+https://github.com/PedroMiranda243/gih-fabrica-de-software
+PRs incorporados depois do #300, do marco que começa com "Sprint 11 acadêmica"; gerado em 29/11/2026 23:22 por scripts/registrar_revisoes.py
+
+#319  28/11  fix(api): segurança, dados no log e tratamento de erros
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#322  28/11  fix(api): a importação não lê mais número errado sem avisar
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#327  28/11  fix(web): os erros da interface aparecem, e com saída
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#328  29/11  refactor: a limpeza da revisão do código e a versão 1.0.0-rc.2
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#334  29/11  fix: a categoria sugerida, o histórico do cadastro e o eixo do gráfico
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#335  29/11  docs: a documentação final, coerente com o sistema (H113)
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#339  29/11  fix: textos do gráfico legíveis e mensagens sem códigos internos
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#342  29/11  fix(api): a leitura de formulários antes do login e o endereço na auditoria
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#344  29/11  chore: a organização do repositório (H115)
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#345  29/11  feat(entrega): o gerador aceita os manuais, com imagens, links e conferência…
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#346  29/11  docs: o Manual do Usuário e o Manual Técnico (H111, H112)
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#347  29/11  test: cada teste do andamento tem o seu nome
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+Resumo
+  PRs incorporados                                 12
+  com aprovação de um colega                        0
+  com revisão de um colega, sem aprovação           0
+  sem revisão registrada no GitHub                 12
+
+Por colega convidado
+  ingrydaraujob            convidado em  12 · aprovou   0 · pediu mudanças  0 · comentou  0
+  joaopfranca04            convidado em  12 · aprovou   0 · pediu mudanças  0 · comentou  0
+  mihaeldatoman            convidado em  12 · aprovou   0 · pediu mudanças  0 · comentou  0
+  ThiagojFalcao            convidado em   6 · aprovou   0 · pediu mudanças  0 · comentou  0
+
+Resultado: 12 PRs incorporados, 0 com aprovação registrada de um colega, 12 sem revisão registrada.

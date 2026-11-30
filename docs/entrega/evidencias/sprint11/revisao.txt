@@ -1,0 +1,49 @@
+Revisão do código: os números — gerado por scripts/revisar_codigo.py
+Commit c45b5b1; gerado em 2026-11-29 23:24
+
+Tamanho
+  api/app                            60 arquivos   18092 linhas
+  api/migrations                     10 arquivos    1026 linhas
+  api/tests                          46 arquivos   16138 linhas
+  api/e2e                            10 arquivos    5979 linhas
+  web/src, telas e componentes       65 arquivos    9517 linhas
+  web/src, estilos                    6 arquivos    5227 linhas
+  web/src, testes                    48 arquivos    4205 linhas
+  nucleo, C++ e CUDA                 15 arquivos    2243 linhas
+  nucleo, Python                      9 arquivos    1244 linhas
+  nucleo/tests                        9 arquivos    1013 linhas
+  modelo/gih_modelo                   6 arquivos     832 linhas
+  modelo/tests                        4 arquivos     442 linhas
+  scripts                            19 arquivos    8863 linhas
+  docs/entrega                       42 arquivos   15094 linhas
+
+Análises que a CI exige
+  ok    ruff na API, nos testes e nos roteiros
+  ok    ruff no núcleo
+  ok    ruff no modelo
+  ok    erros nos scripts (ruff, regras F)
+  ok    oxlint na interface, com os avisos reprovando
+
+Indicadores (apontam onde olhar; não são defeitos)
+  funções do produto com 80 linhas ou mais (Python): 13
+  funções do produto com complexidade acima de 10 (Python): 11
+  marcas de pendência no código (TODO, FIXME e parecidas): 0
+  mensagens no console do navegador: 0
+
+Auditorias externas
+  gitleaks 8.30.1 (MIT): segredos em todo o histórico público, com os valores ocultos e sem rede
+  pip-audit 2.10.1 (Apache-2.0): avisos de segurança dos pacotes instalados na imagem da API
+  npm audit 11.12.1 (Artistic-2.0): avisos de segurança da interface e do gerador do PDF
+  vulture 2.16 (MIT): código Python sem uso
+  knip 6.49.0 (ISC): arquivos, dependências e exportações sem uso na interface
+  segredos: 0 em 587 commits do histórico público (controle: 2 segredos falsos achados)
+  Python da imagem da API: 45 pacotes, 3 com aviso
+      pip 24.0: 6
+      setuptools 79.0.1: 2
+      starlette 0.41.3: 7
+  npm, interface: 0 avisos em 149 dependências
+  npm, gerador do PDF: 10 avisos em 223 dependências
+  vulture (80%): 0 no produto e 22 nos testes e roteiros
+  knip: Unused exports (1); src/paginas/Execucoes.jsx: Resultado
+
+Resultado: 5 de 5 análises da CI sem nenhum aviso.

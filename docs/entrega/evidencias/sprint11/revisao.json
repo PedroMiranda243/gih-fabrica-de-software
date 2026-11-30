@@ -1,0 +1,377 @@
+{
+  "gerado_em": "2026-11-29T23:24",
+  "commit": "c45b5b186586b83e0f05ca525a5c221d1b00c123",
+  "tamanho": {
+    "modulos": [
+      {
+        "nome": "api/app",
+        "arquivos": 60,
+        "linhas": 18092
+      },
+      {
+        "nome": "api/migrations",
+        "arquivos": 10,
+        "linhas": 1026
+      },
+      {
+        "nome": "api/tests",
+        "arquivos": 46,
+        "linhas": 16138
+      },
+      {
+        "nome": "api/e2e",
+        "arquivos": 10,
+        "linhas": 5979
+      },
+      {
+        "nome": "web/src, telas e componentes",
+        "arquivos": 65,
+        "linhas": 9517
+      },
+      {
+        "nome": "web/src, estilos",
+        "arquivos": 6,
+        "linhas": 5227
+      },
+      {
+        "nome": "web/src, testes",
+        "arquivos": 48,
+        "linhas": 4205
+      },
+      {
+        "nome": "nucleo, C++ e CUDA",
+        "arquivos": 15,
+        "linhas": 2243
+      },
+      {
+        "nome": "nucleo, Python",
+        "arquivos": 9,
+        "linhas": 1244
+      },
+      {
+        "nome": "nucleo/tests",
+        "arquivos": 9,
+        "linhas": 1013
+      },
+      {
+        "nome": "modelo/gih_modelo",
+        "arquivos": 6,
+        "linhas": 832
+      },
+      {
+        "nome": "modelo/tests",
+        "arquivos": 4,
+        "linhas": 442
+      },
+      {
+        "nome": "scripts",
+        "arquivos": 19,
+        "linhas": 8863
+      },
+      {
+        "nome": "docs/entrega",
+        "arquivos": 42,
+        "linhas": 15094
+      }
+    ],
+    "maiores_arquivos": [
+      {
+        "arquivo": "api/e2e/verificacao.py",
+        "linhas": 2247
+      },
+      {
+        "arquivo": "web/src/estilos/telas.css",
+        "linhas": 2237
+      },
+      {
+        "arquivo": "api/app/esquemas.py",
+        "linhas": 1925
+      },
+      {
+        "arquivo": "scripts/testar_na_tela.py",
+        "linhas": 1869
+      },
+      {
+        "arquivo": "web/src/estilos/componentes.css",
+        "linhas": 1740
+      },
+      {
+        "arquivo": "api/tests/test_assistente.py",
+        "linhas": 1187
+      },
+      {
+        "arquivo": "docs/entrega/secoes/sprint08.js",
+        "linhas": 1126
+      },
+      {
+        "arquivo": "scripts/medir_painel.py",
+        "linhas": 991
+      },
+      {
+        "arquivo": "api/tests/test_campanha.py",
+        "linhas": 988
+      },
+      {
+        "arquivo": "api/tests/test_relatorios.py",
+        "linhas": 974
+      }
+    ],
+    "funcoes_longas": [
+      {
+        "arquivo": "api/app/servico_relatorios.py",
+        "funcao": "consulta_de_risco",
+        "linhas": 108
+      },
+      {
+        "arquivo": "api/app/leitor_relatorio.py",
+        "funcao": "interpretar",
+        "linhas": 107
+      },
+      {
+        "arquivo": "api/app/rotas/painel.py",
+        "funcao": "ranking",
+        "linhas": 102
+      },
+      {
+        "arquivo": "api/app/servico_relatorios.py",
+        "funcao": "desempenho",
+        "linhas": 99
+      },
+      {
+        "arquivo": "api/app/servico_previsao.py",
+        "funcao": "_executar",
+        "linhas": 98
+      },
+      {
+        "arquivo": "api/app/cli.py",
+        "funcao": "configurar_segmentacao",
+        "linhas": 97
+      },
+      {
+        "arquivo": "api/app/rotas/painel.py",
+        "funcao": "_previsao_no_painel",
+        "linhas": 92
+      },
+      {
+        "arquivo": "api/app/rotas/painel.py",
+        "funcao": "mobilidade",
+        "linhas": 89
+      },
+      {
+        "arquivo": "api/app/guarda_numerica.py",
+        "funcao": "_por_extenso",
+        "linhas": 88
+      },
+      {
+        "arquivo": "api/app/documentacao_api.py",
+        "funcao": "documentar",
+        "linhas": 87
+      },
+      {
+        "arquivo": "api/app/servico_relatorios.py",
+        "funcao": "operacoes",
+        "linhas": 84
+      },
+      {
+        "arquivo": "api/app/servico_otimizacao.py",
+        "funcao": "_executar",
+        "linhas": 83
+      },
+      {
+        "arquivo": "modelo/gih_modelo/treino.py",
+        "funcao": "treinar",
+        "linhas": 82
+      }
+    ]
+  },
+  "analises": [
+    {
+      "nome": "ruff na API, nos testes e nos roteiros",
+      "passou": true,
+      "saida": []
+    },
+    {
+      "nome": "ruff no núcleo",
+      "passou": true,
+      "saida": []
+    },
+    {
+      "nome": "ruff no modelo",
+      "passou": true,
+      "saida": []
+    },
+    {
+      "nome": "erros nos scripts (ruff, regras F)",
+      "passou": true,
+      "saida": []
+    },
+    {
+      "nome": "oxlint na interface, com os avisos reprovando",
+      "passou": true,
+      "saida": []
+    }
+  ],
+  "indicadores": {
+    "funcoes_complexas": [
+      {
+        "arquivo": "api/app/documentacao_api.py",
+        "funcao": "documentar",
+        "complexidade": 21
+      },
+      {
+        "arquivo": "api/app/guarda_numerica.py",
+        "funcao": "numeros",
+        "complexidade": 17
+      },
+      {
+        "arquivo": "api/app/guarda_numerica.py",
+        "funcao": "_por_extenso",
+        "complexidade": 15
+      },
+      {
+        "arquivo": "api/app/leitor_relatorio.py",
+        "funcao": "interpretar",
+        "complexidade": 15
+      },
+      {
+        "arquivo": "api/app/guarda_numerica.py",
+        "funcao": "permitidos",
+        "complexidade": 14
+      },
+      {
+        "arquivo": "api/app/assistente/servico.py",
+        "funcao": "_responder",
+        "complexidade": 13
+      },
+      {
+        "arquivo": "api/app/guarda_numerica.py",
+        "funcao": "visitar",
+        "complexidade": 13
+      },
+      {
+        "arquivo": "nucleo/gih_nucleo/exaustivo.py",
+        "funcao": "otimo",
+        "complexidade": 13
+      },
+      {
+        "arquivo": "nucleo/gih_nucleo/viabilidade.py",
+        "funcao": "_diagnosticar",
+        "complexidade": 13
+      },
+      {
+        "arquivo": "api/app/servico_benchmark.py",
+        "funcao": "_medir",
+        "complexidade": 11
+      },
+      {
+        "arquivo": "nucleo/gih_nucleo/guloso.py",
+        "funcao": "completar",
+        "complexidade": 11
+      }
+    ],
+    "marcas_de_pendencia": [],
+    "mensagens_no_console_do_navegador": []
+  },
+  "auditorias": {
+    "ferramentas": [
+      {
+        "nome": "gitleaks",
+        "versao": "8.30.1",
+        "licenca": "MIT",
+        "uso": "segredos em todo o histórico público, com os valores ocultos e sem rede"
+      },
+      {
+        "nome": "pip-audit",
+        "versao": "2.10.1",
+        "licenca": "Apache-2.0",
+        "uso": "avisos de segurança dos pacotes instalados na imagem da API"
+      },
+      {
+        "nome": "npm audit",
+        "versao": "11.12.1",
+        "licenca": "Artistic-2.0",
+        "uso": "avisos de segurança da interface e do gerador do PDF"
+      },
+      {
+        "nome": "vulture",
+        "versao": "2.16",
+        "licenca": "MIT",
+        "uso": "código Python sem uso"
+      },
+      {
+        "nome": "knip",
+        "versao": "6.49.0",
+        "licenca": "ISC",
+        "uso": "arquivos, dependências e exportações sem uso na interface"
+      }
+    ],
+    "segredos": {
+      "commits": 587,
+      "achados": 0,
+      "controle": 2
+    },
+    "python": {
+      "pacotes": 45,
+      "fora_da_base": [
+        "gih-modelo",
+        "gih-nucleo"
+      ],
+      "com_aviso": [
+        {
+          "pacote": "pip",
+          "versao": "24.0",
+          "avisos": [
+            "CVE-2025-8869",
+            "CVE-2026-13346",
+            "CVE-2026-1703",
+            "CVE-2026-3219",
+            "CVE-2026-6357",
+            "CVE-2026-8643"
+          ]
+        },
+        {
+          "pacote": "setuptools",
+          "versao": "79.0.1",
+          "avisos": [
+            "CVE-2026-59890",
+            "GHSA-xmj3-9gf7-h52w"
+          ]
+        },
+        {
+          "pacote": "starlette",
+          "versao": "0.41.3",
+          "avisos": [
+            "CVE-2025-54121",
+            "CVE-2025-62727",
+            "CVE-2026-48710",
+            "CVE-2026-48817",
+            "CVE-2026-48818",
+            "CVE-2026-54282",
+            "CVE-2026-54283"
+          ]
+        }
+      ]
+    },
+    "npm_interface": {
+      "dependencias": 149,
+      "avisos": 0,
+      "por_gravidade": {}
+    },
+    "npm_gerador": {
+      "dependencias": 223,
+      "avisos": 10,
+      "por_gravidade": {
+        "low": 6,
+        "high": 4
+      }
+    },
+    "sem_uso": {
+      "vulture_no_produto": 0,
+      "vulture_fora_do_produto": 22,
+      "knip": [
+        "Unused exports (1)",
+        "src/paginas/Execucoes.jsx: Resultado"
+      ]
+    }
+  }
+}

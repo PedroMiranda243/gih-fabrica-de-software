@@ -1,0 +1,295 @@
+{
+  "gerado_em": "2026-11-29T23:23",
+  "endereco": "https://github.com/PedroMiranda243/gih-fabrica-de-software",
+  "descricao": "Growth Intelligence Hub (GIH) — plataforma de inteligência de crescimento para redes de parceiros de delivery: BI, segmentação determinística, previsão com modelo próprio e otimização de campanhas acelerada em GPU. Projeto integrador de Fábrica de Software e Tópicos Avançados — UNINASSAU 2026.2.",
+  "visibilidade": "public",
+  "ramo_principal": "main",
+  "ponta": "78e3ded56224bb23c173be0b700e7fc2922f8767",
+  "topicos": [
+    "business-intelligence",
+    "cuda",
+    "docker",
+    "fastapi",
+    "machine-learning",
+    "ollama",
+    "openmp",
+    "optimization",
+    "postgresql",
+    "python",
+    "pytorch",
+    "react",
+    "software-engineering",
+    "vite"
+  ],
+  "apaga_o_ramo_ao_mesclar": true,
+  "protecao": {
+    "exige_pull_request": true,
+    "aprovacoes_pedidas": 1,
+    "exige_dono_da_pasta": false,
+    "testes_exigidos": [],
+    "vale_para_administradores": false,
+    "permite_reescrever_o_historico": false,
+    "permite_apagar": false
+  },
+  "ci_da_ponta": [
+    {
+      "nome": "CI",
+      "resultado": "success"
+    }
+  ],
+  "arquivos": {
+    "README.md": true,
+    "CONTRIBUTING.md": true,
+    "SECURITY.md": true,
+    "LICENSE": true,
+    "CLAUDE.md": true,
+    ".gitignore": true,
+    ".gitattributes": true,
+    ".env.example": true,
+    ".github/CODEOWNERS": true,
+    ".github/pull_request_template.md": true,
+    ".github/workflows/ci.yml": true
+  },
+  "ramos": [
+    "main"
+  ],
+  "pull_requests": {
+    "mesclados": 132,
+    "com_revisao_pedida": 125,
+    "com_aprovacao_de_colega": 0
+  },
+  "marcos": [
+    {
+      "titulo": "Sprint 1 · Planejamento e descoberta",
+      "situacao": "fechado",
+      "prazo": "2026-09-05",
+      "issues_abertas": 0,
+      "issues_fechadas": 6
+    },
+    {
+      "titulo": "Sprint 2 · Modelagem e fundação",
+      "situacao": "fechado",
+      "prazo": "2026-09-18",
+      "issues_abertas": 0,
+      "issues_fechadas": 5
+    },
+    {
+      "titulo": "Sprint 3 · Dados, protótipo e spike de GPU",
+      "situacao": "fechado",
+      "prazo": "2026-09-25",
+      "issues_abertas": 0,
+      "issues_fechadas": 7
+    },
+    {
+      "titulo": "Sprint 4 · Autenticação e usuários",
+      "situacao": "fechado",
+      "prazo": "2026-10-02",
+      "issues_abertas": 0,
+      "issues_fechadas": 8
+    },
+    {
+      "titulo": "Sprint 5 · Autorização e ingestão por texto",
+      "situacao": "fechado",
+      "prazo": "2026-10-09",
+      "issues_abertas": 0,
+      "issues_fechadas": 5
+    },
+    {
+      "titulo": "Sprint 6 · Ingestão completa e painel",
+      "situacao": "fechado",
+      "prazo": "2026-10-16",
+      "issues_abertas": 0,
+      "issues_fechadas": 9
+    },
+    {
+      "titulo": "Sprint 06 acadêmica · Aprimoramento do sistema",
+      "situacao": "fechado",
+      "prazo": "2026-10-17",
+      "issues_abertas": 0,
+      "issues_fechadas": 7
+    },
+    {
+      "titulo": "Sprint 7 · Segmentação e mobilidade do Top N",
+      "situacao": "fechado",
+      "prazo": "2026-10-23",
+      "issues_abertas": 0,
+      "issues_fechadas": 7
+    },
+    {
+      "titulo": "Sprint 07 acadêmica · Sistema quase completo",
+      "situacao": "fechado",
+      "prazo": "2026-10-24",
+      "issues_abertas": 0,
+      "issues_fechadas": 12
+    },
+    {
+      "titulo": "Sprint 8 · Modelo preditivo",
+      "situacao": "fechado",
+      "prazo": "2026-10-30",
+      "issues_abertas": 0,
+      "issues_fechadas": 8
+    },
+    {
+      "titulo": "Sprint 08 acadêmica · Funcionalidades concluídas",
+      "situacao": "fechado",
+      "prazo": "2026-10-30",
+      "issues_abertas": 0,
+      "issues_fechadas": 14
+    },
+    {
+      "titulo": "Sprint 9 · Otimizador: formalização e baseline",
+      "situacao": "fechado",
+      "prazo": "2026-11-06",
+      "issues_abertas": 0,
+      "issues_fechadas": 5
+    },
+    {
+      "titulo": "Sprint 09 acadêmica · Testes e correções",
+      "situacao": "fechado",
+      "prazo": "2026-11-07",
+      "issues_abertas": 0,
+      "issues_fechadas": 19
+    },
+    {
+      "titulo": "Sprint 10 · Otimizador integrado e CPU paralela",
+      "situacao": "fechado",
+      "prazo": "2026-11-13",
+      "issues_abertas": 0,
+      "issues_fechadas": 7
+    },
+    {
+      "titulo": "Sprint 10 acadêmica · Release Candidate",
+      "situacao": "fechado",
+      "prazo": "2026-11-14",
+      "issues_abertas": 0,
+      "issues_fechadas": 22
+    },
+    {
+      "titulo": "Sprint 11 · GPU e benchmark",
+      "situacao": "fechado",
+      "prazo": "2026-11-20",
+      "issues_abertas": 0,
+      "issues_fechadas": 6
+    },
+    {
+      "titulo": "Sprint 12 · Central de comunicação",
+      "situacao": "fechado",
+      "prazo": "2026-11-27",
+      "issues_abertas": 0,
+      "issues_fechadas": 7
+    },
+    {
+      "titulo": "Sprint 11 acadêmica · Documentação e organização",
+      "situacao": "aberto",
+      "prazo": "2026-11-28",
+      "issues_abertas": 6,
+      "issues_fechadas": 23
+    },
+    {
+      "titulo": "Sprint 13 · Assistente e fechamento",
+      "situacao": "aberto",
+      "prazo": "2026-12-04",
+      "issues_abertas": 9,
+      "issues_fechadas": 6
+    }
+  ],
+  "issues": {
+    "fechadas": 200,
+    "abertas": [
+      {
+        "numero": 164,
+        "titulo": "H72 · Subir o sistema só com o README",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 166,
+        "titulo": "H74 · Vídeo horizontal de apresentação",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 167,
+        "titulo": "H75 · Vídeo vertical de divulgação",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 301,
+        "titulo": "H111 · O Manual do Usuário, com as telas e o passo a passo",
+        "marco": "Sprint 11 acadêmica · Documentação e organização"
+      },
+      {
+        "numero": 302,
+        "titulo": "H112 · O Manual Técnico, da instalação à manutenção",
+        "marco": "Sprint 11 acadêmica · Documentação e organização"
+      },
+      {
+        "numero": 303,
+        "titulo": "H113 · A documentação final, coerente com o sistema",
+        "marco": "Sprint 11 acadêmica · Documentação e organização"
+      },
+      {
+        "numero": 304,
+        "titulo": "H114 · A revisão completa do código e as correções",
+        "marco": "Sprint 11 acadêmica · Documentação e organização"
+      },
+      {
+        "numero": 305,
+        "titulo": "H115 · O repositório e o GitHub organizados",
+        "marco": "Sprint 11 acadêmica · Documentação e organização"
+      },
+      {
+        "numero": 306,
+        "titulo": "Entrega da Sprint 11 · Documentação e organização",
+        "marco": "Sprint 11 acadêmica · Documentação e organização"
+      },
+      {
+        "numero": 307,
+        "titulo": "Parceiros com nomes que só diferem em maiúsculas, acentos ou espaços",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 308,
+        "titulo": "Errar a senha atual ao trocar a senha não tem limite nem registro",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 309,
+        "titulo": "O corpo da requisição é lido antes de conferir a sessão",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 332,
+        "titulo": "Mostrar as primeiras linhas recebidas quando o formato do relatório não é reconhecido (UC03, A4)",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 333,
+        "titulo": "Registrar as consultas que passam do limite do RNF03 (UC05, E1)",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      },
+      {
+        "numero": 343,
+        "titulo": "Atualizar o FastAPI e o Starlette, sem mudar a hora da gravação no banco",
+        "marco": "Sprint 13 · Assistente e fechamento"
+      }
+    ]
+  },
+  "tags": [
+    "v1.0.0-rc.2",
+    "v1.0.0-rc.1",
+    "interface-v1"
+  ],
+  "releases": [
+    {
+      "tag": "v1.0.0-rc.2",
+      "nome": "Growth Intelligence Hub 1.0.0-rc.2",
+      "pre_lancamento": true,
+      "publicado_em": "2026-11-29"
+    },
+    {
+      "tag": "v1.0.0-rc.1",
+      "nome": "Growth Intelligence Hub 1.0.0-rc.1",
+      "pre_lancamento": true,
+      "publicado_em": "2026-11-27"
+    }
+  ]
+}
