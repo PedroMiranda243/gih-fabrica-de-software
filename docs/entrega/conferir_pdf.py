@@ -177,13 +177,15 @@ def mesma_figura(a: pdfium.PdfObject, b: pdfium.PdfObject) -> bool:
     """Se a figura é a mesma, ainda que com outra resolução.
 
     O Word guarda cada imagem uma vez só, no maior tamanho em que ela aparece. Quando
-    uma parte nova usa maior uma figura antiga, a antiga também ganha resolução.
+    uma parte nova usa maior uma figura antiga, a antiga também pode ganhar resolução.
+
+    As duas são postas no mesmo tamanho, como na página: o lugar que elas ocupam é
+    conferido à parte. Não vale comparar a proporção dos pontos, porque o Word arredonda a
+    altura. Num diagrama baixo, só isso já a muda em 0,5%.
     """
     x, y = (o.get_bitmap(render=False).to_pil().convert("RGB") for o in (a, b))
     if x.size == y.size:
         return x.tobytes() == y.tobytes()
-    if abs(x.width * y.height - y.width * x.height) > max(x.width * y.height, 1) * 0.005:
-        return False  # outra proporção
     menor = min(x.size, y.size)
     x, y = (i.resize(menor, Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)) for i in (x, y))
     return max(v for _, v in ImageChops.difference(x, y).getextrema()) <= TOLERANCIA
