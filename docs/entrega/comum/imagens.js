@@ -77,4 +77,4 @@ function figura(arquivo, { legenda: texto, alternativo, largura = 600, altura = 
   ];
 }
 
-module.exports = { dimensoes, medir, figura };
+module.exports = { dimensoes, medir, figura, LARGURA_MAXIMA, ALTURA_MAXIMA };

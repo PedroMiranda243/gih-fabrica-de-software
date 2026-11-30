@@ -136,8 +136,9 @@ async function main() {
       prefixo: manual.prefixo,
       referencia: `v${copia.versao}`,
       titulos,
-      // O primeiro capítulo começa depois do sumário, numa página nova.
-      novaPagina: (texto) => texto === manual.capitulos[0],
+      // O primeiro capítulo começa depois do sumário, numa página nova. O glossário também:
+      // sem isso, as últimas linhas dele ficavam sozinhas na última página.
+      novaPagina: (texto) => texto === manual.capitulos[0] || texto === 'Glossário',
     });
     const children = [...capa(manual, copia.versao), ...sumario(titulos), ...corpo];
     const saida = path.join(ENTREGAS, `GRUPO-${GRUPO}-GIH-${DOCUMENTOS[manual.chave].nome}.docx`);

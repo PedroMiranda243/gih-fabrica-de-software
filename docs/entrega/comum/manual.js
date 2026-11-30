@@ -14,9 +14,14 @@
 const fs = require('fs');
 const path = require('path');
 const { parte, ancorasDe } = require('./markdown');
-const { figura } = require('./imagens');
+const { figura, LARGURA_MAXIMA, ALTURA_MAXIMA } = require('./imagens');
 
 const REPOSITORIO = 'https://github.com/PedroMiranda243/gih-fabrica-de-software';
+
+// As letras de um diagrama encolhem com ele. Por isso, o diagrama usa toda a largura e pode
+// ocupar a página inteira. As telas continuam menores, para caberem duas por página.
+const TAMANHO_DO_DIAGRAMA = { largura: LARGURA_MAXIMA, altura: ALTURA_MAXIMA };
+const ehDiagrama = (href) => /(^|\/)diagramas\//.test(href);
 
 function ler(arquivo) {
   return fs.readFileSync(arquivo, 'utf8').replace(/\r\n/g, '\n');
@@ -89,7 +94,10 @@ function montarManual({
     estrito: true,
     numeracao: { base, de: nivel, ate: nivel + 1 },
     links: { prefixo, resolver: destinos(nome, referencia, ancorasDosOutros) },
-    imagens: ({ href, alternativo, legenda }) => figura(path.join(pasta, decodeURI(href)), { alternativo, legenda }),
+    imagens: ({ href, alternativo, legenda }) => figura(
+      path.join(pasta, decodeURI(href)),
+      { alternativo, legenda, ...(ehDiagrama(href) ? TAMANHO_DO_DIAGRAMA : {}) },
+    ),
     novaPagina: novaPagina && ((n, texto) => n === nivel && novaPagina(texto)),
   });
 }
