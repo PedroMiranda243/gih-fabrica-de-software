@@ -1,7 +1,7 @@
 # 07 — Arquitetura
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 2.6 — 28/11/2026, os adendos das ADRs 002, 009, 011, 013, 014 e 015, com o que mudou depois de cada decisão, e a entrada do fluxo entre os módulos (2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura; 2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
+**Versão:** 2.7 — 30/11/2026, a medição da mutação na ADR-011 e o aviso da GPU que se perdeu na ADR-012 (2.6 — 28/11/2026, os adendos das ADRs 002, 009, 011, 013, 014 e 015, com o que mudou depois de cada decisão, e a entrada do fluxo entre os módulos; 2.5 — 28/11/2026, o adendo da ADR-009: o número da importação é conferido inteiro, e os limites do banco valem na leitura; 2.4 — 26/10/2026, a versão do Node e as operações da API contadas, com a regra do milhar, da #293, acrescentada em 25/11; 2.3 — 22/10/2026, a interface refeita, na ADR-015; 2.2 — 04/10/2026, o acesso remoto por rede privada, na ADR-014; 2.1 — 30/09/2026, o dado entre os módulos; 2.0 — 28/09/2026, o sistema construído; 1.0 — 03/09/2026, a arquitetura preliminar da Sprint 1)
 
 > **O sistema como está, e as decisões que o trouxeram até aqui.** Este documento começou como a arquitetura
 > preliminar da Sprint 1. Cada decisão tomada na construção entrou como uma ADR, na seção 5, com a data e o
@@ -737,6 +737,17 @@ independentes. Faltava decidir três coisas antes da primeira linha (H48, H49):
 **Adendo (28/11/2026):** as versões em C++ chegaram em 26/09 (ADR-012). O automático escolhe a GPU ou o CPU
 paralelo, e o Python fica como comparação. O limite de tempo, de 120 s, continua valendo para todas (UC08-E2).
 
+**Adendo (30/11/2026, #350) — a taxa de mutação, medida de novo.** A decisão diz que os números da mutação estão
+na medição do otimizador, mas eles nunca estiveram lá: só o texto do #125 resume aquele teste. O
+`scripts/medir_mutacao.py` refaz a comparação, e o resultado está em
+[`docs/medicoes/mutacao.md`](medicoes/mutacao.md):
+
+- **A escolha se confirma contra duas e quatro.** Em 120 buscas, uma mutação deu mais ganho em 69, o mesmo em 51 e
+  nunca menos, tanto contra duas quanto contra quatro.
+- **Contra quase nenhuma, a vantagem é menor:** mais ganho em 49, o mesmo em 48 e menos em 23. Boa parte da melhora
+  vem do cruzamento.
+- A mutação por troca não foi medida de novo, porque o código dela não ficou no repositório.
+
 **Adendo (26/09/2026, H53b) — o que o OpenMP paraleliza:**
 
 - **As partidas avançam juntas, uma geração por vez**, e os filhos de todas elas formam um único laço
@@ -882,6 +893,10 @@ spike da issue #123 mediu se o mesmo código compila em Linux e roda **dentro da
   na GPU, da chamada à resposta, leva **248 ms**, contra a meta de 5 s. O Python leva 26,3 s, **106x** mais,
   e dá o mesmo plano: 0,0% de diferença no uplift, contra os 2% permitidos. Números em
   [`docs/medicoes/nucleo.md`](medicoes/nucleo.md).
+
+**Adendo (30/11/2026, #351):** a interface da H103 não trouxe o aviso do modo GPU que o adendo H54c cita. A tela
+Campanha diz só a preferência do automático: a GPU, se houver, e senão o CPU paralelo. A tela Benchmark continua
+explicando quando a GPU não ganha.
 
 **Adendo (27/09/2026, H57) — o benchmark na tela:**
 

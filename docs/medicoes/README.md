@@ -10,6 +10,7 @@ aparece na frente da banca.
 | [`painel-10000.md`](painel-10000.md) | O mesmo no teto de carga do RNF04 | H40 |
 | [`modelo.md`](modelo.md) | O modelo preditivo contra as referências, em várias redes e sementes | H42, H43, H46 |
 | [`otimizador.md`](otimizador.md) | O otimizador serial contra o guloso e contra um teto do ótimo; o tempo do baseline | H48, H49 (RNF02) |
+| [`mutacao.md`](mutacao.md) | O ganho do plano com quase nenhuma, uma, duas e quatro mutações por filho | H49 |
 | [`nucleo.md`](nucleo.md) | O núcleo no contêiner: o OpenMP e a GPU contra o C++ serial, a transferência e o kernel de avaliação | H53b a H54c (RNF01, RNF02) |
 | [`acessibilidade.md`](acessibilidade.md) | As telas a 768 e a 1440 px, o axe no navegador nos dois temas e o contraste dos tokens | H76 (RNF21, RNF22) |
 | [`assistente.md`](assistente.md) | O assistente contra o modelo de verdade: a leitura das perguntas, os números inventados e a abstenção | H65 a H68 (RF41 a RF43) |
@@ -26,11 +27,13 @@ api/.venv/Scripts/python scripts/medir_telas.py
 api/.venv/Scripts/python scripts/revisar_regras.py
 ```
 
-O núcleo é medido no contêiner, que é onde ele roda (ADR-012):
+O núcleo é medido no contêiner, que é onde ele roda (ADR-012). A medição da mutação usa a mesma imagem, mas
+não precisa de GPU:
 
 ```bash
 docker build -t gih-nucleo nucleo
 docker run --rm --gpus all -v "$PWD:/repo" -w /repo gih-nucleo python scripts/medir_nucleo.py
+docker run --rm -v "$PWD:/repo" -w /repo gih-nucleo python scripts/medir_mutacao.py
 ```
 
 Os quatro primeiros scripts criam o banco `gih_medicao` na mesma instância do Postgres e geram a massa lá.
