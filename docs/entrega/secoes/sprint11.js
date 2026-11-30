@@ -365,8 +365,17 @@ function organizacaoDoGithub(c, d) {
 
   c.push(h2('5.2 O que foi organizado'));
   if (apagados) {
+    const doTipo = (tipo) => apagados.apagados.filter((x) => x.tipo === tipo);
+    const total = apagados.apagados.length;
+    const incorporados = doTipo('incorporado').length;
+    const equivalentes = doTipo('equivalente').length;
+    const substituidos = doTipo('substituido');
+    if (incorporados + equivalentes + substituidos.length !== total) throw new Error('ramos-apagados.json tem um ramo sem tipo conhecido.');
     c.push(bullet(
-      `Ramos: ${apagados.apagados.length} ramos já incorporados foram apagados. Antes, o nome e o commit de cada um foram salvos, e todos podem ser recriados. `
+      `Ramos: ${total} foram apagados. Antes, o nome e o commit de cada um foram salvos. `
+      + `${incorporados} já estavam na main, e em outros ${equivalentes} cada commit tem um igual nela. `
+      + `${substituidos.map((x) => `O ${x.ramo} tinha ${x.motivo}. `).join('')}`
+      + 'Os commits que não estão na main foram guardados fora do repositório, e a restauração foi testada. '
       + `Agora o repositório tem ${r.ramos.length} ${r.ramos.length === 1 ? 'ramo' : 'ramos'}: ${r.ramos.join(', ')}.`,
     ));
   }
