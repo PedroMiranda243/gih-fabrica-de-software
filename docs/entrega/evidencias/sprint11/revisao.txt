@@ -1,5 +1,5 @@
 Revisão do código: os números — gerado por scripts/revisar_codigo.py
-Commit c45b5b1; gerado em 2026-11-29 23:24
+Commit dbc99fc; gerado em 2026-11-29 23:27
 
 Tamanho
   api/app                            60 arquivos   18092 linhas
@@ -15,7 +15,7 @@ Tamanho
   modelo/gih_modelo                   6 arquivos     832 linhas
   modelo/tests                        4 arquivos     442 linhas
   scripts                            19 arquivos    8863 linhas
-  docs/entrega                       42 arquivos   15094 linhas
+  docs/entrega                       42 arquivos   15145 linhas
 
 Análises que a CI exige
   ok    ruff na API, nos testes e nos roteiros
