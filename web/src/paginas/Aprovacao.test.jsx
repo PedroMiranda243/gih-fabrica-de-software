@@ -30,11 +30,15 @@ describe("a fila de aprovação", () => {
     });
 
     await screen.findByRole("heading", { name: /Quintal Verde 2/ });
+    const total = FILA().total;
+    expect(screen.getByText(`${total} mensagens esperando a decisão`)).toBeInTheDocument();
     await usuario.click(within(cartaoDe("Quintal Verde 2")).getByRole("button", { name: "Aprovar" }));
 
     expect(chamadas()).toContain(`POST /api/mensagens/${PRIMEIRA().id}/aprovacao`);
     expect((await screen.findAllByText("Mensagem para Quintal Verde 2 aprovada.")).length).toBeGreaterThan(0);
     await waitFor(() => expect(screen.queryByRole("heading", { name: /Quintal Verde 2/ })).not.toBeInTheDocument());
+    // A lista não é carregada de novo, para não perder o foco: o total acompanha o que saiu (#357).
+    expect(screen.getByText(`${total - 1} mensagens esperando a decisão`)).toBeInTheDocument();
   });
 
   it("edita o texto, que continua na fila esperando a decisão (RF38)", async () => {

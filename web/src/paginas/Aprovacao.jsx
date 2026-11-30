@@ -97,6 +97,8 @@ export default function Aprovacao() {
   }
 
   const d = lista.dados;
+  // O total é o da última lista da API: desconta o que saiu da fila desde então (#357).
+  const total = d ? d.total - (d.itens.length - itens.length) : 0;
   const filtrado = Boolean(filtros.segmento || filtros.de || filtros.ate || filtros.lote);
   const csv = comConsulta("/api/mensagens/exportacao.csv", { segmento: filtros.segmento, de: filtros.de, ate: filtros.ate });
   const pendentes = estado === "PENDENTE";
@@ -169,7 +171,7 @@ export default function Aprovacao() {
             <h2 id="t-fila" className="bloco__titulo">
               {pendentes ? "Fila de aprovação" : estado === "APROVADA" ? "Aprovadas — prontas para envio" : "Rejeitadas"}
             </h2>
-            {d && <p className="bloco__sub">{plural(d.total, "mensagem", "mensagens")}{pendentes ? " esperando a decisão" : estado === "APROVADA" ? " · o sistema não envia: quem envia usa o contato do parceiro" : ""}</p>}
+            {d && <p className="bloco__sub">{plural(total, "mensagem", "mensagens")}{pendentes ? " esperando a decisão" : estado === "APROVADA" ? " · o sistema não envia: quem envia usa o contato do parceiro" : ""}</p>}
           </div>
           {decide && pendentes && itens.length > 0 && (
             <div className="selecao-lote">
