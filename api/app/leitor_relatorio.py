@@ -22,7 +22,7 @@ import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from app.texto import normalizar
+from app.texto import chave_do_nome, normalizar
 
 # Sinônimos aceitos por coluna, já normalizados (minúsculo, sem acento).
 COLUNAS = {
@@ -54,6 +54,8 @@ class LinhaLida:
     nome: str
     faturamento: Decimal
     pedidos: int
+    # A linha como chegou, já cortada: quem confere contra a base pode precisar recusá-la.
+    conteudo: str = ""
 
 
 @dataclass
@@ -302,14 +304,16 @@ def interpretar(texto: str) -> Leitura:
         # violaria a unicidade (parceiro, período) e perderia uma delas em
         # silêncio. Recusar a segunda e dizer qual é a primeira deixa o usuário
         # resolver — pode ser duplicata, pode ser nome repetido por engano.
-        chave = normalizar(nome)
+        chave = chave_do_nome(nome)
         if chave in vistos:
             motivo = f"Parceiro repetido — já aparece na linha {vistos[chave]}."
             rejeitar(numero, bruta, motivo)
             continue
         vistos[chave] = numero
 
-        leitura.reconhecidos.append(LinhaLida(numero, nome, faturamento, pedidos))
+        leitura.reconhecidos.append(
+            LinhaLida(numero, nome, faturamento, pedidos, _mostrar(bruta))
+        )
 
     if not leitura.reconhecidos and not leitura.rejeitados:
         raise FormatoNaoReconhecido(

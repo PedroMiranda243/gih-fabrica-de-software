@@ -31,6 +31,19 @@ def normalizar(texto: str) -> str:
     return "".join(c for c in sem_acento if not unicodedata.combining(c)).strip().casefold()
 
 
+def chave_do_nome(nome: str) -> str:
+    """O que faz dois nomes de parceiro serem o mesmo (RN12, #307).
+
+    É a `normalizar` com os espaços repetidos juntos. A `normalizar` não muda: ela
+    alimenta a coluna `nome_normalizado`, e as linhas já gravadas ficariam com outra
+    convenção. O assistente e a guarda numérica também a usam.
+
+    A leitura do relatório, a prévia, a gravação e o cadastro usam **esta** função. Se um
+    deles comparasse de outro jeito, a prévia mostraria uma coisa e a gravação faria outra.
+    """
+    return " ".join(normalizar(nome).split())
+
+
 def para_busca(termo: str) -> str:
     """Termo digitado vira padrão de comparação seguro (RF24).
 
