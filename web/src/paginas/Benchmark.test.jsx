@@ -28,6 +28,29 @@ describe("o benchmark (RF33)", () => {
     expect(tabela).toHaveTextContent("5,5x");
   });
 
+  it("com uma ação e uma repetição, os textos ficam no singular (#358)", async () => {
+    const umaSo = (b) => ({
+      ...b,
+      parametros: { ...b.parametros, acoes: 1, repeticoes: 1 },
+      escalabilidade: b.escalabilidade && { ...b.escalabilidade, acoes: 1 },
+    });
+    const estado = amostra("GET_api_benchmark");
+    const historico = amostra("GET_api_benchmarks");
+    abrir("/benchmark", {
+      rotas: ROTAS({
+        "GET /api/benchmark": { corpo: { ...estado, ultima: umaSo(estado.ultima) } },
+        "GET /api/benchmarks": { corpo: { ...historico, itens: historico.itens.map(umaSo) } },
+        "GET /api/benchmarks/:id": { corpo: umaSo(amostra("GET_api_benchmarks_execucao_id")) },
+      }),
+    });
+
+    const resultado = (await screen.findByRole("heading", { name: "Resultado" })).closest("section");
+    expect(resultado).toHaveTextContent("1 ação · 1 repetição · medido em");
+    expect(resultado).toHaveTextContent("com 1 ação, nos tamanhos já medidos");
+    expect((await screen.findAllByText(/parceiros · 1 ação · 1 repetição$/)).length).toBeGreaterThan(0);
+    expect(document.body).not.toHaveTextContent(/\b1 (ações|repetições)/);
+  });
+
   it("cada modo diz o que tem nesta máquina, e o que falta diz por quê", async () => {
     const estado = amostra("GET_api_benchmark");
     estado.colunas = estado.colunas.map((c) => (c.coluna === "GPU" ? { ...c, disponivel: false, motivo: "Nenhuma placa compatível." } : c));

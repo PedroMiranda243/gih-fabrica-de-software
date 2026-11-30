@@ -41,6 +41,13 @@ describe("a fila de aprovação", () => {
     expect(screen.getByText(`${total - 1} mensagens esperando a decisão`)).toBeInTheDocument();
   });
 
+  it("com uma mensagem só na página, a seleção fica no singular (#358)", async () => {
+    abrir("/aprovacao", { rotas: { "GET /api/mensagens": { corpo: { ...FILA(), itens: [PRIMEIRA()], total: 1 } } } });
+
+    expect(await screen.findByRole("checkbox", { name: "Selecionar a mensagem desta página" })).toBeInTheDocument();
+    expect(screen.getByText("1 mensagem esperando a decisão")).toBeInTheDocument();
+  });
+
   it("edita o texto, que continua na fila esperando a decisão (RF38)", async () => {
     const usuario = userEvent.setup();
     const { corpoDe } = abrir("/aprovacao", {

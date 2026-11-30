@@ -17,7 +17,7 @@ import { CaixaDeTabela } from "../componentes/Lista";
 import { useTitulo } from "../componentes/Titulo";
 import GraficoEscalabilidade, { Marcador } from "../graficos/GraficoEscalabilidade";
 import VerNumeros from "../graficos/VerNumeros";
-import { comoDataHora, comoDinheiro, comoFracao, comoInteiro, comoTempo, comoVezes, ORDEM_COLUNAS, ROTULO_COLUNA } from "../formato";
+import { comoDataHora, comoDinheiro, comoFracao, comoInteiro, comoTempo, comoVezes, ORDEM_COLUNAS, plural, ROTULO_COLUNA } from "../formato";
 
 const DESCRICAO = {
   PYTHON: "O baseline: o mesmo genético, em Python puro.",
@@ -143,7 +143,7 @@ export default function Benchmark() {
                   <tr key={b.id} className={String(b.id) === anterior ? "linha--marcada" : undefined}>
                     <th scope="row">{comoDataHora(b.iniciada_em)}</th>
                     <td>
-                      {comoInteiro(b.parametros.parceiros)} parceiros · {comoInteiro(b.parametros.acoes)} ações · {comoInteiro(b.parametros.repeticoes)} repetições
+                      {comoInteiro(b.parametros.parceiros)} parceiros · {plural(b.parametros.acoes, "ação", "ações")} · {plural(b.parametros.repeticoes, "repetição", "repetições")}
                     </td>
                     {ORDEM_COLUNAS.map((c) => {
                       const col = b.colunas.find((x) => x.coluna === c);
@@ -277,7 +277,7 @@ function Resultado({ b }) {
           Resultado
         </h2>
         <p className="bloco__sub">
-          {comoInteiro(b.parametros.parceiros)} parceiros · {comoInteiro(b.parametros.acoes)} ações · {comoInteiro(b.parametros.repeticoes)} repetições · medido em {comoDataHora(b.iniciada_em)}
+          {comoInteiro(b.parametros.parceiros)} parceiros · {plural(b.parametros.acoes, "ação", "ações")} · {plural(b.parametros.repeticoes, "repetição", "repetições")} · medido em {comoDataHora(b.iniciada_em)}
           {b.autor ? ` por ${b.autor}` : ""}
         </p>
       </div>
@@ -350,7 +350,7 @@ function Resultado({ b }) {
         <div className="explicacao">
           <h3 className="bloco__subtitulo">Onde mediu</h3>
           <ul className="ambiente">
-            {b.ambiente.threads && <li>OpenMP com {comoInteiro(b.ambiente.threads)} threads, uma por núcleo físico</li>}
+            {b.ambiente.threads && <li>OpenMP com {plural(b.ambiente.threads, "thread", "threads")}, uma por núcleo físico</li>}
             {b.ambiente.gpu && <li>Placa: {b.ambiente.gpu}</li>}
             {b.ambiente.compilador && <li>Compilador: {b.ambiente.compilador}</li>}
           </ul>
@@ -360,7 +360,7 @@ function Resultado({ b }) {
       {b.escalabilidade?.series?.length > 0 && (
         <>
           <h3 className="bloco__subtitulo">Escalabilidade</h3>
-          <p className="bloco__sub">O tempo de cada modo pelo número de parceiros, com {comoInteiro(b.escalabilidade.acoes)} ações, nos tamanhos já medidos.</p>
+          <p className="bloco__sub">O tempo de cada modo pelo número de parceiros, com {plural(b.escalabilidade.acoes, "ação", "ações")}, nos tamanhos já medidos.</p>
           <VerNumeros
             legenda="Escalabilidade: tempo médio de cada modo por número de parceiros"
             colunas={[{ rotulo: "Parceiros" }, ...ORDEM_COLUNAS.map((c) => ({ rotulo: ROTULO_COLUNA[c] }))]}

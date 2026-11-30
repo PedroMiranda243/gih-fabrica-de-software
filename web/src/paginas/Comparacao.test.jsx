@@ -36,6 +36,19 @@ describe("a comparação de dois planos (RF35)", () => {
     expect(screen.getByRole("button", { name: "Esconder os que ficaram iguais" })).toHaveAttribute("aria-expanded", "true");
   });
 
+  it("com um parceiro só, os textos ficam no singular (#358)", async () => {
+    const usuario = userEvent.setup();
+    const corpo = amostra("GET_api_otimizacoes_comparacao");
+    const igual = corpo.itens.find((i) => i.situacao === "IGUAL");
+    corpo.itens = [...corpo.itens.filter((i) => i.situacao !== "IGUAL"), igual];
+    corpo.resumo = { mudaram: 1, so_a: 12, so_b: 10, iguais: 1 };
+    abrir("/execucoes/comparar?a=4&b=3", { rotas: { "GET /api/otimizacoes/comparacao": { corpo } } });
+
+    expect(await screen.findByText("1 mudou de ação · 12 só no A · 10 só no B · 1 igual")).toBeInTheDocument();
+    await usuario.click(screen.getByRole("button", { name: "Mostrar também o que ficou igual" }));
+    expect(screen.getByRole("button", { name: "Esconder o que ficou igual" })).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("sem os dois planos no endereço, não chama a API e diz o que fazer", async () => {
     const { chamadas } = abrir("/execucoes/comparar?a=4", { rotas: ROTAS() });
 

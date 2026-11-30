@@ -176,7 +176,7 @@ export default function Aprovacao() {
           {decide && pendentes && itens.length > 0 && (
             <div className="selecao-lote">
               <label className="caixa-de-selecao">
-                <input type="checkbox" checked={todasMarcadas} onChange={(e) => setSelecionadas(e.target.checked ? itens.map((m) => m.id) : [])} /> Selecionar as {comoInteiro(itens.length)} desta página
+                <input type="checkbox" checked={todasMarcadas} onChange={(e) => setSelecionadas(e.target.checked ? itens.map((m) => m.id) : [])} /> {itens.length === 1 ? "Selecionar a mensagem desta página" : `Selecionar as ${comoInteiro(itens.length)} desta página`}
               </label>
               <button type="button" className="botao botao--primario" disabled={!selecionadas.length || confirmandoLote} onClick={() => setConfirmandoLote(true)}>
                 Aprovar selecionadas ({comoInteiro(selecionadas.length)})

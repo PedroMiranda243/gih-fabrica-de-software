@@ -268,7 +268,7 @@ function Restricoes({ estado, calculando, aoCalcular }) {
                   <option value="">Escolha a categoria</option>
                   {estado.categorias.map((cat) => (
                     <option key={cat.id} value={cat.id} disabled={categoriasUsadas.includes(String(cat.id)) && String(cat.id) !== cota.categoria_id}>
-                      {cat.nome} · {comoInteiro(cat.elegiveis)} elegíveis
+                      {cat.nome} · {plural(cat.elegiveis, "elegível", "elegíveis")}
                     </option>
                   ))}
                 </select>
@@ -339,7 +339,7 @@ function Restricoes({ estado, calculando, aoCalcular }) {
 
         {confirmando ? (
           <Confirmacao
-            texto={`Calcular o plano com orçamento de ${comoDinheiro(lerReais(valores.orcamento)) === TRACO ? valores.orcamento || TRACO : comoDinheiro(lerReais(valores.orcamento))} e até ${valores.maximo_acoes || TRACO} ações?`}
+            texto={`Calcular o plano com orçamento de ${comoDinheiro(lerReais(valores.orcamento)) === TRACO ? valores.orcamento || TRACO : comoDinheiro(lerReais(valores.orcamento))} e até ${valores.maximo_acoes || TRACO} ${Number(valores.maximo_acoes) === 1 ? "ação" : "ações"}?`}
             detalhe="O cálculo roda em segundo plano; o plano aparece ao lado quando ele terminar."
             acao="Calcular plano"
             ocupado={enviando}
