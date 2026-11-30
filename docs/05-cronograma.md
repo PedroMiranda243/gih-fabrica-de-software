@@ -86,7 +86,7 @@ teste; o que precisa de regra nova ou traz risco perto da entrega virou pendênc
 
 **A Sprint 12 e a entrega final trouxeram três**, H116 a H118 (11 pontos, uma proposta que a equipe confirma
 na revisão do `docs/04`). Nenhuma é funcionalidade nova. A H116 corrige seis pendências, duas delas com regra
-aprovada em 30/11 (#307 e #308), e congela a 1.0.0. A H117 é o ensaio, e a H118, o registro final. Conforme
+aprovada em 30/11 (#307 e #308), e um defeito novo (#357), e congela a 1.0.0. A H117 é o ensaio, e a H118, o registro final. Conforme
 avisado em sala, não há apresentação ao vivo, só os vídeos e os arquivos. Por isso, o ensaio é o do vídeo
 horizontal, com o sistema rodando. O escopo passou de 540 para 551 pontos.
 
