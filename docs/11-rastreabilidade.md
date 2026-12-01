@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 08 acadêmica — história **H98**
-**Versão:** 1.6 — 30/11/2026 · no RNF03, no RNF11 e no RNF15, o que a 1.0.0 corrigiu (1.5 — 29/11/2026, no RNF25, quantos Pull Requests tiveram revisão pedida; 1.4 — 28/11/2026, a substituição por arquivo no RF12, a lista no RF15, as instalações do zero no RNF07 e no RNF27, e o RNF25 e o RNF26 como a `main` está configurada; 1.3 — 26/10/2026, a RNF08 com a navegação conferida também no Chrome, pelos casos do plano de testes; 1.2 — 22/10/2026, as citações de teste da interface apontam para a suíte da interface nova, na H103; 1.1 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.0 — 02/10/2026)
+**Versão:** 1.6 — 30/11/2026 · no RNF03, no RNF11 e no RNF15, o que a 1.0.0 corrigiu, e o RNF04 atendido, com a carga máxima importada e consultada (1.5 — 29/11/2026, no RNF25, quantos Pull Requests tiveram revisão pedida; 1.4 — 28/11/2026, a substituição por arquivo no RF12, a lista no RF15, as instalações do zero no RNF07 e no RNF27, e o RNF25 e o RNF26 como a `main` está configurada; 1.3 — 26/10/2026, a RNF08 com a navegação conferida também no Chrome, pelos casos do plano de testes; 1.2 — 22/10/2026, as citações de teste da interface apontam para a suíte da interface nova, na H103; 1.1 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.0 — 02/10/2026)
 
 > **Para que serve.** "Todas as funcionalidades implementadas" é uma frase que qualquer documento escreve.
 > Esta matriz a transforma em algo que se confere: para cada requisito, **onde** ele está — o caso de uso, a
@@ -191,7 +191,7 @@ nas [limitações](16-manual-tecnico.md#limitações-conhecidas) do Manual Técn
 | **RNF01** | Até 5 s no cenário de referência | `docs/medicoes/nucleo.md` | Atende: 248 ms |
 | **RNF02** | Speedup de 5x e uplift dentro de 2% | `docs/medicoes/nucleo.md`<br>`nucleo/tests/test_gpu.py::test_a_busca_na_gpu_e_a_do_python_numa_instancia_grande` | Atende: 106x, com o mesmo plano |
 | **RNF03** | Painel em até 2 s com 5.000 parceiros | `docs/medicoes/painel-5000.md`<br>`api/tests/test_registro.py::test_a_consulta_demorada_vai_para_o_log_com_a_rota_e_sem_o_que_foi_pedido` | Atende |
-| **RNF04** | 10.000 parceiros e 52 períodos | `docs/medicoes/painel-10000.md` | Parcial: medido com 10.000 parceiros e 12 períodos; os 52 períodos não foram medidos |
+| **RNF04** | 10.000 parceiros e 52 períodos | `docs/medicoes/importacao-10000-52.md`<br>`docs/medicoes/painel-10000-52.md` | Atende: as 52 semanas foram importadas pela API, e os 489.510 registros ficaram iguais aos da origem; nessa carga, a consulta mais lenta levou 116 ms, na mediana |
 | **RNF05** | Consultas do painel sem varredura da tabela de métricas | `docs/medicoes/painel-5000.md`<br>`api/tests/test_painel.py::test_o_ranking_nao_faz_uma_consulta_por_linha` | Atende |
 | **RNF06** | Fluxo completo sem GPU, com aviso | `api/tests/test_campanha.py::test_a_gpu_que_falha_no_calculo_cai_para_a_cpu`<br>`api/tests/test_campanha.py::test_a_tela_diz_por_que_nao_ha_gpu`<br>`nucleo/tests/test_gpu.py::test_sem_placa_o_executavel_recusa_com_saida_1` | Atende |
 | **RNF07** | `docker compose up` de um clone limpo | `docker-compose.yml`<br>`docs/validacao-do-readme.md` | Parcial: sobe com um comando, e o `scripts/instalar_do_zero.py` instalou a 1.0.0-rc.1 do zero, num clone novo, na máquina de desenvolvimento (17 de 17 conferências, em 27/11/2026); a validação em máquina limpa é a H72, em aberto |
@@ -219,7 +219,7 @@ nas [limitações](16-manual-tecnico.md#limitações-conhecidas) do Manual Técn
 | **RNF29** | Nenhum dado real no repositório | `.gitignore`<br>`.github/workflows/ci.yml` | Atende: a CI reprova arquivo de dados versionado |
 | **RNF30** | Nenhuma porta fora da própria máquina; o acesso remoto só por rede privada | `scripts/conferir_acesso_remoto.py`<br>`docker-compose.yml` | Atende: 16 de 16 conferências com o perfil remoto no ar, em 04/10/2026; o roteiro reprova a porta solta e o Funnel ligado |
 
-> **30 requisitos não funcionais: 23 atendidos, 6 em parte (RNF04, RNF07, RNF08, RNF20, RNF25, RNF26) e 1 em
+> **30 requisitos não funcionais: 24 atendidos, 5 em parte (RNF07, RNF08, RNF20, RNF25, RNF26) e 1 em
 > aberto (RNF27).** O que falta em cada um está dito na linha dele, e nenhum depende de código novo: são
 > medições, validações e a configuração da `main`. Até a versão 1.3, o RNF26 aparecia como atendido; a métrica
 > dele, em `docs/02`, pede a CI obrigatória, e ela não é.

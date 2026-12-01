@@ -7,7 +7,9 @@ aparece na frente da banca.
 | Arquivo | O que mede | História |
 |---|---|---|
 | [`painel-5000.md`](painel-5000.md) | Tempo de resposta do painel com 5.000 parceiros | H40 (RNF03, RNF05) |
-| [`painel-10000.md`](painel-10000.md) | O mesmo no teto de carga do RNF04 | H40 |
+| [`painel-10000.md`](painel-10000.md) | O mesmo com 10.000 parceiros e 12 semanas | H40 |
+| [`painel-10000-52.md`](painel-10000-52.md) | O mesmo na carga máxima do RNF04: 10.000 parceiros e 52 semanas | H116 |
+| [`importacao-10000-52.md`](importacao-10000-52.md) | A carga máxima importada pela API, com cada registro comparado com o da origem | H116 (RNF04) |
 | [`modelo.md`](modelo.md) | O modelo preditivo contra as referências, em várias redes e sementes | H42, H43, H46 |
 | [`otimizador.md`](otimizador.md) | O otimizador serial contra o guloso e contra um teto do ótimo; o tempo do baseline | H48, H49 (RNF02) |
 | [`mutacao.md`](mutacao.md) | O ganho do plano com quase nenhuma, uma, duas e quatro mutações por filho | H49 |
@@ -20,6 +22,7 @@ aparece na frente da banca.
 
 ```bash
 api/.venv/Scripts/python scripts/medir_painel.py
+api/.venv/Scripts/python scripts/medir_importacao.py   # depois do painel com 52 semanas
 api/.venv/Scripts/python scripts/medir_modelo.py
 api/.venv/Scripts/python scripts/medir_otimizador.py
 api/.venv/Scripts/python scripts/medir_assistente.py
@@ -36,8 +39,9 @@ docker run --rm --gpus all -v "$PWD:/repo" -w /repo gih-nucleo python scripts/me
 docker run --rm -v "$PWD:/repo" -w /repo gih-nucleo python scripts/medir_mutacao.py
 ```
 
-Os quatro primeiros scripts criam o banco `gih_medicao` na mesma instância do Postgres e geram a massa lá.
-**O banco de trabalho não é tocado**: quem estiver com a aplicação aberta não perde os dados nem o usuário.
+O `medir_painel.py`, o `medir_modelo.py`, o `medir_otimizador.py` e o `medir_assistente.py` criam o banco
+`gih_medicao` na mesma instância do Postgres e geram a massa lá. O `medir_importacao.py` só lê essa massa e recria
+o `gih_importacao`. **O banco de trabalho não é tocado**: quem estiver com a aplicação aberta não perde os dados nem o usuário.
 
 O `medir_assistente.py` precisa do modelo de linguagem no ar: o Ollama da máquina, por padrão, ou o
 endereço dado em `--ollama`. Sem ele, o script para e diz por quê. Com `--sem-preparar`, ele reusa a massa

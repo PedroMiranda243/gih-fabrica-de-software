@@ -916,7 +916,6 @@ A [rastreabilidade](11-rastreabilidade.md#4-requisitos-não-funcionais) mostra o
 
 | Requisito | O que falta | Por que ficou assim |
 |---|---|---|
-| **RNF04** · 10.000 parceiros e 52 semanas | A medição com 52 semanas. A de 10.000 parceiros foi feita com 12 | Ela não foi feita antes do congelamento |
 | **RNF07** e **RNF27** · instalar só com o README | Alguém que não escreveu o código precisa instalar numa máquina limpa | Depende de uma pessoa da equipe: [#164](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/164). Por script, num clone novo, a instalação funciona |
 | **RNF08** · Chrome, Edge e Firefox | O teste no Firefox | Ele não está instalado na máquina de teste. No Edge e no Chrome, a navegação passou |
 | **RNF20** · usar sem treinamento | Observar alguém que nunca usou o sistema | Depende de uma pessoa de fora do desenvolvimento: [#301](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/301) |

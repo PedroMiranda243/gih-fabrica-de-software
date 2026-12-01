@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.5 — 30/11/2026 · a medição da taxa de mutação (1.4 — 30/11/2026, como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório; 1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
+**Versão:** 1.6 — 30/11/2026 · a medição da importação na carga máxima (1.5 — 30/11/2026, a medição da taxa de mutação; 1.4 — 30/11/2026, como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório; 1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -135,6 +135,7 @@ executados".
 
 ```bash
 api/.venv/Scripts/python scripts/medir_painel.py        # o painel com 5.000 parceiros (H40)
+api/.venv/Scripts/python scripts/medir_importacao.py    # 52 semanas pela API, registro a registro (RNF04), depois do painel com 52
 api/.venv/Scripts/python scripts/medir_modelo.py        # o modelo contra as referências (H46)
 api/.venv/Scripts/python scripts/medir_otimizador.py    # o otimizador contra o guloso e o teto (H49)
 api/.venv/Scripts/python scripts/medir_assistente.py    # o assistente contra o modelo de verdade (H65 a H68)

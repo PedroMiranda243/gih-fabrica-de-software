@@ -636,14 +636,18 @@ e a [seção 8 da arquitetura](07-arquitetura-preliminar.md#8-segurança).
 
 ### Quantos parceiros o painel aguenta?
 
-A medição usou **10.000 parceiros e 12 semanas**. Todas as consultas medidas do painel, dos relatórios, da lista e
-da busca terminaram bem antes da meta de 2 s: a mais lenta levou **62 ms**, na mediana. A medição usa a API e o
-banco, mas **não conta a rede nem o tempo do navegador**.
+A carga máxima do RNF04 é de **10.000 parceiros e 52 semanas**, e ela foi testada em duas partes:
 
-**O limite:** o RNF04 pede também **52 semanas**, e elas **não foram medidas**. Por isso, ele está atendido em parte.
+- **A importação:** as 52 semanas entraram pela API, uma de cada vez. Os **489.510 registros** ficaram iguais aos da
+  origem, e cada semana levou uns 3 segundos.
+- **As consultas:** todas as consultas medidas do painel, dos relatórios, da lista e da busca terminaram bem antes da
+  meta de 2 s. A mais lenta levou **116 ms**, na mediana.
 
-**Mostre:** a [medição com 10.000 parceiros](medicoes/painel-10000.md) e o RNF04, na
-[rastreabilidade](11-rastreabilidade.md).
+**O limite:** as medições usam a API e o banco, mas **não contam a rede nem o tempo do navegador**. Elas também
+foram feitas uma chamada de cada vez, e não com muitas pessoas ao mesmo tempo.
+
+**Mostre:** a [medição da importação](medicoes/importacao-10000-52.md), a
+[das consultas](medicoes/painel-10000-52.md) e o RNF04, na [rastreabilidade](11-rastreabilidade.md).
 
 ### O que os testes cobrem?
 
@@ -663,7 +667,7 @@ e a [revisão do código](17-revisao-do-codigo.md).
 
 As limitações da 1.0.0, cada uma com o motivo, estão no
 [Manual Técnico](16-manual-tecnico.md#limitações-conhecidas). Dos 30
-requisitos não funcionais, **23 estão atendidos, 6 em parte e 1 em aberto** (a instalação por outro integrante). A
+requisitos não funcionais, **24 estão atendidos, 5 em parte e 1 em aberto** (a instalação por outro integrante). A
 [rastreabilidade](11-rastreabilidade.md) diz o que falta em cada um. Entre as limitações do sistema:
 
 - Dois cadastros feitos no mesmo instante ainda podem criar o mesmo nome com grafias diferentes. Nesse caso, a
