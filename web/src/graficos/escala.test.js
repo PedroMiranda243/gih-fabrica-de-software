@@ -1,6 +1,38 @@
 import { describe, expect, it } from "vitest";
 
-import { escalaLinear, escalaLog, marcas, marcasLog } from "./escala";
+import { afastar, escalaLinear, escalaLog, marcas, marcasLog } from "./escala";
+
+/* Os nomes no fim das linhas não se cobrem, e continuam na ordem dos valores (#362). */
+describe("a distância entre os nomes", () => {
+  const juntos = (lista) => [...lista].sort((a, b) => a - b).slice(1).map((v, i) => v - [...lista].sort((a, b) => a - b)[i]);
+
+  it("os que já estão longe ficam onde estavam", () => {
+    expect(afastar([40, 100, 200], 16, [20, 280])).toEqual([40, 100, 200]);
+    expect(afastar([], 16, [20, 280])).toEqual([]);
+  });
+
+  it("dois quase juntos se afastam por igual, cada um para o seu lado", () => {
+    expect(afastar([150, 152], 16, [20, 280])).toEqual([143, 159]);
+    // A ordem da lista não importa: quem estava em cima continua em cima.
+    expect(afastar([152, 150], 16, [20, 280])).toEqual([159, 143]);
+  });
+
+  it("no mesmo ponto, cada um fica no seu lugar", () => {
+    expect(afastar([100, 100, 100, 100], 16, [20, 280])).toEqual([76, 92, 108, 124]);
+  });
+
+  it("afastar dois não faz um deles cobrir o terceiro", () => {
+    const y = afastar([100, 102, 112], 16, [20, 280]);
+    expect(Math.min(...juntos(y))).toBeGreaterThanOrEqual(16);
+    expect(y[0]).toBeLessThan(y[1]);
+    expect(y[1]).toBeLessThan(y[2]);
+  });
+
+  it("ninguém sai do espaço do gráfico", () => {
+    expect(afastar([21, 22], 16, [20, 280])).toEqual([20, 36]);
+    expect(afastar([279, 278], 16, [20, 280])).toEqual([280, 264]);
+  });
+});
 
 /* Só geometria de desenho: onde cada valor cai no gráfico, e quais marcas o eixo mostra. */
 describe("as escalas dos gráficos", () => {
