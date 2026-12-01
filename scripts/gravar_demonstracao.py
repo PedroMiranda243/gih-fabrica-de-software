@@ -4,7 +4,8 @@ O roteiro faz os cliques de cada cena no **sistema que está no ar**, com um cur
 visível, e grava o que aparece na tela. Nada é simulado: os planos, os treinos, os
 benchmarks e as respostas do assistente são calculados durante a gravação.
 
-Cada cena vira um MP4, uma imagem do último quadro e uma entrada no `tempos.json`, com:
+Cada cena vira um MP4, as fotos dos momentos que o documento mostra (em `telas/`) e uma
+entrada no `tempos.json`, com:
 
 - quando foi gravada, a versão do sistema e a duração;
 - **os números daquela execução**, lidos da resposta da API. São eles que a narração usa;
@@ -225,6 +226,7 @@ class Cena:
     prefixo: str
     senha: str
     valores: dict = field(default_factory=dict)
+    telas: Path | None = None
 
     def __post_init__(self) -> None:
         self.x, self.y = self.formato.largura * 0.55, self.formato.altura * 0.62
@@ -252,6 +254,12 @@ class Cena:
         self.pausa(1.0)
 
     # --- durante a gravação
+    def foto(self, nome: str) -> None:
+        """A tela deste momento, para o documento. É a mesma execução do vídeo."""
+        if self.telas is not None:
+            self.telas.mkdir(parents=True, exist_ok=True)
+            self.pg.screenshot(path=str(self.telas / f"{nome}.jpg"), type="jpeg", quality=88)
+
     def pausa(self, segundos: float) -> None:
         self.pg.wait_for_timeout(segundos * 1000)
 
@@ -401,7 +409,9 @@ def importacao(c: Cena) -> None:
     c.rolar(c.pg.get_by_role("heading", name=re.compile("^Prévia de")))
     c.pausa(1.0)
     c.mover(motivo)
-    c.pausa(4.0)
+    c.pausa(1.0)
+    c.foto("04-previa")
+    c.pausa(3.0)
 
 
 @cena("05", "painel")
@@ -417,7 +427,9 @@ def painel(c: Cena) -> None:
         c.clicar(mudou)
     else:
         c.mover(mudou)
-    c.pausa(4.0)
+    c.pausa(1.0)
+    c.foto("05-indicadores")
+    c.pausa(3.0)
     c.rolar(c.pg.locator(".bloco--segmentos"), dura=1.6)
     c.pausa(3.0)
     ranking = c.pg.locator(".bloco--ranking")
@@ -426,7 +438,9 @@ def painel(c: Cena) -> None:
     if em_risco.count():
         c.mover(em_risco.first)
         c.valores["top_em_risco"] = " ".join(em_risco.first.inner_text().split())
-    c.pausa(4.0)
+    c.pausa(1.0)
+    c.foto("05-ranking")
+    c.pausa(3.0)
 
 
 @cena("06", "parceiro-em-risco", larga=True)
@@ -438,7 +452,9 @@ def parceiro_em_risco(c: Cena) -> None:
     c.pausa(0.8)
     c.clicar(c.pg.get_by_role("button", name=re.compile("^Risco de queda")).first)
     sossegar(c.pg)
-    c.pausa(1.5)
+    c.pausa(0.8)
+    c.foto("06-lista")
+    c.pausa(0.7)
     primeiro = c.pg.get_by_role("region", name="Tabela: Parceiros").locator("tbody a").first
     c.valores["parceiro"] = primeiro.inner_text()
     c.clicar(primeiro)
@@ -448,9 +464,11 @@ def parceiro_em_risco(c: Cena) -> None:
     c.valores["previsao"] = c.api(f"/api/parceiros/{ident}/previsao")
     c.pausa(2.5)
     previsao = c.pg.locator("#titulo-previsao")
-    c.rolar(previsao, dura=1.6)
+    c.rolar(previsao, dura=1.6, folga=0.55)
     c.mover(previsao)
-    c.pausa(4.0)
+    c.pausa(1.0)
+    c.foto("06-previsao")
+    c.pausa(3.0)
 
 
 @cena("07", "modelo")
@@ -467,7 +485,9 @@ def modelo(c: Cena) -> None:
     c.esperar("Treinando", 900)
     c.pausa(2.5)
     c.rolar(c.pg.locator("#t-erro"), dura=1.6, folga=0.18)
-    c.pausa(5.0)
+    c.pausa(1.0)
+    c.foto("07-modelo")
+    c.pausa(4.0)
     c.valores["treino"] = c.api(f"/api/modelo/treinos/{treino}")
 
 
@@ -492,7 +512,9 @@ def campanha(c: Cena) -> None:
     c.gravar()
     c.valores["plano"] = _calcular(c, "12.000,00", "45", "30")
     c.rolar(c.pg.locator("#t-plano"), dura=1.6, folga=0.18)
-    c.pausa(6.0)
+    c.pausa(1.0)
+    c.foto("08-plano")
+    c.pausa(5.0)
 
 
 @cena("08b", "campanha-inviavel")
@@ -501,25 +523,36 @@ def campanha_inviavel(c: Cena) -> None:
     c.gravar()
     c.valores["plano"] = _calcular(c, "900,00", "45", "30")
     c.rolar(c.pg.locator("#t-plano"), dura=1.4, folga=0.18)
-    c.pausa(6.0)
+    c.pausa(1.0)
+    c.foto("08b-sem-solucao")
+    c.pausa(5.0)
 
 
 @cena("09", "comparacao")
 def comparacao(c: Cena) -> None:
     c.entrar("GESTOR", "/execucoes?resultado=VIAVEL")
     marcas = c.pg.locator("input.marca-comparar:visible")
-    if marcas.count() < 2:
-        raise SystemExit("A comparação precisa de dois planos calculados.")
+    # O mais novo e outro com um limite de ações diferente: dois pedidos parecidos dão
+    # planos quase iguais, e a comparação não mostra quase nada.
+    planos = c.api(f"/api/otimizacoes?resultado=VIAVEL&tamanho={max(marcas.count(), 1)}")["itens"]
+    limite = planos[0]["parametros"]["maximo_acoes"] if planos else None
+    outro = next((n for n, p in enumerate(planos)
+                  if p["parametros"]["maximo_acoes"] != limite), None)
+    if outro is None:
+        raise SystemExit("A comparação precisa de dois planos com limites de ações diferentes.")
+    c.valores["comparados"] = [planos[0]["id"], planos[outro]["id"]]
     c.gravar()
     c.clicar(marcas.nth(0))
-    c.clicar(marcas.nth(1))
+    c.clicar(marcas.nth(outro))
     c.pausa(0.5)
     c.clicar(c.pg.get_by_role("button", name="Comparar os dois"))
     c.pg.wait_for_url("**/execucoes/comparar**")
     sossegar(c.pg)
     c.pausa(3.5)
     c.rolar(c.pg.locator("#t-saiu"), dura=1.6, folga=0.18)
-    c.pausa(3.5)
+    c.pausa(1.0)
+    c.foto("09-comparacao")
+    c.pausa(2.5)
     c.rolar(c.pg.locator("#t-parceiros"), dura=1.6, folga=0.18)
     c.pausa(3.0)
 
@@ -534,11 +567,15 @@ def benchmark(c: Cena) -> None:
     c.esperar("Benchmark em andamento", 1800)
     c.valores["benchmark"] = c.api(f"/api/benchmarks/{r.json()['id']}")
     c.rolar(c.pg.locator("#t-resultado"), dura=1.6, folga=0.18)
-    c.pausa(8.0)
+    c.pausa(1.0)
+    c.foto("10-resultado")
+    c.pausa(7.0)
     grafico = c.pg.locator("section", has=c.pg.locator("#t-resultado")).locator("svg[role=img]")
     if grafico.count():
         c.rolar(grafico.last, dura=1.8, folga=0.25)
-        c.pausa(6.0)
+        c.pausa(1.0)
+        c.foto("10-escalabilidade")
+        c.pausa(5.0)
 
 
 @cena("11", "mensagens")
@@ -571,7 +608,9 @@ def mensagens(c: Cena) -> None:
     c.valores["fora_dos_dados"] = r.json()["numeros_fora_dos_fatos"]
     c.rolar(cartao, folga=0.14)
     c.mover(cartao.get_by_text("R$ 999,99").last)
-    c.pausa(4.5)
+    c.pausa(0.8)
+    c.foto("11-aviso")
+    c.pausa(3.7)
     c.clicar(cartao.get_by_role("button", name="Editar", exact=True))
     c.rolar(cartao, folga=0.14)
     c.clicar(caixa)
@@ -588,7 +627,9 @@ def mensagens(c: Cena) -> None:
     sossegar(c.pg)
     c.valores["aprovada"] = r.json()["estado"]
     c.rolar(c.pg.locator("#t-fila"), folga=0.35)
-    c.pausa(4.0)
+    c.pausa(0.8)
+    c.foto("11-aprovada")
+    c.pausa(3.2)
 
 
 @cena("12", "assistente")
@@ -608,7 +649,9 @@ def assistente(c: Cena) -> None:
         c.valores["respostas"].append(
             {"pergunta": pergunta, "situacao": corpo["situacao"], "texto": corpo["texto"]})
         c.rolar(c.pg.locator("#titulo-respostas"), folga=0.2)
-        c.pausa(5.0)
+        c.pausa(1.0)
+        c.foto("12-resposta" if corpo["situacao"] == "RESPONDIDA" else "12-recusa")
+        c.pausa(4.0)
         c.rolar(c.pg.locator("#campo-pergunta"), folga=0.35)
 
 
@@ -618,7 +661,9 @@ def portal(c: Cena) -> None:
     c.gravar()
     c.pausa(2.0)
     c.rolar(c.pg.locator("#titulo-meu-faturamento"), dura=1.6)
-    c.pausa(4.0)
+    c.pausa(1.0)
+    c.foto("13-portal")
+    c.pausa(3.0)
 
 
 @cena("13b", "auditoria", larga=True)
@@ -637,7 +682,9 @@ def auditoria(c: Cena) -> None:
     sossegar(c.pg)
     c.pausa(1.5)
     c.rolar(c.pg.get_by_role("table").first, dura=1.4)
-    c.pausa(4.0)
+    c.pausa(1.0)
+    c.foto("13b-auditoria")
+    c.pausa(3.0)
 
 
 # ------------------------------------------------------------------- a execução
@@ -724,7 +771,8 @@ def principal() -> int:
             pagina = preparar_janela(nav, formato)
             erros: list[str] = []
             pagina.on("pageerror", lambda e, erros=erros: erros.append(str(e)))
-            c = Cena(pagina, formato, Gravador(pagina, formato, args.ffmpeg), args.prefixo, senha)
+            c = Cena(pagina, formato, Gravador(pagina, formato, args.ffmpeg), args.prefixo, senha,
+                     telas=pasta / "telas")
             arquivo = pasta / f"{ident}-{nome}"
             quando = datetime.now().isoformat(timespec="seconds")
             try:

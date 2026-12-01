@@ -8,10 +8,15 @@ que o assistente está fora do ar ou que falta um plano custa a gravação intei
 demonstração. A entrada e a saída dessa conta ficam na auditoria. Se a senha for
 recusada, ele para na hora: tentar de novo poderia bloquear a entrada de todos.
 
-Uso, da raiz do repositório, com a GPU e o assistente no ar:
+Uso, da raiz do repositório, com a GPU e o assistente no ar. A conta é a `demo.gestora`, ou
+a que estiver em `GIH_DEMO_LOGIN`:
 
-    GIH_DEMO_LOGIN=... GIH_DEMO_SENHA=... \
-        api/.venv/Scripts/python scripts/conferir_demonstracao.py --versao 1.0.0
+    GIH_DEMO_SENHA=... api/.venv/Scripts/python scripts/conferir_demonstracao.py \
+        --versao 1.0.0 --aquecer
+
+O `--aquecer` faz uma pergunta ao assistente antes de conferir. O modelo só vai para a
+memória na primeira pergunta, e sai dela depois de alguns minutos parado. As perguntas não
+são gravadas. Logo depois de ligar o sistema, ele espera até um minuto pelos serviços.
 """
 from __future__ import annotations
 
@@ -19,6 +24,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import httpx
@@ -32,6 +38,8 @@ if hasattr(sys.stdout, "reconfigure"):
 WEB = "http://localhost:5173"
 API = "http://localhost:8000"
 SERVICOS = ("postgres", "api", "web", "ollama")
+ESPERA_S = 60
+PERGUNTA = "Qual foi o faturamento total da rede na última semana?"
 COLUNAS = ("PYTHON", "CPP_SERIAL", "OPENMP", "GPU")
 
 # O que as cenas mostram. O benchmark mais recente é o de 2.000, que é o do vídeo, e os
@@ -43,8 +51,22 @@ TAMANHOS_DO_BENCHMARK = {500, 2_000, 10_000}
 TAMANHO_DO_VIDEO = 2_000
 
 
+def esperar_o_sistema() -> None:
+    """Espera a API e a interface responderem. Se passar do limite, as conferências dizem."""
+    limite = time.monotonic() + ESPERA_S
+    for base in (API, WEB):
+        while time.monotonic() < limite:
+            try:
+                if httpx.get(f"{base}/api/health", timeout=5).status_code == 200:
+                    break
+            except httpx.HTTPError:
+                pass
+            time.sleep(2)
+
+
 def servicos(c: Conferencias, versao: str | None) -> None:
     titulo("1. Os serviços e a versão")
+    esperar_o_sistema()
     no_ar = {
         s["Service"]: s.get("State")
         for s in (json.loads(linha) for linha in docker("ps", "--format", "json").stdout.splitlines()
@@ -67,9 +89,10 @@ def servicos(c: Conferencias, versao: str | None) -> None:
 
 
 def entrar() -> httpx.Client:
-    login, senha = os.environ.get("GIH_DEMO_LOGIN"), os.environ.get("GIH_DEMO_SENHA")
-    if not login or not senha:
-        raise SystemExit("Informe GIH_DEMO_LOGIN e GIH_DEMO_SENHA, do Gestor da demonstração.")
+    login = os.environ.get("GIH_DEMO_LOGIN") or "demo.gestora"
+    senha = os.environ.get("GIH_DEMO_SENHA")
+    if not senha:
+        raise SystemExit("Informe GIH_DEMO_SENHA, a senha do Gestor da demonstração.")
     cliente = httpx.Client(base_url=WEB, timeout=60)
     entrada = cliente.post("/api/sessao", json={"login": login, "senha": senha})
     if entrada.status_code != 201:
@@ -152,13 +175,22 @@ def benchmark(c: Conferencias, cliente: httpx.Client) -> None:
               ultimo["disputada"])
 
 
-def mensagens_e_assistente(c: Conferencias, cliente: httpx.Client) -> None:
+def mensagens_e_assistente(c: Conferencias, cliente: httpx.Client, aquecer: bool) -> None:
     titulo("5. As mensagens e o assistente")
     pendentes = ler(cliente, "/api/mensagens?tamanho=1")["total"]
     c.confere(f"há pelo menos {MENSAGENS_MINIMAS} mensagens para aprovar",
               pendentes >= MENSAGENS_MINIMAS, pendentes)
     estado = ler(cliente, "/api/assistente")["assistente"]
     c.confere("o assistente está disponível", estado["disponivel"], estado["motivo"])
+
+    if aquecer:
+        print("       fazendo uma pergunta, para carregar o modelo ...")
+        comeco = time.monotonic()
+        r = cliente.post("/api/assistente/perguntas", json={"texto": PERGUNTA}, timeout=300)
+        situacao = r.json().get("situacao") if r.status_code == 200 else r.status_code
+        c.confere("o assistente responde a uma pergunta sobre os dados",
+                  situacao == "RESPONDIDA", situacao)
+        print(f"       a resposta levou {time.monotonic() - comeco:.1f} s")
 
     # Depois de alguns minutos parado, o modelo sai da memória, e a primeira resposta
     # demora bem mais. Para gravar, ele precisa estar carregado.
@@ -174,6 +206,8 @@ def mensagens_e_assistente(c: Conferencias, cliente: httpx.Client) -> None:
 def principal() -> int:
     p = argparse.ArgumentParser(description="Confere se o sistema está pronto para a demonstração.")
     p.add_argument("--versao", help="a versão que precisa estar no ar, como 1.0.0")
+    p.add_argument("--aquecer", action="store_true",
+                   help="faz uma pergunta ao assistente, para carregar o modelo")
     args = p.parse_args()
 
     c = Conferencias()
@@ -183,7 +217,7 @@ def principal() -> int:
         painel_e_modelo(c, cliente)
         campanha(c, cliente)
         benchmark(c, cliente)
-        mensagens_e_assistente(c, cliente)
+        mensagens_e_assistente(c, cliente, args.aquecer)
     finally:
         cliente.delete("/api/sessao")
         cliente.close()
