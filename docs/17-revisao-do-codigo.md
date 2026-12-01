@@ -137,6 +137,7 @@ Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada 
 | Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços ([#307](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/307)) | A regra foi aprovada na issue e virou a RN12. O cadastro recusa o nome escrito de outro jeito, e a importação usa o parceiro que já existe. Se houver dois com o mesmo nome, ela recusa a linha em vez de escolher um. Não houve mudança no banco |
 | O total da fila de aprovação não mudava depois de uma decisão ([#357](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/357)) | Apareceu no teste de gravação dos vídeos. O total agora desconta as mensagens que já saíram da lista |
 | Textos com a concordância errada quando o número é 1 ([#358](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/358)) | "1 mudaram" e "1 repetições" viraram "1 mudou" e "1 repetição". Uma busca na interface achou os outros casos |
+| Dois nomes ficavam um em cima do outro no gráfico do benchmark ([#362](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/362)) | Com 10.000 parceiros, a GPU e o OpenMP terminam quase juntos, com 224 e 240 ms. Agora os nomes ficam a pelo menos 16 px um do outro, sem mudar os pontos nem as linhas. O defeito foi visto depois do primeiro congelamento e corrigido antes da tag, numa exceção registrada na #353 |
 
 ## O que ficou, e por quê
 
