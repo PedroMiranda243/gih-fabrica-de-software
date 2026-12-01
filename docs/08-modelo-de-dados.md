@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Entrega:** Sprint 02 acadêmica — itens 3 (MER), 4 (modelo relacional) e 6 (banco criado)
-**Versão:** 3.4 — 30/11/2026, o que `tentativa_login` guarda na troca da senha (3.3 — 28/11/2026, o motivo da redefinição de senha, o que cada índice atende, o nome do índice de trigrama e os campos que o sistema não usa; 3.2 — 16/11/2026, a versão final do banco conferida por teste: as cardinalidades, a entidade do lote de mensagens e a integridade; 3.1 — 01/10/2026, os índices da trilha de auditoria; 3.0 — 28/09/2026, o banco construído)
+**Versão:** 3.4 — 30/11/2026, o que `tentativa_login` guarda na troca da senha e o que o nome único do parceiro garante (3.3 — 28/11/2026, o motivo da redefinição de senha, o que cada índice atende, o nome do índice de trigrama e os campos que o sistema não usa; 3.2 — 16/11/2026, a versão final do banco conferida por teste: as cardinalidades, a entidade do lote de mensagens e a integridade; 3.1 — 01/10/2026, os índices da trilha de auditoria; 3.0 — 28/09/2026, o banco construído)
 
 > **Como o esquema cresceu.** A versão 1.0 tinha 14 tabelas; a 2.0, da entrega da Sprint 02, **16**: a
 > autenticação acrescentou `sessao_acesso` e `tentativa_login`. A construção trouxe mais quatro, cada uma
@@ -269,6 +269,9 @@ sem procedência, e RN05 depende de saber se ela foi confirmada por alguém.
 impediria qualquer índice de servir, porque a função é aplicada linha a linha. A forma normalizada é coluna,
 gravada pela aplicação a cada alteração do nome, e o índice GIN de trigrama é o único que faz
 `LIKE '%termo%'` usar índice em qualquer posição do nome.
+
+**O banco só impede a mesma grafia.** Quem confere se dois nomes com grafias diferentes são o mesmo é a API
+(RN12), que também junta os espaços repetidos. A coluna `nome_normalizado` não os junta e aceita repetição.
 
 ### 2.3 Dados de desempenho
 

@@ -21,7 +21,7 @@ aqui, o script se recusa a rodar.
 | Unidade e integração | Cada regra e cada rota da API, com o banco de teste; cada tela, com a API simulada e o axe no fim | `api/tests/`, `web/src/**/*.test.*`, `nucleo/tests/`, `modelo/tests/` | `pytest`, `npm test` | Sim, a cada PR |
 | API de ponta a ponta | O sistema no ar responde como os requisitos dizem: fluxos, permissões e recusas | `api/e2e/verificacao.py`, `validacoes.py`, `transcricao_permissoes.py` | contra o `docker compose up` | Não: precisa do sistema no ar |
 | Pela tela | O que a pessoa vê: os casos deste documento, clicando como ela clica | `scripts/testar_na_tela.py` | contra o `docker compose up`, no Edge ou no Chrome | Não: precisa do sistema no ar |
-| Medição | As 30 telas a 768 e 1.440 px, no tema claro; o axe na página inteira, a 1.440 px, nos dois temas; o contraste; as regras RN01 a RN11 numa base própria | `scripts/medir_telas.py`, `scripts/revisar_regras.py` | contra o sistema no ar | Não |
+| Medição | As 30 telas a 768 e 1.440 px, no tema claro; o axe na página inteira, a 1.440 px, nos dois temas; o contraste; as regras RN01 a RN12 numa base própria | `scripts/medir_telas.py`, `scripts/revisar_regras.py` | contra o sistema no ar | Não |
 
 Os dois primeiros níveis já existiam. A Sprint 09 acrescenta o terceiro: até aqui, a tela só era testada
 com a API simulada, e "teste da tela com a API simulada não prova o contrato" (`CLAUDE.md`, seção 7).
@@ -270,7 +270,7 @@ Menus, links, redirecionamentos, permissões e a continuidade dos fluxos.
 | Desativar o último administrador ativo | Exigiria desativar os outros administradores da base da equipe | `api/tests/test_usuarios.py` |
 | A matriz inteira de perfil × rota (os quatro perfis contra toda rota) | Uma tela não chama toda rota; o servidor é quem decide | `api/tests/test_autorizacao.py` e `api/e2e/transcricao_permissoes.py` |
 | As 64 respostas da API a dado inválido, campo por campo | Muitas não têm tela que as provoque (pedido malformado) | `api/e2e/validacoes.py` |
-| As regras RN01 a RN11, com o esperado e o que voltou | Precisam de uma base montada para cada regra | `scripts/revisar_regras.py` |
+| As regras RN01 a RN12, com o esperado e o que voltou | Precisam de uma base montada para cada regra | `scripts/revisar_regras.py` |
 
 ## 9. Roteiros manuais
 

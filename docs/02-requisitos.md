@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 1.7 — 30/11/2026 · no RNF11, a senha atual errada na troca da senha (#308), e no RNF15, o tamanho de todo envio (#309) (1.6 — 28/11/2026, a contagem por prioridade, o UC06 no RF21 e os requisitos que faltavam na cobertura inversa; 1.5 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.4 — 02/10/2026, a revisão das regras de negócio, na H99; 1.3 — 02/10/2026, a coluna Perfis conferida contra as rotas; 1.2 — 02/10/2026, o módulo 8; 1.1 — 01/10/2026, o módulo 7; 1.0 — 03/09/2026)
+**Versão:** 1.7 — 30/11/2026 · a RN12 (#307); no RNF11, a senha atual errada na troca da senha (#308), e no RNF15, o tamanho de todo envio (#309) (1.6 — 28/11/2026, a contagem por prioridade, o UC06 no RF21 e os requisitos que faltavam na cobertura inversa; 1.5 — 04/10/2026, o RNF30, do acesso remoto por rede privada; 1.4 — 02/10/2026, a revisão das regras de negócio, na H99; 1.3 — 02/10/2026, a coluna Perfis conferida contra as rotas; 1.2 — 02/10/2026, o módulo 8; 1.1 — 01/10/2026, o módulo 7; 1.0 — 03/09/2026)
 
 ---
 
@@ -417,6 +417,22 @@ ação custa menos que a mais barata do catálogo, e todo parceiro pode recebê-
 campanha se, e somente se, o menor conjunto que os cumpre couber no máximo de ações e no orçamento pagando a
 ação mais barata. A recusa nomeia a restrição e diz quanto falta. Regra decidida na issue #117.
 
+### RN12 — Um nome, um parceiro
+
+Nomes que só diferem em **maiúsculas, acentos ou espaços a mais** são o mesmo nome. "Casa Azul", "CASA AZUL" e
+"Cása Azul" são um parceiro só, com um ou mais espaços entre as palavras.
+
+1. **No cadastro e na troca de nome**, o segundo nome é recusado, e a resposta mostra o parceiro que já o usa.
+   Corrigir a escrita do próprio nome é permitido.
+2. **Na importação**, a linha vai para o parceiro existente, mesmo com o nome escrito de outro jeito. Se a base
+   tiver dois parceiros com o mesmo nome, a linha é recusada na prévia e na gravação, e o motivo mostra os dois. **O
+   sistema nunca escolhe um deles.**
+3. **Uma repetição que já existia continua editável**, para alguém resolvê-la.
+
+O banco só garante que a grafia exata não se repita. Por isso, dois cadastros feitos no mesmo instante ainda podem
+criar o mesmo nome com grafias diferentes. Nesse caso, o item 2 impede que a semana vá para o parceiro errado. Regra
+decidida na issue #307.
+
 ### Onde cada regra está, e como é conferida
 
 Revisão de 02/10/2026 (H99). Cada regra tem um lugar no código, testes automatizados que a cobram a cada
@@ -437,6 +453,9 @@ a regra, está em [`medicoes/regras.md`](medicoes/regras.md).
 | RN09 | `api/app/servico_previsao.py` e `modelo/gih_modelo/variaveis.py` | `api/tests/test_previsao.py` e `modelo/tests/test_variaveis.py::test_os_minimos_sao_os_da_rn09` |
 | RN10 | `api/app/servico_otimizacao.py`, `ganho_em_centavos` | `api/tests/test_campanha.py::test_o_ganho_de_cada_item_e_o_da_rn10` |
 | RN11 | `api/app/servico_otimizacao.py` | `api/tests/test_campanha.py::test_quem_fica_fora_e_contado_por_motivo` e `::test_a_cauda_longa_vem_do_ranking_e_nao_do_segmento` |
+| RN12 | `api/app/texto.py`, `chave_do_nome`, usada em `api/app/rotas/parceiros.py` e `api/app/servico_importacao.py` | `api/tests/test_parceiros.py::test_o_nome_escrito_de_outro_jeito_e_o_mesmo_nome` e `api/tests/test_importacao.py::test_a_linha_que_corresponde_a_dois_parceiros_e_recusada` |
+
+A RN12 entrou depois dessa revisão, em 30/11/2026, já com o seu cenário no roteiro.
 
 **O que a revisão achou e ajustou:**
 

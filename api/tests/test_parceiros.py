@@ -496,6 +496,72 @@ def test_renomear_para_nome_em_uso_tambem_aponta_o_existente(analista):
     assert r.json()["detail"]["existente"]["id"] == existente
 
 
+# ------------------------------------------------ RN12 — um nome, um parceiro
+# O último tem um espaço rígido, comum em texto copiado de uma página.
+IGUAIS = [
+    "casa azul", "CASA AZUL", "Cása Âzul", "Casa  Azul", " Casa \t Azul ", "Casa\u00a0 Azul",
+]
+
+
+@pytest.mark.parametrize("outro", IGUAIS)
+def test_o_nome_escrito_de_outro_jeito_e_o_mesmo_nome(analista, outro):
+    """RN12 (#307): duas grafias do mesmo nome viravam dois parceiros, e a importação
+    podia gravar a semana em qualquer um deles."""
+    existente = analista.post("/api/parceiros", json={"nome": "Casa Azul"}).json()["id"]
+
+    r = analista.post("/api/parceiros", json={"nome": outro})
+
+    assert r.status_code == 409
+    detalhe = r.json()["detail"]
+    assert detalhe["existente"] == {"id": existente, "nome": "Casa Azul"}
+    assert "escrito de outro jeito: 'Casa Azul'" in detalhe["erro"]
+    assert "maiúsculas, acentos ou espaços" in detalhe["ajuda"]
+
+
+@pytest.mark.parametrize("outro", ["Casa Azul 2", "Casa-Azul", "Casaazul"])
+def test_um_nome_parecido_mas_diferente_continua_valendo(analista, outro):
+    analista.post("/api/parceiros", json={"nome": "Casa Azul"})
+
+    assert analista.post("/api/parceiros", json={"nome": outro}).status_code == 201
+
+
+def test_renomear_para_um_nome_equivalente_e_recusado(analista):
+    existente = analista.post("/api/parceiros", json={"nome": "Casa Azul"}).json()["id"]
+    outro = analista.post("/api/parceiros", json={"nome": "Casa Verde"}).json()["id"]
+
+    r = analista.patch(f"/api/parceiros/{outro}", json={"nome": "CASA  AZUL", "contato": "x"})
+
+    assert r.status_code == 409
+    assert r.json()["detail"]["existente"]["id"] == existente
+    # A recusa não grava nada: nem o nome nem o resto da alteração.
+    atual = analista.get(f"/api/parceiros/{outro}").json()
+    assert (atual["nome"], atual["contato"]) == ("Casa Verde", None)
+
+
+def test_corrigir_a_escrita_do_proprio_nome_e_permitido(analista):
+    parceiro = analista.post("/api/parceiros", json={"nome": "casa  azul"}).json()["id"]
+
+    r = analista.patch(f"/api/parceiros/{parceiro}", json={"nome": "Casa Azul"})
+
+    assert r.status_code == 200
+    assert r.json()["nome"] == "Casa Azul"
+
+
+def test_os_repetidos_que_ja_existiam_continuam_editaveis(analista):
+    """Quem precisa resolver a repetição precisa conseguir abrir e corrigir os dois."""
+    primeiro = criar_parceiro_no_banco("Casa Azul")
+    segundo = criar_parceiro_no_banco("casa azul")
+
+    r = analista.patch(f"/api/parceiros/{segundo}", json={"contato": "contato@exemplo.test"})
+    assert r.status_code == 200
+    # Copiar a grafia exata do outro continua recusado, e aponta para ele.
+    r = analista.patch(f"/api/parceiros/{segundo}", json={"nome": "Casa Azul"})
+    assert r.status_code == 409
+    assert r.json()["detail"]["existente"]["id"] == primeiro
+    r = analista.patch(f"/api/parceiros/{segundo}", json={"nome": "Casa Azul da Praia"})
+    assert r.status_code == 200
+
+
 def test_categoria_inexistente_nao_vira_nome_duplicado(analista):
     """Qualquer violação de integridade era lida como nome duplicado.
 

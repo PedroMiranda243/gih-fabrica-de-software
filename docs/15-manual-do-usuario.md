@@ -293,13 +293,15 @@ do primeiro relatório dele:
 
 1. Em **Parceiros**, clique em **Novo parceiro**.
 2. Digite o **nome** do jeito que ele vem nos relatórios. É por ele que a importação reconhece o parceiro.
+   Maiúsculas, acentos e espaços a mais não fazem diferença.
 3. Ao sair do campo do nome, o sistema pode sugerir uma **categoria**. Clique em **Usar** para aceitar, escolha
    outra ou deixe em branco. Se nenhuma servir, crie uma em **Nova categoria**.
 4. Escolha o **status comercial**. **Prospecção** é para quem ainda não fechou com a operação.
 5. Se quiser, preencha o **contato**, que aparece junto das mensagens aprovadas. Depois, clique em
    **Cadastrar parceiro**.
 
-Se o nome já existir, o sistema não cria outro cadastro e mostra o caminho para o que já existe.
+Se o nome já existir, mesmo escrito de outro jeito, o sistema não cria outro cadastro e mostra o caminho para o
+que já existe.
 
 ![Cadastro recusado por nome repetido, com o link para o parceiro que já existe](manual/telas/parceiro-nome-repetido.jpg "O nome repetido é recusado, com o caminho para o cadastro que já existe")
 
@@ -636,7 +638,8 @@ Nas tabelas abaixo, as reticências (…) ficam no lugar de um nome ou de um nú
 | "Faturamento não numérico: …" | O valor não está num formato aceito, como em `12 mil` | Escreva o valor completo, como `12.000,00` |
 | "Faturamento ambíguo: …" | O valor pode ser lido de dois jeitos, como em `12,500` | Use ponto para o milhar e vírgula só para os centavos |
 | "Número de pedidos inválido: …" | O número não está num formato aceito ou tem parte decimal, como em `12,5` | Escreva um número inteiro |
-| "Parceiro repetido — já aparece na linha …" | O mesmo parceiro aparece duas vezes | Deixe só uma linha dele |
+| "Parceiro repetido — já aparece na linha …" | O mesmo parceiro aparece duas vezes, mesmo escrito de outro jeito | Deixe só uma linha dele |
+| "Mais de um parceiro tem este nome: …" | Há cadastros diferentes com o mesmo nome | Em **Parceiros**, mude o nome de um deles. Depois, importe de novo |
 | "O arquivo passa do limite de … bytes." | O arquivo é grande demais | Confira se é o relatório certo, com uma semana só |
 | "O envio passa do limite de 2 MB." | O arquivo ou o texto colado é grande demais | Confira se é o relatório certo, com uma semana só |
 | "… não é um arquivo de texto." | O arquivo é uma planilha do Excel ou outro formato | Salve como CSV e envie de novo |
@@ -646,6 +649,7 @@ Nas tabelas abaixo, as reticências (…) ficam no lugar de um nome ou de um nú
 | O que aparece | Por que aparece | O que fazer |
 |---|---|---|
 | "Já existe um parceiro com o nome …" | O nome já está em uso | Clique em **Abrir o cadastro** para ver o que já existe |
+| "Este nome já existe, escrito de outro jeito: …" | Só mudam as maiúsculas, os acentos ou os espaços | Clique em **Abrir o cadastro** e edite o que já existe |
 | "Já existe uma categoria com o nome …" | A categoria já existe | Escolha essa categoria na lista |
 | "O parceiro … tem histórico e não pode ser excluído." | Excluí-lo mudaria os números das semanas passadas | Desative o parceiro |
 | "Já existe um usuário com o login …" | O login já está em uso | Escolha outro login |

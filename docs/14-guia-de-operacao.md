@@ -138,7 +138,7 @@ api/.venv/Scripts/python scripts/medir_painel.py        # o painel com 5.000 par
 api/.venv/Scripts/python scripts/medir_modelo.py        # o modelo contra as referências (H46)
 api/.venv/Scripts/python scripts/medir_otimizador.py    # o otimizador contra o guloso e o teto (H49)
 api/.venv/Scripts/python scripts/medir_assistente.py    # o assistente contra o modelo de verdade (H65 a H68)
-api/.venv/Scripts/python scripts/revisar_regras.py      # as regras RN01 a RN11, com o esperado e o que voltou (H99)
+api/.venv/Scripts/python scripts/revisar_regras.py      # as regras RN01 a RN12, com o esperado e o que voltou (H99)
 GIH_ADMIN_SENHA=... api/.venv/Scripts/python scripts/medir_telas.py   # as 30 telas: rolagem, axe e contraste (H76)
 ```
 

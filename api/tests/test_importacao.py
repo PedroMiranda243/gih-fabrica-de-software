@@ -10,7 +10,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.db import Sessao
-from app.modelos import Metrica, Parceiro, Perfil
+from app.modelos import Metrica, Parceiro, Perfil, Periodo
 
 PERIODO = {"periodo_inicio": "2026-09-07", "periodo_fim": "2026-09-13"}
 
@@ -222,6 +222,78 @@ Comércio Alfa;abacaxi;312
         assert s.scalars(select(Parceiro)).all() == []
     finally:
         s.close()
+
+
+# ------------------------------------------------ RN12 — um nome, um parceiro
+def _criar(*nomes: str) -> list[int]:
+    with Sessao() as s:
+        parceiros = [Parceiro(nome=n) for n in nomes]
+        s.add_all(parceiros)
+        s.commit()
+        return [p.id for p in parceiros]
+
+
+@pytest.mark.parametrize("no_relatorio", ["CASA AZUL", "Cása Âzul", "Casa   Azul"])
+def test_a_importacao_acha_o_parceiro_escrito_de_outro_jeito(analista, no_relatorio):
+    [parceiro] = _criar("Casa Azul")
+
+    texto = f"Parceiro;Faturamento;Pedidos\n{no_relatorio};100,00;5\n"
+
+    previa = analista.post("/api/importacoes/previa", json={**PERIODO, "texto": texto}).json()
+    r = importar(analista, texto=texto)
+
+    assert previa["parceiros_novos"] == []
+    assert r.status_code == 201
+    with Sessao() as s:
+        assert s.scalars(select(Metrica.parceiro_id)).all() == [parceiro]
+        assert s.scalars(select(Parceiro.nome)).all() == ["Casa Azul"]
+
+
+def test_a_linha_que_corresponde_a_dois_parceiros_e_recusada(analista):
+    """RN12 (#307): o sistema não escolhe um dos dois. A prévia e a gravação recusam a
+    mesma linha, e as outras entram."""
+    _criar("Casa Azul", "casa  azul", "Casa Verde")
+    texto = (
+        "Parceiro;Faturamento;Pedidos\n"
+        "sem valor;abc;1\n"
+        "CASA AZUL;100,00;5\n"
+        "Casa Verde;200,00;8\n"
+    )
+
+    previa = analista.post("/api/importacoes/previa", json={**PERIODO, "texto": texto}).json()
+
+    assert [x["nome"] for x in previa["reconhecidos"]] == ["Casa Verde"]
+    assert previa["parceiros_novos"] == []
+    # Na ordem do relatório, com as recusas da leitura.
+    assert [x["linha"] for x in previa["rejeitados"]] == [2, 3]
+    recusada = previa["rejeitados"][1]
+    assert recusada["conteudo"] == "CASA AZUL;100,00;5"
+    assert recusada["motivo"] == (
+        "Mais de um parceiro tem este nome: 'Casa Azul' e 'casa  azul'. "
+        "Corrija os cadastros e importe de novo."
+    )
+
+    gravada = importar(analista, texto=texto)
+
+    assert gravada.status_code == 201
+    assert (gravada.json()["total_gravado"], gravada.json()["total_rejeitado"]) == (1, 2)
+    with Sessao() as s:
+        nomes = s.scalars(
+            select(Parceiro.nome).join(Metrica, Metrica.parceiro_id == Parceiro.id)
+        ).all()
+        assert nomes == ["Casa Verde"]
+        assert len(s.scalars(select(Parceiro)).all()) == 3
+
+
+def test_se_so_houver_linhas_ambiguas_nada_e_gravado(analista):
+    _criar("Casa Azul", "casa azul")
+
+    r = importar(analista, texto="Parceiro;Faturamento;Pedidos\nCasa Azul;100,00;5\n")
+
+    assert r.status_code == 422
+    with Sessao() as s:
+        assert s.scalars(select(Metrica)).all() == []
+        assert s.scalars(select(Periodo)).all() == []
 
 
 def test_formato_nao_reconhecido_mostra_o_que_chegou(analista):

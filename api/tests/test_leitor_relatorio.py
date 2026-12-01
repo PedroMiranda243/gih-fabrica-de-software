@@ -391,6 +391,16 @@ def test_o_cabecalho_sem_dados_tambem_volta_cortado():
     assert e.value.primeiras_linhas == [cabecalho[:CONTEUDO_MOSTRADO] + "…"]
 
 
+@pytest.mark.parametrize("outro", ["casa azul", "CASA AZUL", "Cása Âzul", "Casa   Azul"])
+def test_o_mesmo_nome_de_outro_jeito_e_parceiro_repetido(outro):
+    """RN12 — antes, só os espaços das pontas eram ignorados."""
+    leitura = interpretar(f"Parceiro;Faturamento;Pedidos\nCasa Azul;10;1\n{outro};20;2\n")
+
+    assert [x.nome for x in leitura.reconhecidos] == ["Casa Azul"]
+    [repetida] = leitura.rejeitados
+    assert repetida.motivo == "Parceiro repetido — já aparece na linha 2."
+
+
 @pytest.mark.parametrize("linha", ["y" * 5000, "Alfa;" + "9" * 5000 + "x;1"])
 def test_toda_linha_longa_recusada_volta_cortada(linha):
     recusada = rejeicao(linha)

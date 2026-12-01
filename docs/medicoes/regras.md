@@ -1,16 +1,16 @@
-# Revisão das regras de negócio — RN01 a RN11
+# Revisão das regras de negócio — RN01 a RN12
 
 > **Gerado por `scripts/revisar_regras.py`. Não edite à mão:** rode o roteiro de novo.
 
 Cada regra de `docs/02-requisitos.md`, parte IV, contra o que o sistema faz: o cenário, o que a regra manda e o que a aplicação devolveu. O esperado está escrito no roteiro, deduzido da regra — não vem do código que se revisa.
 
-**Resultado: 79 de 79 conferências passaram, nas 11 regras.**
+**Resultado: 91 de 91 conferências passaram, nas 12 regras.**
 
 ## Ambiente
 
 | Item | Valor |
 |---|---|
-| Data | 29/11/2026 19:52 |
+| Data | 30/11/2026 17:39 |
 | Banco | `gih_regras` — **separado do banco de trabalho**, recriado a cada execução |
 | PostgreSQL | PostgreSQL 16.14 on x86_64-pc-linux-musl |
 | Python | 3.11.9 |
@@ -70,6 +70,7 @@ A Loja 14 está marcada como prospecção; as lojas 05 a 08 foram classificadas 
 | **RN09** — Queda prevista é entrar em risco, e o modelo exige histórico | 13 de 13 | ok |
 | **RN10** — O ganho esperado de uma ação soma crescimento e perda evitada | 2 de 2 | ok |
 | **RN11** — Quem recebe ação, e como as cotas contam | 12 de 12 | ok |
+| **RN12** — Um nome, um parceiro | 12 de 12 | ok |
 
 ## RN01 — Segmentação com precedência explícita
 
@@ -372,3 +373,35 @@ Um exemplo: Loja 02, Destaque na vitrine: 18625.00 × 0.1400 + 18625.00 × 0.047
 A Pizzaria Aurora não entrou no plano.
 
 O plano: 9 ações, 3 para a cauda longa (Loja 15, Loja 18, Loja 19) e 3 para a Padaria (Loja 05, Loja 06, Loja 07); custo de R$ 2000.00 e ganho esperado de R$ 15448.64.
+
+## RN12 — Um nome, um parceiro
+
+**Cenário.** Com a rede pronta, o analista tenta cadastrar a Loja 01 escrita de outro jeito e dar a uma loja o nome de outra. Depois, dois parceiros, "Casa Azul" e "CASA AZUL", são gravados direto no banco, como uma repetição antiga. Uma semana nova traz esse nome, a Loja 02 escrita de outro jeito e uma segunda linha dela.
+
+**Onde está no código.**
+
+- `api/app/texto.py`, `chave_do_nome`: a comparação, a mesma no cadastro e na importação
+- `api/app/rotas/parceiros.py`: a recusa aponta o parceiro que já usa o nome
+- `api/app/servico_importacao.py`: a linha de um nome com dois parceiros é recusada, na prévia e na gravação
+
+**Testes automatizados que a cobram.**
+
+- `api/tests/test_parceiros.py::test_o_nome_escrito_de_outro_jeito_e_o_mesmo_nome`
+- `api/tests/test_parceiros.py::test_corrigir_a_escrita_do_proprio_nome_e_permitido`
+- `api/tests/test_importacao.py::test_a_importacao_acha_o_parceiro_escrito_de_outro_jeito`
+- `api/tests/test_importacao.py::test_a_linha_que_corresponde_a_dois_parceiros_e_recusada`
+
+| O que se confere | Esperado | Voltou | |
+|---|---|---|---|
+| LÓJA 01, com mais espaços, é a Loja 01: o cadastro é recusado | 409 | 409 | ok |
+| e a recusa aponta a Loja 01 | Loja 01, 1 | Loja 01, 1 | ok |
+| dar à Loja 05 o nome da Loja 06, escrito de outro jeito, também | 409 | 409 | ok |
+| e a Loja 05 continua com o nome dela | Loja 05 | Loja 05 | ok |
+| corrigir a escrita do próprio nome é permitido | 200, LOJA 05 | 200, LOJA 05 | ok |
+| um nome parecido, mas diferente, é aceito | 201 | 201 | ok |
+| no total, só esse parceiro foi criado | 23 | 23 | ok |
+| na prévia, só a Loja 02 entra, e ela não é nova | LÓJA 02, nenhum | LÓJA 02, nenhum | ok |
+| as outras duas linhas são recusadas, cada uma com o seu motivo | 2: Mais de um parceiro tem este nome: 'Casa Azul' e 'CASA AZUL'. Corrija os cadastros e importe de novo.; 4: Parceiro repetido — já aparece na linha 3. | 2: Mais de um parceiro tem este nome: 'Casa Azul' e 'CASA AZUL'. Corrija os cadastros e importe de novo.; 4: Parceiro repetido — já aparece na linha 3. | ok |
+| a gravação faz o mesmo: uma linha gravada e duas recusadas | 1, 2 | 1, 2 | ok |
+| e o faturamento da semana é da Loja 02 | Loja 02 | Loja 02 | ok |
+| a importação não criou nenhum parceiro | 25 | 25 | ok |

@@ -14,7 +14,7 @@ aparece na frente da banca.
 | [`nucleo.md`](nucleo.md) | O núcleo no contêiner: o OpenMP e a GPU contra o C++ serial, a transferência e o kernel de avaliação | H53b a H54c (RNF01, RNF02) |
 | [`acessibilidade.md`](acessibilidade.md) | As telas a 768 e a 1440 px, o axe no navegador nos dois temas e o contraste dos tokens | H76 (RNF21, RNF22) |
 | [`assistente.md`](assistente.md) | O assistente contra o modelo de verdade: a leitura das perguntas, os números inventados e a abstenção | H65 a H68 (RF41 a RF43) |
-| [`regras.md`](regras.md) | As regras de negócio RN01 a RN11 contra o que o sistema faz: o cenário, o esperado e o que voltou | H99 |
+| [`regras.md`](regras.md) | As regras de negócio RN01 a RN12 contra o que o sistema faz: o cenário, o esperado e o que voltou | H99 |
 
 ## Como refazer
 

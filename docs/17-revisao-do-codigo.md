@@ -134,6 +134,7 @@ Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada 
 | O aviso de que a GPU compensa nas campanhas grandes ([#351](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/351)) | Ele se perdeu na interface nova e só foi notado depois da revisão. Agora aparece ao escolher a GPU |
 | Errar a senha atual, na troca de senha, não tinha limite nem registro ([#308](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/308)) | Cada erro entra na auditoria, e cinco seguidos encerram só aquela sessão. A regra foi aprovada na issue e está no RNF11 |
 | O tamanho do corpo do pedido antes do login ([#309](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/309)) | A API guarda no máximo 2 MB, descarta o resto e responde 413, mesmo quando o pedido não diz o tamanho ou mente. Antes, num teste sem login, ela lia e guardava os 8 MB enviados |
+| Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços ([#307](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/307)) | A regra foi aprovada na issue e virou a RN12. O cadastro recusa o nome escrito de outro jeito, e a importação usa o parceiro que já existe. Se houver dois com o mesmo nome, ela recusa a linha em vez de escolher um. Não houve mudança no banco |
 
 ## O que ficou, e por quê
 
@@ -141,7 +142,6 @@ Estes itens ficaram de fora da 1.0.0-rc.2 e foram corrigidos na **1.0.0**, cada 
 
 | Item | Por que não foi feito agora |
 |---|---|
-| Nomes de parceiro que só diferem em maiúsculas, acentos ou espaços (#307) | Precisa de uma regra de negócio e talvez de uma mudança no banco |
 | A trava que impede o sistema de ficar sem administrador (#21) | Ela já existe e tem teste, mas falta o aval da equipe, pedido na issue |
 
 ### Fica para depois da entrega

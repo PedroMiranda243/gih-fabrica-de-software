@@ -13,7 +13,7 @@ from datetime import date, datetime
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.leitor_relatorio import Leitura, LinhaLida, interpretar
+from app.leitor_relatorio import Leitura, LinhaLida, LinhaRejeitada, interpretar
 from app.modelos import (
     HistoricoSegmento,
     Importacao,
@@ -27,7 +27,7 @@ from app.modelos import (
 )
 from app.servico_segmentacao import reprocessar_desde
 from app.sugestao_categoria import categorias_ativas, sugerir
-from app.texto import normalizar
+from app.texto import chave_do_nome
 
 
 @dataclass
@@ -50,6 +50,9 @@ class Analise:
     leitura: Leitura
     parceiros_novos: list[str]
     existente: PeriodoExistente | None
+    # Só os nomes que são de um parceiro só. A gravação usa este índice, e não outra
+    # consulta, para gravar nos mesmos parceiros que acabou de conferir.
+    parceiros: dict[str, Parceiro]
 
     @property
     def periodo_ja_importado(self) -> bool:
@@ -68,14 +71,39 @@ class PeriodoJaImportado(Exception):
         self.existente = existente
 
 
-def _indice_de_parceiros(s: Session) -> dict[str, Parceiro]:
-    """Todos os parceiros, indexados pelo nome normalizado, **em uma consulta**.
+def _indice_de_parceiros(s: Session) -> dict[str, list[Parceiro]]:
+    """Todos os parceiros, pela chave do nome (RN12), **em uma consulta**.
 
     Buscar parceiro por parceiro funcionaria com 100 e morreria com 10.000, que
     é a carga do RNF04 — a armadilha do N+1 já está registrada no CLAUDE.md
     para a segmentação, e vale igual aqui.
+
+    É uma lista por nome: a base pode ter dois parceiros com o mesmo nome, de antes da
+    RN12 ou de dois cadastros feitos ao mesmo tempo. Um dicionário de um só ficaria com
+    o último lido, e a semana iria para ele sem aviso (#307).
     """
-    return {normalizar(p.nome): p for p in s.scalars(select(Parceiro))}
+    indice: dict[str, list[Parceiro]] = {}
+    for parceiro in s.scalars(select(Parceiro).order_by(Parceiro.id)):
+        indice.setdefault(chave_do_nome(parceiro.nome), []).append(parceiro)
+    return indice
+
+
+def _recusar_nomes_ambiguos(leitura: Leitura, indice: dict[str, list[Parceiro]]) -> None:
+    """A linha cujo nome é de mais de um parceiro vira rejeição, com os nomes (RN12)."""
+    reconhecidos: list[LinhaLida] = []
+    for linha in leitura.reconhecidos:
+        donos = indice.get(chave_do_nome(linha.nome), [])
+        if len(donos) < 2:
+            reconhecidos.append(linha)
+            continue
+        nomes = [repr(p.nome) for p in donos]
+        motivo = (
+            f"Mais de um parceiro tem este nome: {', '.join(nomes[:-1])} e {nomes[-1]}. "
+            "Corrija os cadastros e importe de novo."
+        )
+        leitura.rejeitados.append(LinhaRejeitada(linha.linha, linha.conteudo, motivo))
+    leitura.reconhecidos = reconhecidos
+    leitura.rejeitados.sort(key=lambda r: r.linha)
 
 
 def analisar(s: Session, texto: str, inicio: date, fim: date) -> Analise:
@@ -84,18 +112,22 @@ def analisar(s: Session, texto: str, inicio: date, fim: date) -> Analise:
     Pode ser repetida à vontade: é consulta.
     """
     leitura = interpretar(texto)
-    existentes = _indice_de_parceiros(s)
+    indice = _indice_de_parceiros(s)
+    _recusar_nomes_ambiguos(leitura, indice)
 
     novos: list[str] = []
     vistos: set[str] = set()
     for linha in leitura.reconhecidos:
-        chave = normalizar(linha.nome)
-        if chave not in existentes and chave not in vistos:
+        chave = chave_do_nome(linha.nome)
+        if chave not in indice and chave not in vistos:
             vistos.add(chave)
             novos.append(linha.nome)
 
     return Analise(
-        leitura=leitura, parceiros_novos=novos, existente=_o_que_ja_ocupa(s, inicio, fim)
+        leitura=leitura,
+        parceiros_novos=novos,
+        existente=_o_que_ja_ocupa(s, inicio, fim),
+        parceiros={chave: donos[0] for chave, donos in indice.items() if len(donos) == 1},
     )
 
 
@@ -175,7 +207,7 @@ def gravar(
     s.add(importacao)
     s.flush()
 
-    parceiros = _indice_de_parceiros(s)
+    parceiros = dict(analise.parceiros)
     categorias = categorias_ativas(s)
     for nome in analise.parceiros_novos:
         # A categoria vem da regra da RN05 (H27) quando o nome aponta uma só, e
@@ -189,7 +221,7 @@ def gravar(
             origem_categoria=OrigemCategoria.INFERIDA if sugerida else None,
         )
         s.add(novo)
-        parceiros[normalizar(nome)] = novo
+        parceiros[chave_do_nome(nome)] = novo
     s.flush()
 
     for linha in analise.leitura.reconhecidos:
@@ -248,7 +280,7 @@ def _gravar_metrica(
     # parcelas que o originam na primeira correção de dado.
     s.add(
         Metrica(
-            parceiro_id=parceiros[normalizar(linha.nome)].id,
+            parceiro_id=parceiros[chave_do_nome(linha.nome)].id,
             periodo_id=periodo_id,
             importacao_id=importacao_id,
             faturamento=linha.faturamento,

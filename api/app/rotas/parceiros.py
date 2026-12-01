@@ -62,7 +62,7 @@ from app.modelos import (
     StatusComercial,
     Usuario,
 )
-from app.texto import para_busca
+from app.texto import chave_do_nome, para_busca
 
 router = APIRouter(
     prefix="/api/parceiros",
@@ -503,6 +503,9 @@ def criar(
     autor: UsuarioAtual,
 ) -> Parceiro:
     _categoria_existe(s, dados.categoria_id)
+    existente = _com_o_mesmo_nome(s, dados.nome)
+    if existente is not None:
+        raise _nome_em_uso(dados.nome, existente)
     parceiro = Parceiro(
         nome=dados.nome,
         categoria_id=dados.categoria_id,
@@ -518,12 +521,12 @@ def criar(
     try:
         s.flush()
     except IntegrityError as e:
-        # O nome é único no banco. Conferir antes com um SELECT deixaria uma
-        # janela entre a conferência e a gravação — deixar o banco recusar é o
-        # único jeito sem corrida (UC04, E1).
+        # Entre a conferência acima e a gravação, outro cadastro pode entrar com o mesmo
+        # nome. Com a mesma grafia, o banco recusa este aqui (UC04, E1). Com outra, os
+        # dois ficam, e a importação recusa as linhas desse nome (RN12).
         s.rollback()
         if _violou_o_nome(e):
-            raise _nome_em_uso(s, dados.nome) from e
+            raise _nome_em_uso(dados.nome, _com_o_mesmo_nome(s, dados.nome)) from e
         raise
 
     auditoria.registrar(
@@ -562,6 +565,12 @@ def editar(
     }
 
     if dados.nome is not None:
+        # Corrigir a escrita do próprio nome é permitido. É também o que deixa editar dois
+        # parceiros que já tinham o mesmo nome, para alguém resolver a repetição (RN12).
+        if chave_do_nome(dados.nome) != chave_do_nome(parceiro.nome):
+            existente = _com_o_mesmo_nome(s, dados.nome, exceto=parceiro.id)
+            if existente is not None:
+                raise _nome_em_uso(dados.nome, existente)
         parceiro.nome = dados.nome
     if dados.status is not None:
         parceiro.status = dados.status
@@ -584,7 +593,8 @@ def editar(
     except IntegrityError as e:
         s.rollback()
         if _violou_o_nome(e):
-            raise _nome_em_uso(s, dados.nome) from e
+            existente = _com_o_mesmo_nome(s, dados.nome, exceto=parceiro_id)
+            raise _nome_em_uso(dados.nome, existente) from e
         raise
 
     _auditar_edicao(s, parceiro, anterior, autor_id=autor.id, origem=origem)
@@ -673,18 +683,39 @@ def _categoria_existe(s: Session, categoria_id: int | None) -> None:
         )
 
 
-def _nome_em_uso(s: Session, nome: str) -> HTTPException:
+def _com_o_mesmo_nome(s: Session, nome: str, exceto: int | None = None) -> Parceiro | None:
+    """O parceiro que já tem este nome, mesmo escrito de outro jeito (RN12).
+
+    `nome_normalizado` não junta os espaços repetidos, e por isso a consulta os junta. Se
+    houver mais de um, a grafia exata vem primeiro: é a que o banco recusaria.
+    """
+    consulta = select(Parceiro).where(
+        func.regexp_replace(Parceiro.nome_normalizado, r"\s+", " ", "g") == chave_do_nome(nome)
+    )
+    if exceto is not None:
+        consulta = consulta.where(Parceiro.id != exceto)
+    return s.scalar(consulta.order_by((Parceiro.nome == nome).desc(), Parceiro.id).limit(1))
+
+
+def _nome_em_uso(nome: str, existente: Parceiro | None) -> HTTPException:
     """A recusa **aponta o parceiro que já usa o nome** (UC04, E1).
 
     Sem isso, o usuário fica entre duas adivinhações: se o outro cadastro é o
     mesmo parceiro, ou se é outro com nome parecido. Com o existente na
     resposta, a tela oferece abri-lo.
     """
-    existente = s.scalar(select(Parceiro).where(Parceiro.nome == nome))
     detalhe = {
         "erro": f"Já existe um parceiro com o nome {nome!r}.",
         "ajuda": "Corrija o nome, ou abra o cadastro existente e edite-o em vez de criar outro.",
     }
+    if existente is not None and existente.nome != nome:
+        detalhe = {
+            "erro": f"Este nome já existe, escrito de outro jeito: {existente.nome!r}.",
+            "ajuda": (
+                "Nomes que só mudam em maiúsculas, acentos ou espaços são o mesmo nome. "
+                "Abra o cadastro existente e edite-o em vez de criar outro."
+            ),
+        }
     if existente is not None:
         detalhe["existente"] = {"id": existente.id, "nome": existente.nome}
     return HTTPException(status_code=status.HTTP_409_CONFLICT, detail=detalhe)
