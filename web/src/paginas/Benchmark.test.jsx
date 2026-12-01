@@ -80,6 +80,29 @@ describe("o benchmark (RF33)", () => {
     expect((await screen.findAllByText(/passo 2 de 12/)).length).toBeGreaterThan(0);
   });
 
+  it("com dois modos quase empatados, um nome não cobre o outro (#362)", async () => {
+    // Os tempos medidos com 10.000 parceiros: a GPU e o OpenMP terminaram quase juntos.
+    const tempos = { PYTHON: 124.445, CPP_SERIAL: 1.568, OPENMP: 0.24, GPU: 0.224 };
+    const estado = amostra("GET_api_benchmark");
+    estado.ultima = {
+      ...estado.ultima,
+      escalabilidade: {
+        acoes: 5,
+        series: Object.entries(tempos).map(([coluna, media_s]) => ({ coluna, pontos: [{ parceiros: 10000, media_s, execucao_id: 2 }] })),
+      },
+    };
+    const { container } = abrir("/benchmark", { rotas: ROTAS({ "GET /api/benchmark": { corpo: estado } }) });
+
+    await screen.findByRole("heading", { name: "Resultado" });
+    const nomes = [...container.querySelectorAll(".serie__nome")];
+    const altura = Object.fromEntries(nomes.map((n) => [n.textContent, Number(n.getAttribute("y"))]));
+    expect(Object.keys(altura)).toHaveLength(4);
+    const emOrdem = Object.values(altura).sort((a, b) => a - b);
+    emOrdem.slice(1).forEach((y, i) => expect(y - emOrdem[i]).toBeGreaterThanOrEqual(16));
+    // A GPU foi a mais rápida, e o nome dela continua embaixo do nome do OpenMP.
+    expect(altura.GPU).toBeGreaterThan(altura.OpenMP);
+  });
+
   it("o gráfico de escala logarítmica tem a descrição em texto e a tabela dos números a um clique", async () => {
     const usuario = userEvent.setup();
     abrir("/benchmark", { rotas: ROTAS() });

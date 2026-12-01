@@ -23,6 +23,35 @@ export function marcas(min, max, quantas = 4) {
   return lista;
 }
 
+/**
+ * Afasta as posições que ficariam a menos de `distancia` uma da outra, sem trocar a
+ * ordem delas nem sair de [min, max]. As que já estão longe ficam onde estão.
+ *
+ * Quem se cobre forma um grupo, centrado na média do que cada um pedia. Se o grupo
+ * encosta no vizinho, os dois viram um só.
+ */
+export function afastar(posicoes, distancia, [min, max]) {
+  const alto = (grupo) => {
+    const tamanho = (grupo.itens.length - 1) * distancia;
+    const pedido = grupo.soma / grupo.itens.length - tamanho / 2;
+    return Math.max(min, Math.min(max - tamanho, pedido));
+  };
+  const baixo = (grupo) => alto(grupo) + (grupo.itens.length - 1) * distancia;
+  const grupos = [];
+  const emOrdem = posicoes.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y || a.i - b.i);
+  for (const { y, i } of emOrdem) {
+    grupos.push({ itens: [i], soma: y });
+    while (grupos.length > 1 && alto(grupos.at(-1)) - baixo(grupos.at(-2)) < distancia) {
+      const ultimo = grupos.pop();
+      grupos.at(-1).itens.push(...ultimo.itens);
+      grupos.at(-1).soma += ultimo.soma;
+    }
+  }
+  const saida = [...posicoes];
+  for (const grupo of grupos) grupo.itens.forEach((i, n) => (saida[i] = alto(grupo) + n * distancia));
+  return saida;
+}
+
 /** Escala logarítmica de base 10. */
 export function escalaLog([d0, d1], [r0, r1]) {
   const l0 = Math.log10(d0);

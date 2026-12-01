@@ -7,10 +7,12 @@
 import { useId, useState } from "react";
 
 import { comoInteiro, comoTempo, ORDEM_COLUNAS, ROTULO_COLUNA } from "../formato";
-import { escalaLinear, escalaLog, marcasLog } from "./escala";
+import { afastar, escalaLinear, escalaLog, marcasLog } from "./escala";
 import { useLargura } from "./useLargura";
 
 const MARGEM = { topo: 20, direita: 96, base: 40, esquerda: 70 };
+// A altura da linha do nome (13 px), com uma folga pequena.
+const ENTRE_NOMES = 16;
 
 export function Marcador({ coluna, x, y, r = 5 }) {
   const cls = `serie-marca serie-marca--${coluna.toLowerCase()}`;
@@ -32,6 +34,10 @@ export default function GraficoEscalabilidade({ escalabilidade, altura = 320 }) 
   const y = escalaLog([ticks[0], ticks[ticks.length - 1]], [altura - MARGEM.base, MARGEM.topo]);
   const um = tamanhos.length === 1;
   const x = um ? () => (MARGEM.esquerda + largura - MARGEM.direita) / 2 : escalaLinear([tamanhos[0], tamanhos[tamanhos.length - 1]], [MARGEM.esquerda + 12, largura - MARGEM.direita - 12]);
+
+  // Dois modos com quase o mesmo tempo teriam um nome em cima do outro (#362).
+  const finais = series.map((s) => s.pontos.reduce((a, b) => (b.parceiros > a.parceiros ? b : a)));
+  const alturas = afastar(finais.map((p) => y(p.media_s)), ENTRE_NOMES, [MARGEM.topo, altura - MARGEM.base]);
 
   const descricao = `Tempo médio de cada modo pelo número de parceiros, em escala logarítmica. ${series
     .map((s) => `${ROTULO_COLUNA[s.coluna]}: ${s.pontos.map((p) => `${comoTempo(p.media_s)} com ${comoInteiro(p.parceiros)}`).join("; ")}`)
@@ -70,16 +76,15 @@ export default function GraficoEscalabilidade({ escalabilidade, altura = 320 }) 
           </text>
         </g>
         {foco !== null && <line className="grafico__mira" x1={x(foco)} x2={x(foco)} y1={MARGEM.topo} y2={altura - MARGEM.base} />}
-        {series.map((s) => {
+        {series.map((s, n) => {
           const pts = [...s.pontos].sort((a, b) => a.parceiros - b.parceiros);
-          const fim = pts[pts.length - 1];
           return (
             <g key={s.coluna} className={`serie serie--${s.coluna.toLowerCase()}`}>
               {pts.length > 1 && <polyline className="serie__linha" points={pts.map((p) => `${x(p.parceiros)},${y(p.media_s)}`).join(" ")} />}
               {pts.map((p) => (
                 <Marcador key={p.parceiros} coluna={s.coluna} x={x(p.parceiros)} y={y(p.media_s)} />
               ))}
-              <text className="serie__nome" x={x(fim.parceiros) + 12} y={y(fim.media_s)} dy="0.32em">
+              <text className="serie__nome" x={x(finais[n].parceiros) + 12} y={alturas[n]} dy="0.32em">
                 {ROTULO_COLUNA[s.coluna]}
               </text>
             </g>
