@@ -166,6 +166,14 @@ def test_o_manual_diz_a_versao_do_sistema_que_descreve(manual: Path):
     assert f"para o sistema na versão {VERSAO}\n" in cabecalho
 
 
+def test_a_interface_e_a_api_tem_a_mesma_versao():
+    pacote = json.loads(_ler(RAIZ / "web" / "package.json"))
+    trava = json.loads(_ler(RAIZ / "web" / "package-lock.json"))
+
+    assert pacote["version"] == VERSAO
+    assert [trava["version"], trava["packages"][""]["version"]] == [VERSAO] * 2
+
+
 @pytest.mark.parametrize("manual", MANUAIS, ids=lambda m: m.name)
 def test_toda_imagem_existe_e_tem_texto_alternativo_e_legenda(manual: Path):
     imagens = IMAGEM.findall(_ler(manual))

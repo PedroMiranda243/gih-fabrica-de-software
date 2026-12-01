@@ -6,7 +6,7 @@
  */
 import { useId, useMemo, useState } from "react";
 
-import { comoData, comoDiaMes, comoDinheiro, comoDinheiroCurto, comoDinheiroDoPonto, comoInteiro, comoPeriodo } from "../formato";
+import { comoData, comoDiaMes, comoDinheiro, comoDinheiroCurto, comoDinheiroDoPonto, comoPeriodo, plural } from "../formato";
 import { escalaLinear, marcas } from "./escala";
 import { useLargura } from "./useLargura";
 
@@ -80,7 +80,7 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
   }
 
   const descricao = ultimo
-    ? `${rotulo}: ${dados.length} períodos, de ${comoData(dados[0].periodo.data_inicio)} a ${comoData(dados[dados.length - 1].periodo.data_fim)}. Mínimo de ${formatoValor(minV)} e máximo de ${formatoValor(maxV)}; no último período medido, ${formatoValor(ultimo.v)}.${temLacuna ? " Há período sem medição, e a linha se interrompe nele." : ""}${estimativa ? ` Estimativa do modelo para o próximo período: ${formatoValor(estimativa.valor)}.` : ""}`
+    ? `${rotulo}: ${plural(dados.length, "período", "períodos")}, de ${comoData(dados[0].periodo.data_inicio)} a ${comoData(dados[dados.length - 1].periodo.data_fim)}. Mínimo de ${formatoValor(minV)} e máximo de ${formatoValor(maxV)}; no último período medido, ${formatoValor(ultimo.v)}.${temLacuna ? " Há período sem medição, e a linha se interrompe nele." : ""}${estimativa ? ` Estimativa do modelo para o próximo período: ${formatoValor(estimativa.valor)}.` : ""}`
     : `${rotulo}: sem valores medidos.`;
 
   const focado = foco === null ? null : foco < dados.length ? dados[foco] : { estimativa: true };
@@ -154,7 +154,7 @@ export default function GraficoSerie({ pontos, altura = 280, estimativa = null, 
             <>
               <strong>{comoPeriodo(focado.periodo)}</strong>
               <span>{focado.v === null ? "Sem medição neste período" : formatoValor(focado.v)}</span>
-              {focado.bruto.pedidos !== undefined && focado.v !== null && <span>{comoInteiro(focado.bruto.pedidos)} pedidos</span>}
+              {focado.bruto.pedidos !== undefined && focado.v !== null && <span>{plural(focado.bruto.pedidos, "pedido", "pedidos")}</span>}
             </>
           )}
         </div>

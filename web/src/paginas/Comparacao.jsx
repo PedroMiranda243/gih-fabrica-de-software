@@ -12,7 +12,7 @@ import { Segmento } from "../componentes/Dados";
 import { Carregando, ErroDaTela, Nota, Vazio } from "../componentes/Estados";
 import { CaixaDeTabela, Trilha } from "../componentes/Lista";
 import { useTitulo } from "../componentes/Titulo";
-import { comoData, comoDataHora, comoDinheiro, comoFracao, comoInteiro, cotasDoPedido, ROTULO_MODO_CURTO, ROTULO_PARAMETRO } from "../formato";
+import { comoData, comoDataHora, comoDinheiro, comoFracao, comoInteiro, cotasDoPedido, plural, ROTULO_MODO_CURTO, ROTULO_PARAMETRO } from "../formato";
 
 function comSinalDinheiro(v) {
   const n = Number(v);
@@ -205,12 +205,14 @@ export default function Comparacao() {
               Parceiro a parceiro
             </h2>
             <p className="bloco__sub">
-              {comoInteiro(c.resumo.mudaram)} mudaram de ação · {comoInteiro(c.resumo.so_a)} só no A · {comoInteiro(c.resumo.so_b)} só no B · {comoInteiro(c.resumo.iguais)} iguais
+              {plural(c.resumo.mudaram, "mudou", "mudaram")} de ação · {comoInteiro(c.resumo.so_a)} só no A · {comoInteiro(c.resumo.so_b)} só no B · {plural(c.resumo.iguais, "igual", "iguais")}
             </p>
           </div>
           {iguais.length > 0 && (
             <button type="button" className="botao botao--secundario botao--pequeno" aria-expanded={mostrarIguais} onClick={() => setMostrarIguais((m) => !m)}>
-              {mostrarIguais ? "Esconder os que ficaram iguais" : `Mostrar também os ${comoInteiro(iguais.length)} que ficaram iguais`}
+              {iguais.length === 1
+                ? `${mostrarIguais ? "Esconder" : "Mostrar também"} o que ficou igual`
+                : mostrarIguais ? "Esconder os que ficaram iguais" : `Mostrar também os ${comoInteiro(iguais.length)} que ficaram iguais`}
             </button>
           )}
         </div>

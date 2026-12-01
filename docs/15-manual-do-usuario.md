@@ -1,7 +1,7 @@
 # 15 — Manual do Usuário
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.0 — 29/11/2026 · H111, Sprint 11 · para o sistema na versão 1.0.0-rc.2
+**Versão:** 1.1 — 01/12/2026 · H111, Sprint 11, e H116, Sprint 12 · para o sistema na versão 1.0.0
 **Responsáveis:** Marcio (texto), Ingryd (telas), João Pedro (teste que compara o manual com o sistema)
 
 As imagens ficam em [`docs/manual/telas/`](manual/telas/) e são tiradas do sistema por

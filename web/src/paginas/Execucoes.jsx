@@ -14,7 +14,7 @@ import Icone from "../componentes/Icone";
 import { CaixaDeTabela, Paginacao } from "../componentes/Lista";
 import Seletor from "../componentes/Seletor";
 import { useTitulo } from "../componentes/Titulo";
-import { comoDataHora, comoDinheiro, comoFracao, comoInteiro, comoMilissegundos, cotasDoPedido, plural, ROTULO_MODO_CURTO, ROTULO_RESTRICAO } from "../formato";
+import { comoDataHora, comoDinheiro, comoFracao, comoMilissegundos, cotasDoPedido, plural, ROTULO_MODO_CURTO, ROTULO_RESTRICAO } from "../formato";
 
 const TAMANHO = 20;
 const CHAVES = ["resultado", "modo", "autor", "de", "ate"];
@@ -141,7 +141,7 @@ export default function Execucoes() {
                               célula, ela deixa de ser célula e o fio da linha se parte (#277). */}
                           <div className="parametros">
                             <span>{comoDinheiro(e.parametros.orcamento)}</span>
-                            <span>até {comoInteiro(e.parametros.maximo_acoes)} ações</span>
+                            <span>até {plural(e.parametros.maximo_acoes, "ação", "ações")}</span>
                             {e.parametros.cota_cauda_longa !== null && <span>cauda longa {comoFracao(e.parametros.cota_cauda_longa, 0)}</span>}
                             {cotasDoPedido(e).map((t) => (
                               <span key={t}>{t}</span>

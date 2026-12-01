@@ -6,7 +6,7 @@
 import { Link } from "react-router-dom";
 
 import { tem, useSessao } from "../api/contextoSessao";
-import { comoData, comoDinheiro, comoInteiro, comoMilissegundos, ROTULO_MODO_CURTO, ROTULO_RESTRICAO } from "../formato";
+import { comoData, comoDinheiro, comoInteiro, comoMilissegundos, plural, ROTULO_MODO_CURTO, ROTULO_RESTRICAO } from "../formato";
 import { Ausente, Dinheiro, Estimativa, Segmento } from "./Dados";
 import { ErroDaAcao, Nota, Vazio } from "./Estados";
 import Icone from "./Icone";
@@ -78,7 +78,7 @@ export default function PlanoDeCampanha({ execucao, novo = false, comMensagens =
           </div>
           <div>
             <dt>Folga</dt>
-            <dd>{comoDinheiro(e.folga_orcamento)} e {comoInteiro(e.folga_acoes)} ações</dd>
+            <dd>{comoDinheiro(e.folga_orcamento)} e {plural(e.folga_acoes, "ação", "ações")}</dd>
           </div>
           <div>
             <dt>Aplicação</dt>

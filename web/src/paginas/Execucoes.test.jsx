@@ -19,6 +19,14 @@ describe("as execuções do otimizador", () => {
     expect(tabela).toHaveTextContent("05/10/2026");
   });
 
+  it("com o máximo de uma ação, o texto fica no singular (#358)", async () => {
+    const corpo = amostra("GET_api_otimizacoes");
+    corpo.itens[0].parametros.maximo_acoes = 1;
+    abrir("/execucoes", { rotas: { "GET /api/otimizacoes": { corpo } } });
+
+    expect((await screen.findAllByText("até 1 ação")).length).toBeGreaterThan(0);
+  });
+
   it("filtra por resultado, modo, autor e data, e o filtro vai para a API (RF51)", async () => {
     const usuario = userEvent.setup();
     const { chamadas } = abrir("/execucoes", { rotas: ROTAS() });

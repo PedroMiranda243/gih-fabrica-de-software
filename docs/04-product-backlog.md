@@ -2,7 +2,7 @@
 
 **Projeto:** Growth Intelligence Hub (GIH)
 **Sprint:** 1 — Planejamento e Descoberta
-**Versão:** 2.8 — 28/11/2026 · as histórias da Sprint 11 acadêmica, de documentação e organização, e uma nota sobre os critérios que são da Sprint 1 (2.7 — 25/11/2026, as histórias da Sprint 10 acadêmica, a Release Candidate, e o E9 e o total dos épicos com as da Sprint 09, que a 2.6 não somou; 2.6 — 26/10/2026, as histórias da Sprint 09 acadêmica, de testes e documentação; 2.5 — 22/10/2026, a H103, da interface refeita; 2.4 — 04/10/2026, a H102, do acesso remoto por rede privada; 2.3 — 02/10/2026, as histórias da Sprint 08 acadêmica; 2.2 — 01/10/2026, as da Sprint 07; 2.1 — 30/09/2026, as da Sprint 06; 2.0 — 15/09/2026, sprints semanais)
+**Versão:** 2.9 — 01/12/2026 · as histórias da Sprint 12 acadêmica e da entrega final (2.8 — 28/11/2026, as histórias da Sprint 11 acadêmica, de documentação e organização, e uma nota sobre os critérios que são da Sprint 1; 2.7 — 25/11/2026, as histórias da Sprint 10 acadêmica, a Release Candidate, e o E9 e o total dos épicos com as da Sprint 09, que a 2.6 não somou; 2.6 — 26/10/2026, as histórias da Sprint 09 acadêmica, de testes e documentação; 2.5 — 22/10/2026, a H103, da interface refeita; 2.4 — 04/10/2026, a H102, do acesso remoto por rede privada; 2.3 — 02/10/2026, as histórias da Sprint 08 acadêmica; 2.2 — 01/10/2026, as da Sprint 07; 2.1 — 30/09/2026, as da Sprint 06; 2.0 — 15/09/2026, sprints semanais)
 
 ---
 
@@ -45,8 +45,8 @@ tabela da *Distribuição por sprint*.
 | **E6** | Otimização, paralelismo e GPU | 88 | 3–11, S07 |
 | **E7** | Central de comunicação | 26 | 12 |
 | **E8** | Assistente analítico | 21 | 12–13 |
-| **E9** | Qualidade, documentação e entrega | 137 | 2–13, S06, S08, pós-S08, S09, S10, S11 |
-| | **Total** | **540** | |
+| **E9** | Qualidade, documentação e entrega | 148 | 2–13, S06, S08, pós-S08, S09, S10, S11, S12, final |
+| | **Total** | **551** | |
 
 ---
 
@@ -220,6 +220,9 @@ tabela da *Distribuição por sprint*.
 | **H113** | Como avaliador, quero que os documentos digam o que o sistema faz hoje, para confiar neles. | M | 5 | S11 | Cada contradição e cada trecho vencido corrigido, registrado como pendência ou descartado com o motivo; cada número conferido no código ou nas evidências; ADR com adendo, e não reescrita; links e âncoras válidos |
 | **H114** | Como equipe, quero o código revisado, sem sobras, e com os problemas corrigidos, para entregar uma versão final estável. | M | 8 | S11 | RNF09, RNF12, RNF18, RNF19, RNF25; cada defeito corrigido com a sua issue e o seu teste, e o que não foi corrigido, com o motivo; o código sem uso removido; a versão 1.0.0-rc.2 verificada por inteiro e instalada do zero; `docs/17-revisao-do-codigo.md` |
 | **H115** | Como avaliador, quero o repositório organizado e sem sobras, para entender, executar e avaliar o projeto. | S | 3 | S11 | RNF25; os direitos autorais e a orientação de segurança em arquivos próprios; o README com os manuais e as entregas em dia; os ramos já mesclados apagados, com a lista salva antes; os marcos concluídos fechados; o processo descrito como ele é |
+| **H116** | Como avaliador, quero a versão 1.0.0 corrigida, verificada e congelada, para avaliar um sistema pronto. | M | 5 | S12 | Os defeitos conhecidos corrigidos, ou registrados com o motivo; a tag e o Release; as suítes, a rodada final e a instalação do zero na mesma versão; nada do produto muda depois da tag |
+| **H117** | Como equipe, quero ensaiar a demonstração do começo ao fim, com o sistema rodando, para gravar os vídeos sem surpresa. | M | 3 | S12 | A demonstração preparada e conferida por script; o ensaio com o tempo de cada bloco, os papéis e os problemas, registrado por quem participou; nenhum registro escrito por outra pessoa |
+| **H118** | Como avaliador, quero um registro final curto, com todos os links, para achar o sistema, os documentos e os vídeos. | M | 3 | Final | O PDF com os itens do enunciado; cada link aberto sem login; os documentos da versão 1.0.0; o código da `main` igual ao da tag. Os vídeos continuam na H74 e na H75 |
 
 ---
 
@@ -250,7 +253,9 @@ Detalhamento e datas em [05 — Cronograma](05-cronograma.md).
 | **S09** | Sprint 09 acadêmica — testes funcionais, de validação e de navegação, e a documentação atualizada | H104, H105, H106 | 11 |
 | **S10** | Sprint 10 acadêmica — a Release Candidate: a API documentada, o banco final, o README e a versão verificada do zero | H107, H108, H109, H110 | 16 |
 | **S11** | Sprint 11 acadêmica — os manuais, a documentação coerente, a revisão do código e o GitHub organizado | H111, H112, H113, H114, H115 | 29 |
-| | | **Total** | **540** |
+| **S12** | Sprint 12 acadêmica — a versão 1.0.0, o congelamento e o ensaio | H116, H117 | 8 |
+| **Final** | Entrega final acadêmica — o registro com os links | H118 | 3 |
+| | | **Total** | **551** |
 
 > Nas 12 sprints de construção, da 2 à 13, a média planejada é de **30,2 pontos por semana** (362 pontos),
 > contra uma capacidade nominal de ~40. A folga é pequena, e a
@@ -304,6 +309,13 @@ Detalhamento e datas em [05 — Cronograma](05-cronograma.md).
 > nova: a H114 corrige o que a revisão achou, cada defeito com a sua issue e o seu teste, e o que precisa de
 > regra ou traz risco vira pendência no marco da Sprint 13. Os pontos são uma proposta, que a equipe confirma
 > na revisão deste documento. Com eles, o escopo passa de 511 para 540 pontos.
+
+> **Sprint 12 acadêmica e entrega final, 30/11/2026.** A Sprint 12 pede a versão final, os defeitos
+> corrigidos, o código congelado, o andamento dos dois vídeos e o registro do ensaio. A entrega final pede os
+> documentos, os vídeos publicados e um registro curto com os links. Nenhuma das três histórias traz
+> funcionalidade nova: a H116 fecha a 1.0.0, com duas regras aprovadas em 30/11 (#307 e #308). Os pontos são
+> uma proposta, que a equipe confirma na revisão deste documento. Com eles, o escopo passa de 540 para 551
+> pontos.
 
 ## Primeiro corte, se o prazo apertar
 
