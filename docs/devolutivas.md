@@ -3,10 +3,8 @@
 **Versão:** 1.0 — 03/12/2026 · a situação de cada observação na versão 1.0.0
 
 Este documento reúne as 13 observações que a equipe recebeu nas devolutivas das Sprints 01 a 04. Para cada
-uma,
-ele diz o que foi feito, onde conferir e a situação **na versão 1.0.0**. A situação foi conferida de novo
-nesta
-versão, e não copiada da Parte VI do documento de entrega, que registra como estava em 30/09.
+uma, ele diz o que foi feito, onde conferir e a situação **na versão 1.0.0**. A situação foi conferida de novo
+nesta versão, e não copiada da Parte VI do documento de entrega, que registra como estava em 30/09.
 
 Até 01/12, a equipe não recebeu devolutivas das Sprints 05 a 11. Se alguma chegar, ela entra aqui.
 

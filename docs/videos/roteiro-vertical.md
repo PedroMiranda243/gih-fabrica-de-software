@@ -16,19 +16,15 @@
   verdade.
 - **O sistema é real, e os dados são fictícios.** O último quadro diz isso.
 - **O parceiro é escolhido na base.** Ele precisa estar **fora do Top, em risco e no plano calculado**. Se
-  nenhum
-  cumprir as três condições, a história muda. Os dados não mudam.
+  nenhum cumprir as três condições, a história muda. Os dados não mudam.
 - **Os tempos da corrida vêm de uma única execução do Benchmark.** O tamanho do problema aparece na tela. A
-  animação
-  avisa que o tempo está ajustado e mostra os valores medidos.
+  animação avisa que o tempo está ajustado e mostra os valores medidos.
 - **"O mesmo plano"** só aparece se essa execução mostrar o mesmo ganho nas quatro versões, com 0% de
-  diferença para o
-  Python.
+  diferença para o Python.
 - **Quem ganhar a corrida ganha no vídeo**, mesmo que não seja a placa de vídeo.
 - **A chance de risco e o ganho são estimativas**, e a palavra "estimativa" aparece junto deles.
 - **Os textos ficam no centro da tela**, longe do topo, da base e dos botões da direita. Antes de publicar,
-  confira a
-  prévia no aplicativo.
+  confira a prévia no aplicativo.
 - **Não podem aparecer** senhas, dados pessoais, caminhos do computador ou notificações.
 
 ## As cenas
@@ -48,9 +44,8 @@
 | **36–42 s** | O nome, a frase do produto e as marcações | **GIH: dados para decidir em quem investir.** · sistema real, dados fictícios · @pryscillabgoncalves @antenorparnaiba |
 
 **Se o plano não incluir um parceiro com essa história**, a cena de 13–17 s mostra outro parceiro que esteja
-no plano. O
-texto passa a ser **"O plano escolhe dentro da verba."**, e a cena de 3–6 s deixa de acompanhar um só
-parceiro.
+no plano. O texto passa a ser **"O plano escolhe dentro da verba."**, e a cena de 3–6 s deixa de acompanhar um
+só parceiro.
 
 ## A legenda da publicação
 
@@ -80,8 +75,7 @@ isso.
 ## O que a equipe decide
 
 - [ ] De qual perfil o vídeo será publicado. Ele precisa ser **público**. Publiquem como **Reel ou no feed**,
-  e **não só
-  nos Stories**, que somem em 24 horas
+  e **não só nos Stories**, que somem em 24 horas
 - [ ] Qual música usar. Confira se a conta tem permissão para usá-la
 - [ ] Se o vídeo terá narração
 - [ ] Se algum integrante aparece na cena da aprovação. Só aparece quem concordar
@@ -91,8 +85,7 @@ isso.
 - [ ] O vídeo tem 9:16, e os textos ficam visíveis na prévia do Instagram
 - [ ] Uma pessoa assistiu com som e outra sem som
 - [ ] As duas contas foram **marcadas na publicação**, e não só escritas na legenda. Tocar em cada marcação
-  abre a conta
-  certa
+  abre a conta certa
 - [ ] O vídeo não será apagado nem arquivado até as notas saírem
 - [ ] O link abre numa janela anônima, em outro aparelho e numa conta que não segue o perfil
 - [ ] Se o Instagram pedir login, isso foi registrado nas observações da entrega final

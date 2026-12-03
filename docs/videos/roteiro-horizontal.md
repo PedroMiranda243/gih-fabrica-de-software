@@ -14,15 +14,12 @@
 
 - **A fala pode mudar.** Quem narra adapta o texto ao próprio jeito de falar, sem mudar os fatos.
 - **Onde estiver [NÚMERO DA TELA], leia o valor que aparece na gravação.** Nunca use um valor de outra
-  execução ou
-  de um documento.
+  execução ou de um documento.
 - **Toda espera cortada leva o aviso "tempo reduzido" na tela.** O começo e o resultado precisam ser da
-  **mesma
-  execução**.
+  **mesma execução**.
 - **Previsão e ganho são estimativas.** Diga isso ao falar deles.
 - **Não podem aparecer** senhas, caminhos do computador, notificações ou dados pessoais. Os nomes dos
-  integrantes
-  só aparecem na apresentação da equipe e nos créditos.
+  integrantes só aparecem na apresentação da equipe e nos créditos.
 
 ## O que mudou na versão 0.2
 
@@ -61,8 +58,7 @@ As cenas 4, 5, 6 e 8 ficaram mais curtas, mas a fala não mudou. O total continu
 ## 1. A equipe e o problema · 0:00 a 0:45
 
 **Na tela:** o nome do projeto e, por uns 10 segundos, os **cinco nomes e papéis**. Depois, o Painel com a
-câmera
-lenta no ranking.
+câmera lenta no ranking.
 
 **Fala:**
 
@@ -105,8 +101,7 @@ serviços de
 ## 4. A importação · 1:50 a 2:15
 
 **Na tela (perfil Analista):** **Importação** → preencher as datas → colar o relatório fictício, com uma linha
-errada →
-**Ver a prévia**. **Não gravar.**
+errada → **Ver a prévia**. **Não gravar.**
 
 **Fala:**
 
@@ -132,8 +127,7 @@ antes de
 ## 6. Um parceiro em risco · 2:50 a 3:25
 
 **Na tela:** **Parceiros**, com o filtro **Em risco** e a ordem pelo maior risco → abrir um parceiro → o
-histórico e a
-previsão.
+histórico e a previsão.
 
 **Fala:**
 
@@ -164,8 +158,7 @@ isso, a
 ## 8. A campanha e o otimizador · 4:05 a 5:10
 
 **Na tela:** **Campanha** → o orçamento, o máximo de ações e a cota da cauda longa → **Calcular plano** →
-confirmar → o
-plano. Depois, repetir com um orçamento baixo demais para a cota.
+confirmar → o plano. Depois, repetir com um orçamento baixo demais para a cota.
 
 **Fala:**
 
@@ -196,8 +189,7 @@ Assim, o
 ## 10. O benchmark e o CUDA · 5:30 a 7:10
 
 **Na tela:** a **animação do CUDA** (192 planos, um bloco de 256 threads para cada um e os planos dentro da
-placa) →
-**Benchmark** → 2.000 parceiros → **Rodar benchmark** → corte com o aviso **"tempo reduzido"** → o
+placa) → **Benchmark** → 2.000 parceiros → **Rodar benchmark** → corte com o aviso **"tempo reduzido"** → o
 resultado da **mesma execução** → o gráfico.
 
 **Fala:**
@@ -232,8 +224,7 @@ terminar
 ## 11. As mensagens e a aprovação · 7:10 a 7:55
 
 **Na tela:** **Mensagens** → a fila já pronta → **Aprovação** → **Os dados desta mensagem** → trocar um valor
-por
-R$ 999,99 → salvar → ver o aviso → corrigir → salvar → **Aprovar**.
+por R$ 999,99 → salvar → ver o aviso → corrigir → salvar → **Aprovar**.
 
 **Fala:**
 
@@ -248,8 +239,7 @@ dados, o
 ## 12. O assistente · 7:55 a 8:30
 
 **Na tela:** **Assistente** → "Qual foi o faturamento total da rede na última semana?" → a resposta com a
-fonte →
-"Qual vai ser a cotação do dólar amanhã?" → a recusa.
+fonte → "Qual vai ser a cotação do dólar amanhã?" → a recusa.
 
 **Fala:**
 
@@ -261,8 +251,7 @@ responder.
 ## 13. Os perfis e a auditoria · 8:30 a 8:50
 
 **Na tela:** **Meu desempenho**, com uma conta de parceiro fictícia → **Auditoria**, com a conta do
-Administrador,
-filtrada por uma conta de demonstração. **A coluna Origem não pode aparecer.**
+Administrador, filtrada por uma conta de demonstração. **A coluna Origem não pode aparecer.**
 
 **Fala:**
 
@@ -273,8 +262,7 @@ exemplo, vê
 ## 14. Resultados, diferenciais e créditos · 8:50 a 9:30
 
 **Na tela:** os principais resultados, com a fonte de cada um → os **três diferenciais** → os limites → os
-cinco
-nomes e papéis → o link do repositório.
+cinco nomes e papéis → o link do repositório.
 
 **Fala:**
 
@@ -296,8 +284,7 @@ mostrar
 ## Os números do cartão final
 
 Eles só podem aparecer com o tamanho do problema e a fonte. Os dois primeiros vêm da **gravação**. Os outros
-vêm dos
-registros do projeto, e o cartão deve dizer isso:
+vêm dos registros do projeto, e o cartão deve dizer isso:
 
 | Resultado | Fonte |
 |---|---|
@@ -324,8 +311,7 @@ abertura.
 
 - [ ] O sistema na versão 1.0.0, com a GPU e o assistente, e o `conferir_demonstracao.py` sem problemas
 - [ ] A base de demonstração, com datas atuais, dois planos, mensagens pendentes e benchmarks com 500, 2.000 e
-  10.000
-  parceiros
+  10.000 parceiros
 - [ ] O modelo de linguagem já carregado. Se passar cerca de 5 minutos sem uso, ele precisa ser carregado de
   novo
 - [ ] O navegador num perfil limpo, sem favoritos, com as notificações desligadas
@@ -339,5 +325,4 @@ abertura.
 - [ ] As legendas acompanham a fala
 - [ ] Os números falados são os que aparecem na tela
 - [ ] O vídeo está **público ou não listado** no YouTube, **nunca privado**. O link abre numa janela anônima e
-  em
-  outro aparelho
+  em outro aparelho
