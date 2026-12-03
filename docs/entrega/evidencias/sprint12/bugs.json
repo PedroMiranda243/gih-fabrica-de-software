@@ -1,0 +1,110 @@
+[
+  {
+    "numero": 307,
+    "titulo": "Parceiros com nomes que só diferem em maiúsculas, acentos ou espaços",
+    "situacao": "corrigido",
+    "prs": [
+      360
+    ],
+    "apareceu": "`parceiro.nome` é único, mas `parceiro.nome_normalizado` não é. \"Padaria X\" e \"padaria x\" podem existir ao mesmo tempo. A importação procura pelo nome normalizado, sem ordem definida, e nesse caso pode gravar a métrica em qualquer um dos dois.",
+    "causa": "A unicidade está só no nome como foi digitado (`api/app/modelos.py`), e a importação indexa pelo nome normalizado (`api/app/servico_importacao.py`).",
+    "correcao": "Precisa de uma regra da equipe, que o `docs/02` ainda não tem: recusar o cadastro do segundo nome, ou recusar na importação a linha que casa com dois parceiros. A primeira opção pode exigir migração. Fica para depois da entrega (CLAUDE.md, 2.6).",
+    "encontrado": "28/11, na revisão do código da Sprint 11, pela leitura do código. Não foi reproduzido no sistema."
+  },
+  {
+    "numero": 308,
+    "titulo": "Errar a senha atual ao trocar a senha não tem limite nem registro",
+    "situacao": "corrigido",
+    "prs": [
+      359
+    ],
+    "apareceu": "Na troca da própria senha, errar a senha atual não conta para o bloqueio nem entra na auditoria. Quem estiver com uma sessão aberta pode tentar várias vezes.",
+    "causa": "O bloqueio da RNF11 vale só para a entrada (`api/app/rotas/autenticacao.py`).",
+    "correcao": "Precisa de uma regra da equipe: se o erro conta no bloqueio por origem, se tem um contador próprio ou se só é registrado. Contar no bloqueio da entrada travaria outras pessoas da mesma origem. Fica para depois da entrega (CLAUDE.md, 2.6).",
+    "encontrado": "28/11, na revisão do código da Sprint 11, pela leitura do código."
+  },
+  {
+    "numero": 309,
+    "titulo": "O corpo da requisição é lido antes de conferir a sessão",
+    "situacao": "corrigido",
+    "prs": [
+      359
+    ],
+    "apareceu": "Nas rotas com corpo, o FastAPI lê o corpo inteiro antes de conferir a sessão, e os limites de tamanho dos campos só valem depois. Um corpo muito grande ocupa memória antes do 401.",
+    "causa": "É a ordem em que o FastAPI resolve as dependências. Na rede privada, a borda limita o corpo a 2 MB (`remoto/nginx.conf`). No acesso direto à API, aberto só na própria máquina (RNF30), não há esse limite.",
+    "correcao": "Um limite de tamanho antes da rota, que conte também o corpo enviado em blocos, sem `Content-Length`, e responda 413. Precisa de testes de fluxo, inclusive do envio de arquivo, e por isso fica para depois da entrega.",
+    "encontrado": "28/11, na revisão do código da Sprint 11: sem sessão, um JSON inválido respondeu 422, e não 401."
+  },
+  {
+    "numero": 332,
+    "titulo": "Mostrar as primeiras linhas recebidas quando o formato do relatório não é reconhecido (UC03, A4)",
+    "situacao": "corrigido",
+    "prs": [
+      356
+    ],
+    "apareceu": "O fluxo A4 do UC03 diz que, quando o formato do relatório não é reconhecido, o sistema mostra as três primeiras linhas recebidas. A API devolve as primeiras linhas (`primeiras_linhas_recebidas`), mas a tela de importação não as mostra. Quando o separador não é identificado ou falta uma coluna, a API devolve só o cabeçalho.",
+    "causa": "A tela mostra só a mensagem e a ajuda. No leitor, as recusas do separador e das colunas não recebem as três primeiras linhas.",
+    "correcao": "Mostrar na tela o que a API recebeu e devolver as mesmas três linhas em todas as recusas, com testes nas duas partes. O `docs/03` descreve como está hoje e aponta para esta issue. Fica para depois da entrega, porque o código já está congelado.",
+    "encontrado": "28/11, ao conferir os casos de uso no código, para a documentação da Sprint 11 (#303)."
+  },
+  {
+    "numero": 333,
+    "titulo": "Registrar as consultas que passam do limite do RNF03 (UC05, E1)",
+    "situacao": "corrigido",
+    "prs": [
+      356
+    ],
+    "apareceu": "A exceção E1 do UC05 diz que, se a consulta passar do tempo do RNF03, o sistema pagina o resultado e registra a ocorrência. O ranking e a lista de parceiros já são sempre paginados, mas nada registra uma consulta lenta.",
+    "causa": "Esse registro nunca foi implementado. O RNF03 é conferido por medição (`docs/medicoes/painel-5000.md`), e não durante o uso.",
+    "correcao": "Decidir se a API deve registrar no log as consultas que passam do limite, sem dados pessoais e com o identificador de correlação. O `docs/03` descreve como está hoje e aponta para esta issue. Fica para depois da entrega, porque o código já está congelado.",
+    "encontrado": "28/11, ao conferir os casos de uso no código, para a documentação da Sprint 11 (#303)."
+  },
+  {
+    "numero": 351,
+    "titulo": "A tela Campanha não avisa mais quando a GPU compensa",
+    "situacao": "corrigido",
+    "prs": [
+      356
+    ],
+    "apareceu": "A tela Campanha não avisa mais que o modo GPU compensa nas campanhas grandes. A primeira interface dizia: \"Leva uns décimos de segundo para começar: compensa nas campanhas grandes.\" O adendo H54c da ADR-012 conta com esse aviso, porque o modo automático prefere a GPU mesmo quando o CPU paralelo termina antes. O plano é o mesmo nos dois, e a diferença é de décimos de segundo. A tela Benchmark continua explicando quando a GPU não ganha.",
+    "causa": "O texto ficava na descrição de cada modo. Na troca da interface (H103), o campo passou a usar só o nome curto do modo, e nenhum teste cobrava a descrição.",
+    "correcao": "Voltar com o aviso na ajuda do campo, com um teste. Mudar `web/` agora obrigaria a repetir a rodada final da 1.0.0-rc.2, então a correção pode entrar na 1.0.0.",
+    "encontrado": "30/11, ao comparar com o sistema as respostas para a banca (#350)."
+  },
+  {
+    "numero": 357,
+    "titulo": "A fila de aprovação não atualiza o total depois de uma decisão",
+    "situacao": "corrigido",
+    "prs": [
+      361
+    ],
+    "apareceu": "Na tela **Aprovação**, depois de aprovar ou rejeitar uma mensagem, o total da fila não muda. Com 8 mensagens e uma aprovada, a tela diz \"8 mensagens esperando a decisão\", mas mostra \"Selecionar as 7 desta página\". O número só fica certo quando a lista é carregada de novo. A aprovação em si funciona, e a mensagem sai da fila.",
+    "causa": "A mensagem decidida sai só da lista da tela. Isso é de propósito, para manter o foco e o que a pessoa estiver editando nas outras mensagens. Mas o total continua sendo o da última resposta da API. Os testes conferem se a mensagem sai da lista, e não se o total muda.",
+    "correcao": "Descontar do total as mensagens que já saíram da lista, com um teste. A correção entra na 1.0.0.",
+    "encontrado": "30/11, ao assistir ao primeiro teste de gravação da cena da aprovação (#354)."
+  },
+  {
+    "numero": 358,
+    "titulo": "Textos com a concordância errada quando o número é 1",
+    "situacao": "corrigido",
+    "prs": [
+      361
+    ],
+    "apareceu": "A comparação de dois planos diz \"1 mudaram de ação\". Outros textos da interface também ficam com a concordância errada quando o número é 1. Por exemplo, o benchmark diz \"1 repetições\" e \"1 ações\", a lista de execuções diz \"até 1 ações\", e a fila de aprovação, \"Selecionar as 1 desta página\". Só os textos mudam: os números estão certos.",
+    "causa": "O projeto já tem a função `plural()`, que escolhe a palavra pelo número. Nesses lugares, o número é seguido de uma palavra fixa no plural. Os testes usam números maiores que 1.",
+    "correcao": "Usar `plural()` nesses lugares, com testes para o número 1. A correção entra na 1.0.0.",
+    "encontrado": "30/11, ao assistir ao primeiro teste de gravação da cena da comparação (#354). Depois, uma busca em toda a interface achou os outros casos."
+  },
+  {
+    "numero": 362,
+    "titulo": "Os nomes ficam um em cima do outro no gráfico do benchmark",
+    "situacao": "corrigido",
+    "prs": [
+      363
+    ],
+    "apareceu": "No gráfico do benchmark, os nomes \"GPU\" e \"OpenMP\" ficam um em cima do outro quando os tempos dos dois são parecidos. Com 10.000 parceiros, eles levaram 224 ms e 240 ms, e não dá para ler os nomes no fim das linhas. Os tempos estão certos. A legenda, os símbolos e a tabela \"Ver os números\" continuam identificando cada modo.",
+    "causa": "Cada nome fica na altura do último ponto da sua linha, sem conferir se outro nome já está ali. Os dados de teste não têm dois modos com tempos tão próximos.",
+    "correcao": "Manter uma distância mínima entre os nomes, sem mudar a ordem deles nem os pontos e as linhas do gráfico. Conferir isso com testes.",
+    "encontrado": "01/12, ao olhar as imagens do teste técnico das cenas, depois do congelamento do código (#353 e #354). Antes da tag, é preciso decidir se a correção entra na 1.0.0. Se não entrar, o defeito vai para a lista de limitações, com o motivo."
+  }
+]

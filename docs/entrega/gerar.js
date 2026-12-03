@@ -36,6 +36,7 @@ const sprint08 = require('./secoes/sprint08');
 const sprint09 = require('./secoes/sprint09');
 const sprint10 = require('./secoes/sprint10');
 const sprint11 = require('./secoes/sprint11');
+const sprint12 = require('./secoes/sprint12');
 
 const GRUPO = '18';
 const PROJETO = 'GROWTH INTELLIGENCE HUB (GIH)';
@@ -44,9 +45,9 @@ const PROJETO = 'GROWTH INTELLIGENCE HUB (GIH)';
 // as anteriores e a atual, então acrescentar uma sprint é acrescentar um módulo
 // em `secoes/` e uma linha aqui.
 const SPRINT = {
-  numero: '11',
-  titulo: 'DOCUMENTAÇÃO E ORGANIZAÇÃO',
-  anteriores: 'Documento acumulado: inclui as Sprints 01 a 10',
+  numero: '12',
+  titulo: 'VERSÃO FINAL E CODE FREEZE',
+  anteriores: 'Documento acumulado: inclui as Sprints 01 a 11',
 };
 const SAIDA = path.join(
   __dirname, '..', 'entregas', `GRUPO-${GRUPO}-GIH-SPRINT-${SPRINT.numero}.docx`,
@@ -68,6 +69,17 @@ const ITENS_DA_PARTE_XI = [
   '8. Pendências e próximos passos',
 ];
 if (ITENS_DA_PARTE_XI.length > 8) throw new Error('O sumário da Parte XI só comporta 8 itens.');
+
+const ITENS_DA_PARTE_XII = [
+  '1. A versão final do sistema', '2. Os módulos em funcionamento', '3. A correção dos bugs',
+  '4. O código congelado (Code Freeze)', '5. O repositório', '6. Os dois vídeos',
+  '7. O ensaio do vídeo horizontal', '8. Os ajustes finais',
+];
+if (ITENS_DA_PARTE_XII.length > 10) throw new Error('O sumário da Parte XII só comporta 10 itens.');
+
+// Com a Parte XII, o sumário só cabe em três páginas com os itens mais juntos. Os títulos
+// das partes não mudam. Testado no Word: a Parte I continua na página 5.
+const ITEM = { size: 20, after: 30, indent: { left: 280 } };
 
 function capa() {
   const c = [];
@@ -113,14 +125,14 @@ function sumario() {
     '1. Identificação da equipe', '2. Tema', '3. Definição do problema', '4. Objetivos do sistema',
     '5. Público-alvo', '6. Requisitos Funcionais', '7. Requisitos Não Funcionais',
     '8. Casos de Uso', '9. Product Backlog', '10. Cronograma inicial', '11. Repositório GitHub',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE II — SPRINT 02 · ARQUITETURA E MODELAGEM', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
     '1. Arquitetura do sistema', '2. Diagrama de classes', '3. Modelo Entidade-Relacionamento',
     '4. Modelo relacional', '5. Protótipo das telas principais', '6. Banco de dados criado',
     '7. Projeto estruturado no GitHub',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE III — SPRINT 03 · ESTRUTURA INICIAL FUNCIONANDO', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
@@ -128,7 +140,7 @@ function sumario() {
     '4. Cadastro de usuários', '5. Controle de perfis', '6. CRUD principal',
     '7. Execução local', '8. Repositório', '9. Dificuldades encontradas',
     '10. Ajustes no planejamento', '11. Próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE IV — SPRINT 04 · PRIMEIRO MÓDULO COMPLETO', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
@@ -137,7 +149,7 @@ function sumario() {
     '7. Repositório e commits', '8. Execução e roteiro de demonstração',
     '9. Dificuldades encontradas', '10. Ajustes no planejamento, na arquitetura e na modelagem',
     '11. Próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE V — SPRINT 05 · SEGUNDO MÓDULO FUNCIONANDO', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
@@ -146,7 +158,7 @@ function sumario() {
     '6. Bugs identificados e correções', '7. Repositório e commits',
     '8. Execução e roteiro de demonstração', '9. Dificuldades encontradas',
     '10. Ajustes no planejamento, na arquitetura e na modelagem', '11. Próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE VI — SPRINT 06 · APRIMORAMENTO DO SISTEMA', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
@@ -155,7 +167,7 @@ function sumario() {
     '6. Ajustes de navegação', '7. Testes e bugs', '8. Repositório, commits e revisões',
     '9. Execução e roteiro de demonstração', '10. Dificuldades encontradas',
     '11. Ajustes no planejamento, na arquitetura e na modelagem', '12. Próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE VII — SPRINT 07 · SISTEMA QUASE COMPLETO', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
@@ -164,7 +176,7 @@ function sumario() {
     '7. Testes e bugs', '8. Repositório, commits e revisões',
     '9. Execução e roteiro de demonstração', '10. Dificuldades encontradas',
     '11. Ajustes no planejamento, na arquitetura e na modelagem', '12. Próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE VIII — SPRINT 08 · FUNCIONALIDADES CONCLUÍDAS', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
@@ -174,24 +186,27 @@ function sumario() {
     '7. Testes e bugs', '8. Repositório, commits e revisões',
     '9. Execução e roteiro de demonstração', '10. Dificuldades encontradas',
     '11. Ajustes no planejamento, na arquitetura e na modelagem', '12. Próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE IX — SPRINT 09 · TESTES E CORREÇÕES', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
     '1. O plano de testes', '2. Testes funcionais', '3. Testes de validação', '4. Testes de navegação',
     '5. Registro de bugs e correções', '6. Atualização da documentação', '7. Repositório, commits e revisões',
     '8. Como executar e demonstrar os testes', '9. Dificuldades encontradas', '10. Pendências e próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE X — SPRINT 10 · RELEASE CANDIDATE', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
   [
     '1. A versão Release Candidate', '2. O sistema estável', '3. A interface final', '4. O banco de dados final',
     '5. As APIs documentadas', '6. O README', '7. Correções e ajustes', '8. Repositório, commits e revisões',
     '9. Pendências e próximos passos',
-  ].forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ].forEach((t) => c.push(p(t, ITEM)));
 
   c.push(p('PARTE XI — SPRINT 11 · DOCUMENTAÇÃO E ORGANIZAÇÃO', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
-  ITENS_DA_PARTE_XI.forEach((t) => c.push(p(t, { size: 20, after: 70, indent: { left: 280 } })));
+  ITENS_DA_PARTE_XI.forEach((t) => c.push(p(t, ITEM)));
+
+  c.push(p('PARTE XII — SPRINT 12 · VERSÃO FINAL E CODE FREEZE', { bold: true, size: 21, color: '2C5B8F', before: 260, after: 100 }));
+  ITENS_DA_PARTE_XII.forEach((t) => c.push(p(t, ITEM)));
 
   c.push(espaco(300));
   c.push(rich([
@@ -217,6 +232,7 @@ function main() {
     ...sprint09.montar(),
     ...sprint10.montar(),
     ...sprint11.montar(),
+    ...sprint12.montar(),
   ];
 
   const doc = new Document({

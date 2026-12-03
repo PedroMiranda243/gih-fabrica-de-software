@@ -1,0 +1,24 @@
+{
+  "em": "03/12/2026",
+  "informada_por": "Pedro Miranda, depois do ensaio",
+  "videos": {
+    "horizontal": {
+      "onde": "YouTube, como público ou não listado, para os professores abrirem sem entrar numa conta",
+      "roteiro": "Versão 0.2, de 01/12, com os itens do comunicado. Foi o roteiro do ensaio",
+      "cenas": "As 13 cenas do sistema foram gravadas por script na versão 1.0.0, em 03/12, em 1920×1080",
+      "narracao": "Uma pessoa narra. A equipe ainda não decidiu quem",
+      "edicao": "Começa depois da narração, com as animações do caminho dos dados, do CUDA e da corrida",
+      "prazo": "04/12",
+      "estado": "Em produção"
+    },
+    "vertical": {
+      "onde": "Instagram, num Reel de perfil público, com @pryscillabgoncalves e @antenorparnaiba marcados",
+      "roteiro": "Versão 0.2, de 01/12: o parceiro esquecido e a corrida das quatro versões",
+      "cenas": "Gravadas por script na versão 1.0.0, em 03/12, em 1080×1920",
+      "narracao": "Sem narração. O vídeo funciona sem som, com textos curtos na tela",
+      "edicao": "Começa depois do horizontal, com as mesmas cores e a mesma fonte",
+      "prazo": "04/12",
+      "estado": "Em produção"
+    }
+  }
+}

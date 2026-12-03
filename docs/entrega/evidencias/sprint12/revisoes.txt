@@ -1,0 +1,42 @@
+Registro das revisões dos Pull Requests — gerado do GitHub
+https://github.com/PedroMiranda243/gih-fabrica-de-software
+PRs incorporados depois do #349, do marco que começa com "Sprint 12 acadêmica"; gerado em 03/12/2026 15:56 por scripts/registrar_revisoes.py
+
+#356  30/11  fix: avisos que faltavam na importação, na campanha e no log
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#359  30/11  fix(api): limites na troca de senha e no tamanho dos envios
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#360  30/11  fix: um nome, um parceiro (RN12)
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#361  30/11  chore: a versão 1.0.0
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ThiagojFalcao, ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+#363  01/12  fix(web): os nomes do gráfico do benchmark não ficam um em cima do outro
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
+Resumo
+  PRs incorporados                                  5
+  com aprovação de um colega                        0
+  com revisão de um colega, sem aprovação           0
+  sem revisão registrada no GitHub                  5
+
+Por colega convidado
+  ingrydaraujob            convidado em   5 · aprovou   0 · pediu mudanças  0 · comentou  0
+  joaopfranca04            convidado em   5 · aprovou   0 · pediu mudanças  0 · comentou  0
+  mihaeldatoman            convidado em   5 · aprovou   0 · pediu mudanças  0 · comentou  0
+  ThiagojFalcao            convidado em   3 · aprovou   0 · pediu mudanças  0 · comentou  0
+
+Resultado: 5 PRs incorporados, 0 com aprovação registrada de um colega, 5 sem revisão registrada.

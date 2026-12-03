@@ -1,0 +1,55 @@
+
+1. Os serviços e a versão
+-------------------------
+  ok    o serviço `postgres` está no ar
+  ok    o serviço `api` está no ar
+  ok    o serviço `web` está no ar
+  ok    o serviço `ollama` está no ar
+  ok    pela API, o sistema e o banco respondem
+  ok    pela API, a versão é a 1.0.0
+  ok    pela interface, o sistema e o banco respondem
+  ok    pela interface, a versão é a 1.0.0
+
+2. O painel e o modelo
+----------------------
+  ok    há pelo menos 8 semanas na base
+  ok    há parceiros em risco para mostrar
+  ok    há previsões em uso
+  ok    as previsões são da semana mais recente
+  ok    o treino pode ser iniciado
+       em uso: rede-1 (origem: MODELO)
+
+3. A campanha
+-------------
+  ok    a campanha pode ser calculada
+  ok    o modo GPU está disponível
+  ok    o modo CPU_PARALELO está disponível
+  ok    o modo SERIAL está disponível
+  ok    o modo automático é a GPU
+  ok    o catálogo tem ações ativas
+  ok    há pelo menos 2 planos para comparar
+  ok    os dois planos mais recentes são diferentes
+       469 parceiros elegíveis e 5 ações ativas
+
+4. O benchmark
+--------------
+  ok    o modo PYTHON está disponível
+  ok    o modo CPP_SERIAL está disponível
+  ok    o modo OPENMP está disponível
+  ok    o modo GPU está disponível
+  ok    os três tamanhos têm uma medição com os quatro modos
+  ok    a medição mais recente é a de 2000 parceiros
+  ok    nela, nenhum modo passa da tolerância do ganho
+  ok    nela, nenhum outro cálculo rodou junto
+
+5. As mensagens e o assistente
+------------------------------
+  ok    há pelo menos 6 mensagens para aprovar
+  ok    o assistente está disponível
+       fazendo uma pergunta, para carregar o modelo ...
+  ok    o assistente responde a uma pergunta sobre os dados
+       a resposta levou 43.5 s
+  ok    o modelo do assistente está carregado
+  ok    e roda inteiro na GPU
+
+Resultado: 34 de 34 conferências passaram.
