@@ -24,10 +24,14 @@ Estes tempos são os da preparação técnica. Eles não substituem o ensaio da 
 Uso, da raiz do repositório, com a GPU e o assistente no ar:
 
     GIH_DEMO_SENHA=... api/.venv/Scripts/python scripts/gravar_demonstracao.py \
-        --saida <pasta fora do repositório> [--formato vertical] [--so 04,08] [--listar]
+        --saida <pasta fora do repositório> [--formato vertical] [--so 04,08] [--listar] \n        [--parceiro "Nome"]
 
 As contas são `<prefixo>.gestora`, `.analista`, `.parceiro` e `.adm`. O prefixo é `demo`, e
 todas usam a mesma senha. O FFmpeg precisa estar no PATH ou em `--ffmpeg`.
+
+Na cena 06, o parceiro aberto é o de maior risco. O vídeo vertical conta a história de um
+parceiro em risco, fora do Top e **no plano**, e o de maior risco pode não estar nele: com
+`--parceiro`, a cena abre o parceiro escolhido, que precisa estar na primeira página da lista.
 """
 from __future__ import annotations
 
@@ -227,6 +231,7 @@ class Cena:
     senha: str
     valores: dict = field(default_factory=dict)
     telas: Path | None = None
+    parceiro: str | None = None
 
     def __post_init__(self) -> None:
         self.x, self.y = self.formato.largura * 0.55, self.formato.altura * 0.62
@@ -290,6 +295,12 @@ class Cena:
         caixa = alvo.evaluate(linha)
         if caixa is None:
             raise SystemExit("O alvo do cursor não está na tela.")
+        if caixa["x"] < 0 or caixa["x"] + min(caixa["width"], 120) > self.formato.largura:
+            # Na tela estreita do vertical, a tabela rola para o lado, e a coluna pode estar
+            # fora da vista: o cursor ia para fora da tela, e o clique se perdia.
+            alvo.evaluate("el => el.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'smooth'})")
+            self.pausa(0.9)
+            caixa = alvo.evaluate(linha)
         topo, base = 90, self.formato.altura - 30
         if caixa["y"] < topo or caixa["y"] + min(caixa["height"], 60) > base:
             self.rolar(alvo, folga=0.4)
@@ -455,9 +466,17 @@ def parceiro_em_risco(c: Cena) -> None:
     c.pausa(0.8)
     c.foto("06-lista")
     c.pausa(0.7)
-    primeiro = c.pg.get_by_role("region", name="Tabela: Parceiros").locator("tbody a").first
-    c.valores["parceiro"] = primeiro.inner_text()
-    c.clicar(primeiro)
+    links = c.pg.get_by_role("region", name="Tabela: Parceiros").locator("tbody a")
+    if c.parceiro:
+        alvo = links.filter(has_text=re.compile(rf"^\s*{re.escape(c.parceiro)}\s*$"))
+        if not alvo.count():
+            raise SystemExit(f"{c.parceiro} não está na primeira página dos parceiros em risco.")
+        c.mover(alvo)
+        c.pausa(1.2)
+    else:
+        alvo = links.first
+    c.valores["parceiro"] = alvo.inner_text()
+    c.clicar(alvo)
     c.pg.wait_for_url(re.compile(r"/parceiros/\d+"))
     sossegar(c.pg)
     ident = int(c.pg.url.rsplit("/", 1)[1])
@@ -733,6 +752,7 @@ def principal() -> int:
     p.add_argument("--prefixo", default="demo", help="o começo do login das contas")
     p.add_argument("--ffmpeg", default=shutil.which("ffmpeg"), help="o executável do FFmpeg")
     p.add_argument("--listar", action="store_true", help="mostra as cenas e termina")
+    p.add_argument("--parceiro", help="na cena 06, o parceiro a abrir, em vez do de maior risco")
     args = p.parse_args()
 
     if args.listar:
@@ -772,7 +792,7 @@ def principal() -> int:
             erros: list[str] = []
             pagina.on("pageerror", lambda e, erros=erros: erros.append(str(e)))
             c = Cena(pagina, formato, Gravador(pagina, formato, args.ffmpeg), args.prefixo, senha,
-                     telas=pasta / "telas")
+                     telas=pasta / "telas", parceiro=args.parceiro)
             arquivo = pasta / f"{ident}-{nome}"
             quando = datetime.now().isoformat(timespec="seconds")
             try:
