@@ -1,0 +1,9 @@
+{
+  "dia": "01/12/2026",
+  "inicio": "18h13",
+  "fim": "18h23",
+  "pedidos": 168,
+  "usado": "o painel, o benchmark, com uma execução, o modelo, o assistente, com três perguntas, e as telas da importação, da campanha e das mensagens, só consultadas",
+  "versao": "Os contêineres no ar eram do commit 465c1b8, o do primeiro congelamento: a API era igual à da tag, mas a interface ainda não tinha a correção do gráfico do benchmark (#362).",
+  "fontes": "O log da API, salvo antes de reconstruir o sistema, e a trilha de auditoria do banco, consultada em 03/12/2026"
+}

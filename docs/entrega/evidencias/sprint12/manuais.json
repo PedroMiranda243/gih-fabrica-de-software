@@ -1,0 +1,83 @@
+{
+  "versao": "1.0.0",
+  "commit": "d7be264f4cb309ab00b150f97449f423e3661672",
+  "manuais": {
+    "usuario": {
+      "capitulos": [
+        "Apresentação e objetivo",
+        "Público-alvo e perfis",
+        "Acesso e autenticação",
+        "Como ler a tela",
+        "Telas e funcionalidades",
+        "Passo a passo",
+        "Cadastros, consultas e relatórios",
+        "Mensagens, validações e situações comuns",
+        "Glossário"
+      ],
+      "figuras": 35
+    },
+    "tecnico": {
+      "capitulos": [
+        "Visão geral da arquitetura",
+        "Tecnologias, linguagens e bibliotecas",
+        "Módulos e componentes",
+        "Banco de dados",
+        "Requisitos de ambiente",
+        "Instalação e configuração",
+        "Execução do sistema",
+        "Variáveis de ambiente e serviços",
+        "APIs e integrações",
+        "IA, processamento e otimização",
+        "Manutenção e continuidade",
+        "Limitações conhecidas"
+      ],
+      "figuras": 7
+    }
+  },
+  "arquivos": {
+    "15-manual-do-usuario.md": "99e62d82902d7114c413440950930580d7901f69abe66388d86a3c32511b0dd5",
+    "16-manual-tecnico.md": "b5efa33822f2ce12329accb471b36d32ab3da1de7239c0d2150027c11bd08c32",
+    "entrega/diagramas/arquitetura-geral.png": "01fe0cdcf0533c03a741f5912fb43721a92aa8110badc91e7854668ef28e8f00",
+    "entrega/diagramas/fluxo-entre-modulos.png": "e00ef4a758b41359b24d7279c9a3c2cba124e59902c5fff004820a1e18c4ace8",
+    "entrega/diagramas/mer-acesso.png": "8b48761a8e7996f97ea3f02119f521e643375ddb80c44df36bfe5e22bfcf5902",
+    "entrega/diagramas/mer-campanha.png": "7b4265a18cfdbd6ac9f77432db6161e0a00209ef112b02cae39171df691f2531",
+    "entrega/diagramas/mer-comunicacao.png": "799bff044d3f563600aed06a81267c95c1c725e411bfbf7c1f59c8558d615b53",
+    "entrega/diagramas/mer-desempenho.png": "39b14224196d94e4397d589a52bf5bb6c50869122b38ade6adad9cf6cf1f650a",
+    "entrega/diagramas/mer-previsao.png": "754fe51fe4fdf4df5d47d61fdaaf4ec07b736b2356d4af5d18b804b765626f34",
+    "manual/telas/ajuda.jpg": "913338b9c538be4493a2032b2e4d1a61652224381a37ec61cd20f6aa6d15ee4a",
+    "manual/telas/alteracoes-nao-salvas.jpg": "fc396e342b9e8d6d6b8bc40ae39f8465f1e56f0060a3e7ce85bbb51707e4f853",
+    "manual/telas/aprovacao-fila.jpg": "c19f1fbd7465e5eff28ca2a729d1e6c406ba430a19ad37ed83de5ae69b9bd288",
+    "manual/telas/aprovacao-rejeitar.jpg": "6d9ea30bab27a5097b5956ead4e26c088f5c3dafde85e5fcc7c3047ae8c01540",
+    "manual/telas/assistente.jpg": "e12086cf8fad6147f2e447ae5bcb4b2693795813c79f8d50d237817c972a0770",
+    "manual/telas/auditoria.jpg": "d45327f0fb70645bf906ced9700a6dd5cb0a52cc45fb4a011a71be357ebd94e2",
+    "manual/telas/benchmark.jpg": "3e469ec5a03c2849b2f58c16adcaa79fd0c35c863c29de514b1e5e20ca83d99e",
+    "manual/telas/campanha-catalogo.jpg": "26b585f17f2d3e168ee1684ad38036b5d0c34236446e95c04ded326a45757390",
+    "manual/telas/campanha-plano.jpg": "e74b11c79fda656bc073c92a94c54d5a1245c3f7d909905fd86a9376df4e6b16",
+    "manual/telas/campanha-restricoes.jpg": "7967fa8d1adee636003af88ead060502d90d6c5d019662074673b0702e59f2eb",
+    "manual/telas/campanha-sem-solucao.jpg": "018f61609d5a467fcc98aa346e689fcf459135ecaf9b5fb55d6a05e76caef902",
+    "manual/telas/configuracao.jpg": "83143e01bf8ac99571514285a890d877169bf905897a59072e33576efe44bed7",
+    "manual/telas/conta-senha-atual-errada.jpg": "bb3a7b65df756bf91637a564f916dde48742a2caa29ecb7a009c2e213c2353bf",
+    "manual/telas/entrar-recusada.jpg": "ba29874dca9d8f694ae38bd11b696880d11012082d7dd039489fdfb5dff5a5a0",
+    "manual/telas/entrar.jpg": "12dd1391fc9afdd45aa6180ac7b1f91e9bff417af4017283b7ab87fabbbf6c53",
+    "manual/telas/execucoes-comparar.jpg": "56492419849e6bc2cc750dbe13a713825db34a813408fef65a17f338f7c31e79",
+    "manual/telas/importacao-gravada.jpg": "91999d0b45ab75f7d1037cc5f7a711251ae4855aa8292f4aca551f6783735449",
+    "manual/telas/importacao-periodo-repetido.jpg": "7bcaafa7d85b004b3e2d096b730927725b8fc5bad7326e610447a2ef7aa9abb7",
+    "manual/telas/importacao-previa.jpg": "01fecab3fbf5023e9d512fd7a8744f44cffc87d661351b5ba54fb801bcfc21f1",
+    "manual/telas/importacao-sem-periodo.jpg": "8af5f125ed590613521c0c51c4b3148b73bd9c1dc195ca5bde26a205a8c9adcb",
+    "manual/telas/mensagens-geradas.jpg": "387be3d27ca21456d7e6636ddcc565f79d166e77c2d09d4d23fc57fd75a07bc1",
+    "manual/telas/mensagens-publico.jpg": "0affc16a3e3a24647603cb6c3ce5ef63fb619ae3ff9fa292d7b5d1447b2809b9",
+    "manual/telas/meu-desempenho.jpg": "3ab62c3a79a56fc4e079153a039601911142f8e172a26a77c6d3f01d88e145b6",
+    "manual/telas/modelo.jpg": "a56bf7def078355acd6450ffd86d6f34e1c64a32164a41136a54431463523098",
+    "manual/telas/pagina-nao-encontrada.jpg": "0d7e859d13364655959342df11602b9f9c0e0ea6e794a81ea9d645c196123d24",
+    "manual/telas/painel-ranking.jpg": "1689c00eeefdf982e4df008c735d6bb6052c1d7e644e5bc023d861f374b31ab7",
+    "manual/telas/painel.jpg": "ee16c1770849d32462ab4fe7e250003565e91ff93706dc133e4e31c25c2c4746",
+    "manual/telas/parceiro-categoria-sugerida.jpg": "f4dcea963059e48cd43c7e4a568b144ff29f68eb725f5e7cb1818508e09baaf5",
+    "manual/telas/parceiro-ficha.jpg": "c2803e5acead79ce23adb454952efec450fb8e257bf48794e7be5be37a7d60ca",
+    "manual/telas/parceiro-nome-repetido.jpg": "f6997981899c3855ea774d36508a2cf50ba738681892a1e338fdc774162a6c07",
+    "manual/telas/parceiros-em-risco.jpg": "d859b3906b83d6bc328af8469c016d4563d90a7d32a4fe9e2a894c2e2575f2ea",
+    "manual/telas/relatorio-risco.jpg": "faad43c4b5e6aecc8acc355241a0bfc561373becde2a98174d68cb7f4d5f50f7",
+    "manual/telas/sem-acesso.jpg": "bdee497ea49ddf05cc5402391f0f274b5e22b7377efba3ad63d14fcfbaf86167",
+    "manual/telas/usuario-novo.jpg": "185b98edd302dda7e19a6e0577b9b43cc3a5d7210e1f2dd31570139e103d8603",
+    "manual/telas/usuarios.jpg": "3477c742f26d0b836f7f32548d0a9815f7a14a849cf256098f6a140b8d9160ef"
+  }
+}

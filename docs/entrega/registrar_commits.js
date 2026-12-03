@@ -50,7 +50,11 @@ const JANELAS = [
      e #297), as Partes IX e X (#298 e #299) e o PDF das duas (#300). A lista de
      PRs da Parte X, já entregue, não traz nenhum deles. */
   { rotulo: 'Sprint 10, fechamento — 25/11 a 27/11, até o PR do PDF (#300)', atePr: 300 },
-  { rotulo: 'Sprint 11 — de 28/11 em diante', ate: '2026-12-05' },
+  /* A Parte XI listou os PRs até o dela (#348). O PDF da Sprint 11 (#349) entrou
+     depois, e a Parte XII o cita à parte. */
+  { rotulo: 'Sprint 11 — 28/11 a 30/11, até o PR da Parte XI (#348)', atePr: 348 },
+  { rotulo: 'Sprint 11, fechamento — o PR do PDF (#349)', atePr: 349 },
+  { rotulo: 'Sprint 12 — de 30/11 em diante', ate: '2026-12-05' },
 ];
 
 // Separadores de controle: nenhum deles aparece em mensagem de commit.

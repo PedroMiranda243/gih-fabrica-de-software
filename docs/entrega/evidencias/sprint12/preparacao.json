@@ -1,0 +1,582 @@
+{
+  "01": {
+    "cena": "problema",
+    "gravada_em": "2026-12-03T15:54:20",
+    "versao": "1.0.0",
+    "duracao_s": 15.7,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 762,
+    "valores": {}
+  },
+  "04": {
+    "cena": "importacao",
+    "gravada_em": "2026-12-03T15:54:44",
+    "versao": "1.0.0",
+    "duracao_s": 17.6,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 538,
+    "valores": {
+      "reconhecidas": 3,
+      "rejeitadas": [
+        "Faturamento ambíguo: '59,808' pode ser 59,808, com casas decimais, ou 59.808, com milhar. Use ponto no milhar e vírgula só nas casas decimais, como em 1.234,50."
+      ]
+    }
+  },
+  "05": {
+    "cena": "painel",
+    "gravada_em": "2026-12-03T15:55:08",
+    "versao": "1.0.0",
+    "duracao_s": 25.4,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 612,
+    "valores": {
+      "top_em_risco": "1 , mesma posição do período anterior Ponto Azul 2 Mercado Em risco R$ 79.410,29 1.070 R$ 74,22 −15,06%"
+    }
+  },
+  "06": {
+    "cena": "parceiro-em-risco",
+    "gravada_em": "2026-12-03T15:55:42",
+    "versao": "1.0.0",
+    "duracao_s": 17.3,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 433,
+    "valores": {
+      "parceiro": "Ponto Dourado",
+      "previsao": {
+        "disponivel": true,
+        "faturamento_previsto": "832.94",
+        "probabilidade_queda": 0.6478029718791618,
+        "periodo_base": {
+          "id": 12,
+          "data_inicio": "2026-11-23",
+          "data_fim": "2026-11-29"
+        },
+        "modelo_versao": "rede-1",
+        "origem": "MODELO",
+        "gerada_em": "2026-12-01T02:40:30.834071Z",
+        "desatualizada": false,
+        "motivo": null,
+        "ajuda": null
+      }
+    }
+  },
+  "07": {
+    "cena": "modelo",
+    "gravada_em": "2026-12-03T15:56:05",
+    "versao": "1.0.0",
+    "duracao_s": 21.1,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 468,
+    "valores": {
+      "treino": {
+        "id": 2,
+        "situacao": "CONCLUIDO",
+        "autor": "Gestora da Demonstração",
+        "iniciado_em": "2026-12-03T18:56:14.166438Z",
+        "concluido_em": "2026-12-03T18:56:17.049351Z",
+        "periodo_base": {
+          "id": 12,
+          "data_inicio": "2026-11-23",
+          "data_fim": "2026-11-29"
+        },
+        "volume": {
+          "parceiros": 500,
+          "periodos": 12,
+          "amostras_treino": 2814,
+          "amostras_validacao": 469,
+          "amostras_teste": 469
+        },
+        "metricas": {
+          "mape_modelo": 0.09222733571784175,
+          "mape_ultimo": 0.11542503374584373,
+          "mape_media_movel": 0.09972713645799962,
+          "brier_modelo": 0.10507158443120267,
+          "brier_referencia": 0.12150220680270103,
+          "calibracao_modelo": 0.03483412452146827,
+          "calibracao_referencia": 0.003332676354123643
+        },
+        "curva": [
+          {
+            "inicio": 0.0,
+            "fim": 0.1,
+            "previsto": 0.011216865408005117,
+            "observado": 0.019305019305019305,
+            "amostras": 259
+          },
+          {
+            "inicio": 0.1,
+            "fim": 0.2,
+            "previsto": 0.1390345395449353,
+            "observado": 0.14285714285714285,
+            "amostras": 42
+          },
+          {
+            "inicio": 0.2,
+            "fim": 0.3,
+            "previsto": 0.240077807240059,
+            "observado": 0.391304347826087,
+            "amostras": 23
+          },
+          {
+            "inicio": 0.3,
+            "fim": 0.4,
+            "previsto": 0.35355661693190654,
+            "observado": 0.3333333333333333,
+            "amostras": 21
+          },
+          {
+            "inicio": 0.4,
+            "fim": 0.5,
+            "previsto": 0.4486659208629378,
+            "observado": 0.5555555555555556,
+            "amostras": 18
+          },
+          {
+            "inicio": 0.5,
+            "fim": 0.6,
+            "previsto": 0.5507172579550662,
+            "observado": 0.44,
+            "amostras": 25
+          },
+          {
+            "inicio": 0.6,
+            "fim": 0.7,
+            "previsto": 0.6599574800726159,
+            "observado": 0.6,
+            "amostras": 30
+          },
+          {
+            "inicio": 0.7,
+            "fim": 0.8,
+            "previsto": 0.7503668706378713,
+            "observado": 0.75,
+            "amostras": 24
+          },
+          {
+            "inicio": 0.8,
+            "fim": 0.9,
+            "previsto": 0.8552219313830488,
+            "observado": 0.8421052631578947,
+            "amostras": 19
+          },
+          {
+            "inicio": 0.9,
+            "fim": 1.0,
+            "previsto": 0.928779118246432,
+            "observado": 0.5,
+            "amostras": 8
+          }
+        ],
+        "segundos": 1.68,
+        "promovido": true,
+        "versao": "rede-2",
+        "versao_em_uso": "rede-2",
+        "motivo": null
+      }
+    }
+  },
+  "08": {
+    "cena": "campanha",
+    "gravada_em": "2026-12-03T15:56:33",
+    "versao": "1.0.0",
+    "duracao_s": 22.0,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 768,
+    "valores": {
+      "plano": {
+        "id": 4,
+        "situacao": "CONCLUIDA",
+        "autor": "Gestora da Demonstração",
+        "modo": "GPU",
+        "substituicao": null,
+        "threads": null,
+        "iniciada_em": "2026-12-03T18:56:46.291204Z",
+        "concluida_em": "2026-12-03T18:56:46.729620Z",
+        "parametros": {
+          "orcamento": "12000.00",
+          "maximo_acoes": 45,
+          "cota_cauda_longa": "0.3000",
+          "cotas_categoria": [],
+          "aplicacao_inicio": "2026-11-30",
+          "aplicacao_fim": "2026-12-06",
+          "modo": null
+        },
+        "periodo_base": {
+          "id": 12,
+          "data_inicio": "2026-11-23",
+          "data_fim": "2026-11-29"
+        },
+        "modelo_versao": "rede-2",
+        "viavel": true,
+        "restricao_violada": null,
+        "motivo": null,
+        "ajuda": null,
+        "uplift_total": "164274.46",
+        "custo_total": "11940.00",
+        "tempo_ms": 346,
+        "parcial": false,
+        "acoes": 45,
+        "elegiveis": 469,
+        "excluidos": {
+          "historico_curto": 31,
+          "fora_do_periodo": 0,
+          "sem_previsao": 0,
+          "inativos": 0,
+          "em_prospeccao": 0
+        },
+        "cotas": [
+          {
+            "categoria_id": null,
+            "nome": "Cauda longa",
+            "acoes": 30,
+            "minimo": 14,
+            "maximo": 45
+          }
+        ],
+        "folga_orcamento": "60",
+        "folga_acoes": 0,
+        "ganho_guloso": "160601.69"
+      }
+    }
+  },
+  "08b": {
+    "cena": "campanha-inviavel",
+    "gravada_em": "2026-12-03T15:57:03",
+    "versao": "1.0.0",
+    "duracao_s": 19.6,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 720,
+    "valores": {
+      "plano": {
+        "id": 5,
+        "situacao": "CONCLUIDA",
+        "autor": "Gestora da Demonstração",
+        "modo": "GPU",
+        "substituicao": null,
+        "threads": null,
+        "iniciada_em": "2026-12-03T18:57:16.061735Z",
+        "concluida_em": "2026-12-03T18:57:16.176561Z",
+        "parametros": {
+          "orcamento": "900.00",
+          "maximo_acoes": 45,
+          "cota_cauda_longa": "0.3000",
+          "cotas_categoria": [],
+          "aplicacao_inicio": "2026-11-30",
+          "aplicacao_fim": "2026-12-06",
+          "modo": null
+        },
+        "periodo_base": {
+          "id": 12,
+          "data_inicio": "2026-11-23",
+          "data_fim": "2026-11-29"
+        },
+        "modelo_versao": "rede-2",
+        "viavel": false,
+        "restricao_violada": "orcamento",
+        "motivo": "As cotas mínimas exigem pelo menos R$ 1.260,00, acima do orçamento de R$ 900,00: faltam R$ 360,00.",
+        "ajuda": "Mesmo com a ação mais barata para cada parceiro que as cotas exigem, o orçamento não paga. Aumente o orçamento ou reduza as cotas mínimas.",
+        "uplift_total": null,
+        "custo_total": null,
+        "tempo_ms": 24,
+        "parcial": null,
+        "acoes": null,
+        "elegiveis": 469,
+        "excluidos": {
+          "historico_curto": 31,
+          "fora_do_periodo": 0,
+          "sem_previsao": 0,
+          "inativos": 0,
+          "em_prospeccao": 0
+        },
+        "cotas": [
+          {
+            "categoria_id": null,
+            "nome": "Cauda longa",
+            "acoes": null,
+            "minimo": 14,
+            "maximo": 45
+          }
+        ],
+        "folga_orcamento": null,
+        "folga_acoes": null,
+        "ganho_guloso": null
+      }
+    }
+  },
+  "09": {
+    "cena": "comparacao",
+    "gravada_em": "2026-12-03T15:57:30",
+    "versao": "1.0.0",
+    "duracao_s": 19.6,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 582,
+    "valores": {
+      "comparados": [
+        4,
+        2
+      ]
+    }
+  },
+  "10": {
+    "cena": "benchmark",
+    "gravada_em": "2026-12-03T15:57:57",
+    "versao": "1.0.0",
+    "duracao_s": 102.9,
+    "duracao_curta_s": 27.1,
+    "esperas_s": [
+      78.9
+    ],
+    "quadros": 549,
+    "valores": {
+      "benchmark": {
+        "id": 4,
+        "situacao": "CONCLUIDA",
+        "autor": "Gestora da Demonstração",
+        "iniciada_em": "2026-12-03T18:58:02.535006Z",
+        "concluida_em": "2026-12-03T18:59:22.411373Z",
+        "parametros": {
+          "parceiros": 2000,
+          "acoes": 5,
+          "repeticoes": 3
+        },
+        "progresso": null,
+        "colunas": [
+          {
+            "coluna": "PYTHON",
+            "situacao": "MEDIDA",
+            "motivo": null,
+            "tempos_s": [
+              25.98652548300015,
+              25.416435254000135,
+              25.639190157000485
+            ],
+            "media_s": 25.680716964666924,
+            "desvio_s": 0.28730484527161504,
+            "contexto_s": null,
+            "speedup_python": 1.0,
+            "speedup_cpp": null,
+            "uplift": "202171.25",
+            "diferenca_uplift": 0.0,
+            "divergente": false
+          },
+          {
+            "coluna": "CPP_SERIAL",
+            "situacao": "MEDIDA",
+            "motivo": null,
+            "tempos_s": [
+              0.307529,
+              0.321555,
+              0.317869
+            ],
+            "media_s": 0.31565099999999996,
+            "desvio_s": 0.007271300571424615,
+            "contexto_s": null,
+            "speedup_python": 81.35794584736601,
+            "speedup_cpp": null,
+            "uplift": "202171.25",
+            "diferenca_uplift": 0.0,
+            "divergente": false
+          },
+          {
+            "coluna": "OPENMP",
+            "situacao": "MEDIDA",
+            "motivo": null,
+            "tempos_s": [
+              0.051247,
+              0.051443,
+              0.054372
+            ],
+            "media_s": 0.052354000000000005,
+            "desvio_s": 0.001750384814833581,
+            "contexto_s": null,
+            "speedup_python": 490.5206281213837,
+            "speedup_cpp": 6.029166825839476,
+            "uplift": "202171.25",
+            "diferenca_uplift": 0.0,
+            "divergente": false
+          },
+          {
+            "coluna": "GPU",
+            "situacao": "MEDIDA",
+            "motivo": null,
+            "tempos_s": [
+              0.215352,
+              0.19353,
+              0.210343
+            ],
+            "media_s": 0.20640833333333333,
+            "desvio_s": 0.011430709616350733,
+            "contexto_s": 0.19790266666666667,
+            "speedup_python": 124.41705501877472,
+            "speedup_cpp": 1.5292551172837012,
+            "uplift": "202171.25",
+            "diferenca_uplift": 0.0,
+            "divergente": false
+          }
+        ],
+        "ambiente": {
+          "threads": 8,
+          "gpu": "NVIDIA GeForce RTX 4060",
+          "compilador": "g++ 13.3.0"
+        },
+        "disputada": false,
+        "motivo": null,
+        "explicacao_gpu": "Com 2.000 parceiros, a GPU não ganha do CPU paralelo: ela gasta 198 ms para começar — iniciar o driver e criar o contexto da placa — antes de qualquer conta. A busca em si leva 8,5 ms, 6,2x mais rápida que a do CPU paralelo. Nas medições com 5 ações, ela passa a ganhar com 10.000 parceiros. É um resultado legítimo, e não um defeito.",
+        "escalabilidade": {
+          "acoes": 5,
+          "series": [
+            {
+              "coluna": "PYTHON",
+              "pontos": [
+                {
+                  "parceiros": 500,
+                  "media_s": 6.357863624332822,
+                  "execucao_id": 1
+                },
+                {
+                  "parceiros": 2000,
+                  "media_s": 25.680716964666924,
+                  "execucao_id": 4
+                },
+                {
+                  "parceiros": 10000,
+                  "media_s": 124.4446171506667,
+                  "execucao_id": 2
+                }
+              ]
+            },
+            {
+              "coluna": "CPP_SERIAL",
+              "pontos": [
+                {
+                  "parceiros": 500,
+                  "media_s": 0.08108166666666666,
+                  "execucao_id": 1
+                },
+                {
+                  "parceiros": 2000,
+                  "media_s": 0.31565099999999996,
+                  "execucao_id": 4
+                },
+                {
+                  "parceiros": 10000,
+                  "media_s": 1.568333,
+                  "execucao_id": 2
+                }
+              ]
+            },
+            {
+              "coluna": "OPENMP",
+              "pontos": [
+                {
+                  "parceiros": 500,
+                  "media_s": 0.015431,
+                  "execucao_id": 1
+                },
+                {
+                  "parceiros": 2000,
+                  "media_s": 0.052354000000000005,
+                  "execucao_id": 4
+                },
+                {
+                  "parceiros": 10000,
+                  "media_s": 0.240236,
+                  "execucao_id": 2
+                }
+              ]
+            },
+            {
+              "coluna": "GPU",
+              "pontos": [
+                {
+                  "parceiros": 500,
+                  "media_s": 0.20342433333333335,
+                  "execucao_id": 1
+                },
+                {
+                  "parceiros": 2000,
+                  "media_s": 0.20640833333333333,
+                  "execucao_id": 4
+                },
+                {
+                  "parceiros": 10000,
+                  "media_s": 0.22365533333333332,
+                  "execucao_id": 2
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "11": {
+    "cena": "mensagens",
+    "gravada_em": "2026-12-03T16:00:01",
+    "versao": "1.0.0",
+    "duracao_s": 36.5,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 1118,
+    "valores": {
+      "fora_dos_dados": [
+        "R$ 999,99"
+      ],
+      "depois_de_corrigir": [],
+      "aprovada": "APROVADA"
+    }
+  },
+  "12": {
+    "cena": "assistente",
+    "gravada_em": "2026-12-03T16:00:48",
+    "versao": "1.0.0",
+    "duracao_s": 35.1,
+    "duracao_curta_s": 31.6,
+    "esperas_s": [
+      6.6
+    ],
+    "quadros": 843,
+    "valores": {
+      "respostas": [
+        {
+          "pergunta": "Qual foi o faturamento total da rede na última semana?",
+          "situacao": "RESPONDIDA",
+          "texto": "O faturamento total da rede na última semana, de 23/11/2026 a 29/11/2026, foi de R$ 1.839.707,96, representando uma queda de 0,12% em comparação ao período anterior."
+        },
+        {
+          "pergunta": "Qual vai ser a cotação do dólar amanhã?",
+          "situacao": "ABSTENCAO",
+          "texto": "Essa pergunta está fora do que o assistente sabe responder. Ele responde sobre o desempenho, a evolução, a posição, o segmento e a previsão de um parceiro; o ranking, os segmentos e o Top de um período; o resumo da rede; e o último plano de campanha."
+        }
+      ]
+    }
+  },
+  "13": {
+    "cena": "portal-do-parceiro",
+    "gravada_em": "2026-12-03T16:01:39",
+    "versao": "1.0.0",
+    "duracao_s": 9.0,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 145,
+    "valores": {}
+  },
+  "13b": {
+    "cena": "auditoria",
+    "gravada_em": "2026-12-03T16:01:53",
+    "versao": "1.0.0",
+    "duracao_s": 10.9,
+    "duracao_curta_s": null,
+    "esperas_s": [],
+    "quadros": 173,
+    "valores": {}
+  }
+}

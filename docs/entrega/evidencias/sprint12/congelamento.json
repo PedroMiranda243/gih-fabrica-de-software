@@ -1,0 +1,18 @@
+{
+  "commit": "3af43ba35065e6e993326d955df587edf333e3cc",
+  "quando": "01/12/2026, às 16h22",
+  "pr": 363,
+  "verificado_em": "03/12/2026",
+  "motivo": "Depois do primeiro congelamento, apareceu um defeito no gráfico do benchmark (#362): os nomes GPU e OpenMP ficavam um em cima do outro. A equipe decidiu corrigi-lo antes da tag, como a única exceção, e refazer toda a verificação no novo commit.",
+  "anterior": {
+    "commit": "465c1b853495cb21c55b2076757ff256b9ac0f49",
+    "quando": "30/11/2026, às 22h25",
+    "pr": 361,
+    "suites": "2.739 testes, com 2.734 aprovados, 5 pulados e nenhuma falha",
+    "primeira_rodada": "77 de 78 casos no Edge. O CT-N15 falhou com ERR_NO_BUFFER_SPACE, por falta de memória no Windows",
+    "segunda_rodada": "78 de 78 casos no Edge e tudo o mais passou, com a rodada repetida por inteiro",
+    "instalacao": "17 de 17, pela main, sem cache",
+    "registro": "https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/353#issuecomment-7298888441"
+  },
+  "registro": "https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/353#issuecomment-7388757257"
+}
