@@ -373,6 +373,8 @@ ver [`docs/06-equipe-e-processo.md`](docs/06-equipe-e-processo.md).
 | [**15 — Manual do Usuário**](docs/15-manual-do-usuario.md) | **Como usar o sistema**, com as telas e o passo a passo: o acesso, os fluxos, os relatórios e as mensagens |
 | [**16 — Manual Técnico**](docs/16-manual-tecnico.md) | **Como instalar, configurar e manter**: as variáveis, as dependências e as licenças, o backup, o log e a solução de problemas |
 | [17 — Revisão do código](docs/17-revisao-do-codigo.md) | Como o código foi revisado, o que foi corrigido e o que ficou, com o motivo |
+| [Devolutivas](docs/devolutivas.md) | As 13 observações das devolutivas, o que foi feito e a situação de cada uma na versão 1.0.0 |
+| [Roteiros dos vídeos](docs/videos/) | O [vídeo horizontal](docs/videos/roteiro-horizontal.md), para o YouTube, e o [vertical](docs/videos/roteiro-vertical.md), para o Instagram |
 | [Preparação da banca](docs/banca.md) | As perguntas prováveis, com a resposta e onde mostrar, e o roteiro para apresentar o núcleo à equipe |
 | [Medições](docs/medicoes/) | O painel, o núcleo em CPU e GPU, o otimizador e a taxa de mutação dele, o modelo preditivo, o assistente, a acessibilidade e as regras de negócio, geradas por script |
 | [Validação do README](docs/validacao-do-readme.md) | O roteiro para instalar o sistema numa máquina limpa, só com o README, e os ensaios já feitos |

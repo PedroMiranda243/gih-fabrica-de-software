@@ -1,7 +1,7 @@
 # Preparação da banca
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.0 — 30/11/2026 · risco R4 do [cronograma](05-cronograma.md) e issue [#350](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/350)
+**Versão:** 1.1 — 03/12/2026 · os testes da versão 1.0.0 e a pergunta sobre a cota (1.0 — 30/11/2026) · risco R4 do [cronograma](05-cronograma.md) e issue [#350](https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/350)
 
 A banca pode perguntar qualquer coisa a qualquer integrante. Aqui estão as perguntas prováveis, uma resposta
 curta para cada uma e **onde mostrar**. Mais da metade é sobre o núcleo, que uma pessoa só escreveu.
@@ -46,7 +46,7 @@ tem 2.000 parceiros e 5 ações. "OpenMP" aqui é sempre com 8 threads.
 | **9,8% e 10,2%** | O erro médio do faturamento (MAPE) da rede e o da melhor conta simples, com 500 parceiros | [modelo](medicoes/modelo.md) |
 | **15 de 15** | Treinos em que a rede superou as contas simples nas duas saídas, com 500 e com 5.000 parceiros | [modelo](medicoes/modelo.md) |
 | **0 em 18** | Respostas do assistente com número inventado, em 18 perguntas feitas para ele errar | [assistente](medicoes/assistente.md) |
-| **2.670** | Testes da versão 1.0.0-rc.2: 2.665 passaram, 5 foram pulados e nenhum falhou | [registro](entrega/evidencias/sprint11/testes.txt) |
+| **2.745** | Testes da versão 1.0.0: 2.740 passaram, 5 foram pulados e nenhum falhou | [registro](entrega/evidencias/sprint12/testes.txt) |
 
 ## 3. A apresentação do núcleo à equipe
 
@@ -179,6 +179,20 @@ De três formas:
 **Mostre:** a [medição do otimizador](medicoes/otimizador.md) e `test_o_genetico_chega_ao_otimo_da_enumeracao`, em
 [`test_otimizador.py`](../nucleo/tests/test_otimizador.py).
 
+### Um plano com uma cota a mais ganhou mais. Isso é um erro?
+
+**Não é erro de conta, mas mostra um limite do genético.** Na base da demonstração, um plano com uma cota a mais teve
+ganho esperado de R$ 164.429,38, e o mesmo plano sem ela, de R$ 164.274,44: R$ 154,94 a mais, ou 0,09%. Uma
+restrição a mais nunca aumenta o melhor plano possível. Então, sem a cota, existia um plano melhor que a busca não
+achou.
+
+Isso pode acontecer porque **o algoritmo genético não garante o melhor plano possível**. Ele procura um plano bom
+num tempo curto. Nos recortes pequenos, em que dá para conferir todas as combinações, ele achou o ótimo em 75 de 75.
+Nos grandes, ficou na mediana até 5% abaixo do teto. Os dois planos cumprem todas as restrições, e outro código
+conferiu o ganho de cada um.
+
+**Mostre:** a comparação dos dois planos, na tela **Execuções**, e a pergunta anterior.
+
 ### Ele é muito melhor que um plano guloso?
 
 **Depende das restrições, e às vezes empata.** Na medição com a base gerada, o ganho extra foi de 0% a 5,4%:
@@ -261,7 +275,7 @@ Os testes comparam **os genes, a avaliação e o número de gerações**, e não
 - **GPU** contra o Python, com vários parâmetros, e contra o C++ serial, com 2.000 e 10.000 parceiros.
 
 Os testes da GPU precisam de uma placa, e a CI não tem uma. Eles rodaram numa máquina da equipe, com a RTX 4060, e
-estão no registro dos testes da 1.0.0-rc.2. Quando o sistema está em uso, a CPU avalia de novo o plano que volta da
+estão no registro dos testes da versão 1.0.0. Quando o sistema está em uso, a CPU avalia de novo o plano que volta da
 GPU, e o Python avalia o que volta do C++. Se algo não bater, o cálculo falha e nenhum plano é gravado.
 
 **Mostre:** [`test_nativo.py`](../nucleo/tests/test_nativo.py), [`test_gpu.py`](../nucleo/tests/test_gpu.py) e
@@ -651,8 +665,8 @@ foram feitas uma chamada de cada vez, e não com muitas pessoas ao mesmo tempo.
 
 ### O que os testes cobrem?
 
-Na versão 1.0.0-rc.2, são **2.670 testes** da API, do modelo, do otimizador e da interface. Os 5 pulados precisam
-do modelo de linguagem de verdade, que não fez parte dessa rodada. Ele é medido à parte, na
+Na versão 1.0.0, são **2.745 testes** da API, do modelo, do otimizador e da interface. Os 5 pulados precisam
+do modelo de linguagem de verdade, que as suítes não usam. Ele foi conferido na rodada final e é medido à parte, na
 [medição do assistente](medicoes/assistente.md). Além deles, há 78 casos executados pela tela, testes de ponta a
 ponta e a instalação do zero. A cada Pull Request, a CI roda os testes que não precisam de GPU nem do modelo de
 linguagem.
@@ -660,7 +674,7 @@ linguagem.
 **Nenhum conjunto de testes prova que não há defeitos.** Alguns só apareceram na tela, depois que todos os testes
 tinham passado. As correções da revisão da Sprint 11 estão registradas.
 
-**Mostre:** o [registro dos testes](entrega/evidencias/sprint11/testes.txt), o [plano de testes](12-plano-de-testes.md)
+**Mostre:** o [registro dos testes](entrega/evidencias/sprint12/testes.txt), o [plano de testes](12-plano-de-testes.md)
 e a [revisão do código](17-revisao-do-codigo.md).
 
 ### O que ainda não está pronto?
