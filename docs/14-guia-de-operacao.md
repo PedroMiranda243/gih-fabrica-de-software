@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.6 — 30/11/2026 · a medição da importação na carga máxima (1.5 — 30/11/2026, a medição da taxa de mutação; 1.4 — 30/11/2026, como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório; 1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
+**Versão:** 1.7 — 04/12/2026 · os documentos da versão 1.0.0 e o da entrega final (1.6 — 30/11/2026, a medição da importação na carga máxima; 1.5 — 30/11/2026, a medição da taxa de mutação; 1.4 — 30/11/2026, como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório; 1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -343,6 +343,10 @@ Sem nomes, o `renderizar_diagramas.js` refaz todos — e o Mermaid não sai idê
 outra, então o diff ganha arquivos que não mudaram de conteúdo. O PDF sai do `.docx` pelo Word, como o das
 entregas.
 
+O de uma versão sai com o nome da tag: `node docs/entrega/gerar_documentacao.js v1.0.0` grava o
+`GRUPO-18-GIH-DOCUMENTACAO-TECNICA-1.0.0.docx`, e nunca fica por cima do vivo, que a Parte XI cita. Ele recusa
+se um texto ou um diagrama mudou desde a tag, porque o documento não seria o daquela versão.
+
 **As evidências de execução** vêm de execuções reais, e não são transcritas à mão. Cada entrega grava na sua
 própria pasta, `docs/entrega/evidencias/sprintNN/`, e **a pasta de uma sprint já entregue não se regera** —
 é o retrato daquela data:
@@ -406,6 +410,24 @@ rodada final e com os manuais já no Git, e gere os dois documentos:
 node docs/entrega/congelar_manuais.js sprintNN   # recusa se o sistema mudou desde a rodada
 node docs/entrega/gerar_manuais.js sprintNN
 ```
+
+Só os da Sprint 11 saem sem a versão no nome, porque a Parte XI tem links para eles. Os de qualquer outra
+entrega levam a versão, como `GRUPO-18-GIH-MANUAL-TECNICO-1.0.0.docx`, e nunca ficam por cima daqueles.
+
+### O documento da entrega final
+
+É um PDF curto, com os links de tudo o que o avaliador precisa. Os links ficam em
+`docs/entrega/final/links.json`, e os números saem das evidências da Sprint 12:
+
+```bash
+node docs/entrega/gerar_entrega_final.js --rascunho   # lista o que falta e marca PENDENTE no lugar do link
+node docs/entrega/gerar_entrega_final.js              # o que vai ser enviado
+```
+
+Sem o `--rascunho`, ele recusa: link faltando, provisório ou fora do site certo (o repositório no GitHub, o
+vídeo horizontal no YouTube e o vertical no Instagram); link para outra versão ou para um arquivo que não
+existe; equipe ou turma diferente do `docs/06` e do README; e produto diferente do da tag. Antes de gerar o
+que vai ser enviado, abra cada link num aparelho sem login e registre a data em `links_abertos_em`.
 
 ### As telas dos manuais
 

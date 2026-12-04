@@ -324,6 +324,9 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
   const dev = dados.devolutivas;
   const resolvidas = dev.resolvidas + dev.deOutroModo;
   const C = AlignmentType.CENTER;
+  const comPonto = (texto) => (/[.!?]$/.test(texto) ? texto : `${texto}.`);
+  // "RNF07, RNF08, RNF20" vira "RNF07, RNF08 e RNF20".
+  const emLista = (texto) => texto.replace(/, ([^,]+)$/, ' e $1');
 
   // ---------- a capa ----------
   const capa = [
@@ -444,7 +447,7 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
       ' mostram o histórico, com o coautor de cada commit.',
     ]),
     par([
-      `Depois da tag, só entraram textos, evidências e PDFs: o produto daqui é igual ao da ${tag}, arquivo por arquivo `
+      `Depois da tag, só entraram textos, evidências, PDFs e os scripts que geram os documentos: o produto daqui é igual ao da ${tag}, arquivo por arquivo `
       + '(o registro do produto confere a API, as migrações, a interface, o núcleo, o modelo e o Compose).',
     ], { size: 19, color: CINZA_TEXTO }),
   ];
@@ -476,7 +479,7 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
   }).join(' · ');
   const evidencias = [
     h1('5. As evidências dos testes'),
-    par(`Todas foram registradas por script no commit da tag ${tag}, e nenhuma registra falha.`, { size: 19 }),
+    par(`As suítes, a rodada e a instalação foram registradas por script no commit da tag ${tag}, e nenhuma registra falha.`, { size: 19 }),
     tabela([2500, 4638, 2500], [
       ['Evidência', 'Resultado', 'Link'],
       ['O plano de testes', 'A estratégia, os níveis de teste e o catálogo dos casos executados pela tela', { link: 'plano-de-testes' }],
@@ -516,7 +519,7 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
       ...dev.obs.map((o) => [o.sprint, o.observacao, o.situacao]),
     ], { tamanho: 16 }),
     espaco(40),
-    ...abertas.map((o) => par([{ t: `${o.observacao} (${o.situacao.toLowerCase()}): `, b: true }, o.feito], { size: 18, after: 60 })),
+    ...abertas.map((o) => par([{ t: `${o.observacao} (${o.situacao.toLowerCase()}): `, b: true }, comPonto(o.feito)], { size: 18, after: 60 })),
     par(`Os números da autoria e das revisões foram lidos do GitHub em ${dev.lidoEm}.`, { size: 18, color: CINZA_TEXTO }),
   ];
 
@@ -591,8 +594,8 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
       'A lista completa, cada uma com o motivo, está no ', { link: 'limitacoes', t: 'Manual Técnico' }, '. As principais: o ganho '
       + 'do plano é uma estimativa, feita com os valores do catálogo; nas campanhas pequenas, a GPU demora mais para começar '
       + 'do que ganha; o sistema não envia as mensagens nem recebe dados dos aplicativos; e o assistente precisa da GPU para '
-      + `responder rápido. Dos requisitos não funcionais, ${rnf.quaisEmParte} estão em parte, e o ${rnf.quaisEmAberto}, em aberto, `
-      + 'como mostra a seção 2.',
+      + `responder rápido. Dos requisitos não funcionais, os ${emLista(rnf.quaisEmParte)} estão em parte, e o ${rnf.quaisEmAberto}, em aberto. `
+      + 'O que falta em cada um está na ', { link: 'rastreabilidade', t: 'rastreabilidade' }, '.',
     ]),
     h2('Por que CUDA, e não OpenCL'),
     par(
