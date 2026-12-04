@@ -7,8 +7,12 @@
  * diferentes. Os links para o repositório apontam para a tag da versão.
  *
  * Uso, da raiz do projeto, depois de congelar os manuais:
- *   node docs/entrega/congelar_manuais.js sprint11
- *   node docs/entrega/gerar_manuais.js sprint11
+ *   node docs/entrega/congelar_manuais.js sprint12
+ *   node docs/entrega/gerar_manuais.js sprint12
+ *
+ * Só os da Sprint 11 saem sem a versão no nome: a Parte XI tem links para eles, e
+ * os PDFs deles não podem ser trocados. Os de qualquer outra entrega levam a versão,
+ * como `GRUPO-18-GIH-MANUAL-TECNICO-1.0.0.docx`, e nunca ficam por cima daqueles.
  *
  * Depois, o PDF de cada um pelo Word (Arquivo > Exportar > Criar PDF).
  */
@@ -124,8 +128,16 @@ function documento(manual, children) {
   });
 }
 
+/** O nome do arquivo. Os da Sprint 11, que a Parte XI cita, são os únicos sem a versão. */
+function nomeDoArquivo(chave, entrega, versao) {
+  if (!/^\d+\.\d+\.\d+(-rc\.\d+)?$/.test(versao)) throw new Error(`Versão inesperada nos manuais congelados: ${versao}.`);
+  const sufixo = entrega === 'sprint11' ? '' : `-${versao}`;
+  return `GRUPO-${GRUPO}-GIH-${DOCUMENTOS[chave].nome}${sufixo}.docx`;
+}
+
 async function main() {
-  const copia = congelados(process.argv[2] || 'sprint11');
+  const entrega = process.argv[2] || 'sprint11';
+  const copia = congelados(entrega);
   fs.mkdirSync(ENTREGAS, { recursive: true });
   for (const manual of copia.manuais) {
     reiniciarContador();
@@ -141,7 +153,7 @@ async function main() {
       novaPagina: (texto) => texto === manual.capitulos[0] || texto === 'Glossário',
     });
     const children = [...capa(manual, copia.versao), ...sumario(titulos), ...corpo];
-    const saida = path.join(ENTREGAS, `GRUPO-${GRUPO}-GIH-${DOCUMENTOS[manual.chave].nome}.docx`);
+    const saida = path.join(ENTREGAS, nomeDoArquivo(manual.chave, entrega, copia.versao));
     const dados = await Packer.toBuffer(documento(manual, children));
     fs.writeFileSync(saida, dados);
     console.log(`gerado: docs/entregas/${path.basename(saida)}`);
