@@ -364,8 +364,9 @@ function modulosFuncionando(c, d) {
     c.push(p('Os testes pulados são da API e precisam do modelo de linguagem de verdade. O assistente foi conferido com ele na rodada e nas cenas.', { size: 18 }));
   }
 
-  // A rodada que não passou aparece como foi, com a causa.
-  const antes = opcional(() => JSON.parse(e.texto('rodada-anterior/casos.json')));
+  // A rodada que não passou aparece como foi, com a causa. Sem a pasta, não houve rodada com falha
+  // no commit da tag: a do X anterior está na seção 4.3, a dos dois congelamentos.
+  const antes = fs.existsSync(path.join(PASTA, 'rodada-anterior')) ? JSON.parse(e.texto('rodada-anterior/casos.json')) : null;
   if (antes) {
     const falhas = antes.casos.filter((x) => x.situacao !== 'ok');
     const causa = e.json('rodada-anterior/causa.json');
