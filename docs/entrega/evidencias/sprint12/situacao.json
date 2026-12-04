@@ -1,6 +1,6 @@
 {
-  "em": "03/12/2026",
-  "informada_por": "Pedro Miranda, depois do ensaio",
+  "em": "04/12/2026",
+  "informada_por": "Pedro Miranda, com o vídeo vertical pronto",
   "videos": {
     "horizontal": {
       "onde": "YouTube, como público ou não listado, para os professores abrirem sem entrar numa conta",
@@ -13,12 +13,12 @@
     },
     "vertical": {
       "onde": "Instagram, num Reel de perfil público, com @pryscillabgoncalves e @antenorparnaiba marcados",
-      "roteiro": "Versão 0.2, de 01/12: o parceiro esquecido e a corrida das quatro versões",
+      "roteiro": "Versão 1.0, de 04/12: o parceiro esquecido, a corrida das quatro versões e os três diferenciais",
       "cenas": "Gravadas por script na versão 1.0.0, em 03/12, em 1080×1920",
-      "narracao": "Sem narração. O vídeo funciona sem som, com textos curtos na tela",
-      "edicao": "Começa depois do horizontal, com as mesmas cores e a mesma fonte",
+      "narracao": "Voz gerada no ElevenLabs, lendo o texto do roteiro, com o crédito na legenda. As falas também aparecem escritas na tela",
+      "edicao": "Pronta: 68 segundos, com trechos das gravações, música da Mixkit mais baixa que a voz e efeitos sonoros CC0",
       "prazo": "04/12",
-      "estado": "Em produção"
+      "estado": "Pronto, falta publicar"
     }
   }
 }
