@@ -1,0 +1,32 @@
+{
+  "repositorio": "https://github.com/PedroMiranda243/gih-fabrica-de-software",
+  "tag": "v1.0.0",
+  "versao": "1.0.0",
+  "links_abertos_em": null,
+  "links": {
+    "tag": "https://github.com/PedroMiranda243/gih-fabrica-de-software/tree/v1.0.0",
+    "release": "https://github.com/PedroMiranda243/gih-fabrica-de-software/releases/tag/v1.0.0",
+    "commits": "https://github.com/PedroMiranda243/gih-fabrica-de-software/commits/v1.0.0",
+    "manual-tecnico": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/entregas/GRUPO-18-GIH-MANUAL-TECNICO-1.0.0.pdf",
+    "manual-do-usuario": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/entregas/GRUPO-18-GIH-MANUAL-DO-USUARIO-1.0.0.pdf",
+    "documentacao-tecnica": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/entregas/GRUPO-18-GIH-DOCUMENTACAO-TECNICA-1.0.0.pdf",
+    "banco": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/v1.0.0/docs/08-modelo-de-dados.md",
+    "migracoes": "https://github.com/PedroMiranda243/gih-fabrica-de-software/tree/v1.0.0/api/migrations",
+    "arquitetura": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/v1.0.0/docs/07-arquitetura-preliminar.md",
+    "instalacao": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/v1.0.0/README.md#instalação-e-configuração",
+    "guia-de-operacao": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/v1.0.0/docs/14-guia-de-operacao.md",
+    "rastreabilidade": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/11-rastreabilidade.md",
+    "medicoes": "https://github.com/PedroMiranda243/gih-fabrica-de-software/tree/v1.0.0/docs/medicoes",
+    "limitacoes": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/v1.0.0/docs/16-manual-tecnico.md#limitações-conhecidas",
+    "plano-de-testes": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/v1.0.0/docs/12-plano-de-testes.md",
+    "testes": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/entrega/evidencias/sprint12/testes.txt",
+    "rodada": "https://github.com/PedroMiranda243/gih-fabrica-de-software/tree/main/docs/entrega/evidencias/sprint12",
+    "instalacao-da-tag": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/entrega/evidencias/sprint12/instalacao.txt",
+    "sprint12": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/entregas/GRUPO-18-GIH-SPRINT-12.pdf",
+    "devolutivas": "https://github.com/PedroMiranda243/gih-fabrica-de-software/blob/main/docs/devolutivas.md",
+    "instalacao-por-terceiro": "https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/164",
+    "uso-sem-treinamento": "https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/301",
+    "video-horizontal": null,
+    "video-vertical": null
+  }
+}

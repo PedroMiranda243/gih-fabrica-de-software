@@ -12,8 +12,13 @@
  * sistema como ele está.
  *
  * Uso:
- *   node docs/entrega/renderizar_diagramas.js   # os diagramas, a partir do markdown
- *   node docs/entrega/gerar_documentacao.js     # este arquivo
+ *   node docs/entrega/renderizar_diagramas.js         # os diagramas, a partir do markdown
+ *   node docs/entrega/gerar_documentacao.js           # o documento vivo, do commit atual
+ *   node docs/entrega/gerar_documentacao.js v1.0.0    # o de uma versão
+ *
+ * O de uma versão leva o número dela no nome (`...-DOCUMENTACAO-TECNICA-1.0.0.docx`)
+ * e nunca fica por cima do vivo, que a Parte XI cita. Ele recusa se um texto ou um
+ * diagrama mudou desde a tag: o documento não seria o daquela versão.
  *
  * Depois, o PDF pelo Word (Arquivo > Exportar > Criar PDF).
  */
@@ -27,11 +32,12 @@ const {
 
 const { p, rich, h1, espaco, quebra, AZUL } = require('./comum/estilos');
 const { parte } = require('./comum/markdown');
+const { versao: versaoDoSistema } = require('./registrar_produto');
 
 const RAIZ = path.join(__dirname, '..', '..');
 const GRUPO = '18';
 const PROJETO = 'GROWTH INTELLIGENCE HUB (GIH)';
-const SAIDA = path.join(RAIZ, 'docs', 'entregas', `GRUPO-${GRUPO}-GIH-DOCUMENTACAO-TECNICA.docx`);
+const ENTREGAS = path.join(RAIZ, 'docs', 'entregas');
 
 const EQUIPE = [
   ['Ingryd Vitoria de Araújo Barbosa', '01642893'],
@@ -79,18 +85,47 @@ const MEDICOES = [
   { arquivo: 'docs/medicoes/acessibilidade.md', parar: (t) => t === 'As capturas' },
 ];
 
-function versao() {
-  try {
-    const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: RAIZ }).toString().trim();
-    const data = execFileSync('git', ['log', '-1', '--format=%cd', '--date=format:%d/%m/%Y'], { cwd: RAIZ })
-      .toString().trim();
-    return { commit, data };
-  } catch {
-    return { commit: '?', data: new Date().toLocaleDateString('pt-BR') };
+/** Tudo o que entra no documento: se algo mudou desde a tag, ele não seria o daquela versão. */
+const FONTES = [
+  ...PARTES.map((parte) => parte.arquivo),
+  ...MEDICOES.map((item) => (typeof item === 'string' ? item : item.arquivo)),
+  'docs/entrega/diagramas',
+  'docs/entrega/comum',
+];
+
+const git = (...args) => execFileSync('git', args, { cwd: RAIZ, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();
+
+function versao(tag) {
+  if (!tag) {
+    try {
+      return { commit: git('rev-parse', '--short', 'HEAD'), data: git('log', '-1', '--format=%cd', '--date=format:%d/%m/%Y') };
+    } catch {
+      return { commit: '?', data: new Date().toLocaleDateString('pt-BR') };
+    }
   }
+  if (!/^v\d+\.\d+\.\d+(-rc\.\d+)?$/.test(tag)) throw new Error(`Diga a tag da versão, como v1.0.0, e não "${tag}".`);
+  let commit;
+  try {
+    commit = git('rev-parse', '--verify', `${tag}^{commit}`);
+  } catch {
+    throw new Error(`A tag ${tag} não existe neste clone.`);
+  }
+  try {
+    git('diff', '--quiet', commit, '--', ...FONTES);
+  } catch (erro) {
+    if (erro.status !== 1) throw erro;
+    const mudaram = git('diff', '--name-only', commit, '--', ...FONTES).split('\n').filter(Boolean);
+    throw new Error(`Mudou desde a ${tag}: ${mudaram.join(', ')}. O documento não seria o dessa versão.`);
+  }
+  return {
+    commit: commit.slice(0, 7),
+    data: git('log', '-1', '--format=%cd', '--date=format:%d/%m/%Y', commit),
+    tag,
+    numero: versaoDoSistema(tag),
+  };
 }
 
-function capa({ commit, data }) {
+function capa({ commit, data, tag, numero }) {
   const c = [];
   c.push(espaco(1000));
   c.push(p('CENTRO UNIVERSITÁRIO MAURÍCIO DE NASSAU', { align: AlignmentType.CENTER, bold: true, size: 22, color: AZUL }));
@@ -102,9 +137,18 @@ function capa({ commit, data }) {
   c.push(p('em marketplaces regionais de delivery', { align: AlignmentType.CENTER, size: 24 }));
   c.push(espaco(420));
   c.push(p('DOCUMENTAÇÃO TÉCNICA FINAL', { align: AlignmentType.CENTER, bold: true, size: 26, color: '2C5B8F', after: 60 }));
-  c.push(p(`Arquitetura, modelo de dados, decisões e resultados medidos · versão ${commit}, de ${data}`, {
-    align: AlignmentType.CENTER, size: 19, color: '5A6B7E',
-  }));
+  if (tag) {
+    c.push(p('Arquitetura, modelo de dados, decisões e resultados medidos', {
+      align: AlignmentType.CENTER, size: 20, after: 40,
+    }));
+    c.push(p(`Para o sistema na versão ${numero} · tag ${tag}, commit ${commit}, de ${data}`, {
+      align: AlignmentType.CENTER, size: 19, color: '5A6B7E',
+    }));
+  } else {
+    c.push(p(`Arquitetura, modelo de dados, decisões e resultados medidos · versão ${commit}, de ${data}`, {
+      align: AlignmentType.CENTER, size: 19, color: '5A6B7E',
+    }));
+  }
   c.push(espaco(480));
   c.push(p('EQUIPE', { align: AlignmentType.CENTER, bold: true, size: 20, color: '5A6B7E', after: 100 }));
   EQUIPE.forEach(([nome, matricula]) => c.push(
@@ -120,7 +164,7 @@ function capa({ commit, data }) {
   return c;
 }
 
-function sobre({ commit }) {
+function sobre({ commit, tag, numero }) {
   const c = [h1('Sobre este documento')];
   c.push(p(
     'Este documento reúne a documentação técnica do Growth Intelligence Hub num lugar só: como o sistema '
@@ -136,9 +180,13 @@ function sobre({ commit }) {
   ));
   c.push(rich([
     { t: 'Versão: ', b: true, s: 19 },
-    { t: `commit ${commit} do repositório github.com/PedroMiranda243/gih-fabrica-de-software. `, s: 19 },
+    tag
+      ? { t: `${numero}, a tag ${tag} (commit ${commit}) do repositório github.com/PedroMiranda243/gih-fabrica-de-software. `, s: 19 }
+      : { t: `commit ${commit} do repositório github.com/PedroMiranda243/gih-fabrica-de-software. `, s: 19 },
     { t: 'Para regerar: ', b: true, s: 19 },
-    { t: 'node docs/entrega/renderizar_diagramas.js e node docs/entrega/gerar_documentacao.js.', s: 19 },
+    tag
+      ? { t: `node docs/entrega/gerar_documentacao.js ${tag}, num clone em que os textos e os diagramas sejam os da tag.`, s: 19 }
+      : { t: 'node docs/entrega/renderizar_diagramas.js e node docs/entrega/gerar_documentacao.js.', s: 19 },
   ]));
   c.push(p(
     'Os requisitos, os casos de uso, o backlog, o cronograma e o processo estão nas entregas da disciplina '
@@ -162,7 +210,9 @@ function sumario(titulos) {
 }
 
 function main() {
-  const ver = versao();
+  const ver = versao(process.argv[2]);
+  // O vivo é o que a Parte XI cita: o de uma versão leva o número dela no nome, e nunca fica por cima dele.
+  const SAIDA = path.join(ENTREGAS, `GRUPO-${GRUPO}-GIH-DOCUMENTACAO-TECNICA${ver.tag ? `-${ver.numero}` : ''}.docx`);
   const titulos = [];
   const corpo = [];
   const ler = (arquivo) => fs.readFileSync(path.join(RAIZ, arquivo), 'utf8');
@@ -219,7 +269,7 @@ function main() {
   });
 
   fs.mkdirSync(path.dirname(SAIDA), { recursive: true });
-  Packer.toBuffer(doc).then((buf) => {
+  return Packer.toBuffer(doc).then((buf) => {
     fs.writeFileSync(SAIDA, buf);
     const partes = titulos.filter((t) => t.nivel === 1).length;
     console.log(`gerado: ${path.relative(RAIZ, SAIDA)}`);
@@ -227,4 +277,12 @@ function main() {
   });
 }
 
-main();
+try {
+  main().catch((erro) => {
+    console.error(`Não gerei a documentação técnica. ${erro.message}`);
+    process.exit(1);
+  });
+} catch (erro) {
+  console.error(`Não gerei a documentação técnica. ${erro.message}`);
+  process.exit(1);
+}
