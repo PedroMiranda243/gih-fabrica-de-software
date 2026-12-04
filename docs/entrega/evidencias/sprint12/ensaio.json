@@ -1,0 +1,29 @@
+{
+  "issue": 354,
+  "registros": [
+    {
+      "tipo": "ata",
+      "autor": "PedroMiranda243",
+      "nome": "Pedro Miranda",
+      "em": "2026-12-04T17:05-03:00",
+      "editado": false,
+      "link": "https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/354#issuecomment-7422812844",
+      "campos_vazios": [
+        "Preparação do ambiente",
+        "Banco e serviços conferidos",
+        "Tempo total",
+        "As tabelas"
+      ],
+      "texto": "Ata do ensaio\nData: 01/12/2026\nInício e fim: 18h13 às 18h23, pelos registros do sistema\nQuem participou e a função de cada pessoa: Pedro — operou o sistema; Thiago — marcou o tempo\nCommit do sistema usado: 465c1b8"
+    }
+  ],
+  "modelos_sem_preencher": [],
+  "outros_comentarios": 0,
+  "sem_registro_individual": [
+    "Ingryd Vitoria de Araújo Barbosa",
+    "João Pedro Nunes de França",
+    "Marcio Maycom",
+    "Pedro Miranda",
+    "Thiago José Falcão de Freitas"
+  ]
+}

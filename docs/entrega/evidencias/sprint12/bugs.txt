@@ -1,5 +1,5 @@
 Registro de bugs — gerado das issues com o rótulo `fix`
-Abertas desde 25/11/2026; gerado em 03/12/2026 15:57 por scripts/registrar_bugs.py
+Abertas desde 25/11/2026; gerado em 04/12/2026 17:06 por scripts/registrar_bugs.py
 Só as do marco que começa com "Sprint 12 acadêmica"
 Fora as que o registro da entrega anterior já tem (docs/entrega/evidencias/sprint11/bugs.json)
 

@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-03T15:56",
+  "gerado_em": "2026-12-04T17:06",
   "endereco": "https://github.com/PedroMiranda243/gih-fabrica-de-software",
   "descricao": "Growth Intelligence Hub (GIH) — plataforma de inteligência de crescimento para redes de parceiros de delivery: BI, segmentação determinística, previsão com modelo próprio e otimização de campanhas acelerada em GPU. Projeto integrador de Fábrica de Software e Tópicos Avançados — UNINASSAU 2026.2.",
   "visibilidade": "public",
   "ramo_principal": "main",
-  "ponta": "3af43ba35065e6e993326d955df587edf333e3cc",
+  "ponta": "7615e91b758596a18df0559dfd3dad23ca711e97",
   "topicos": [
     "business-intelligence",
     "cuda",
@@ -54,8 +54,8 @@
     "main"
   ],
   "pull_requests": {
-    "mesclados": 140,
-    "com_revisao_pedida": 133,
+    "mesclados": 142,
+    "com_revisao_pedida": 135,
     "com_aprovacao_de_colega": 0
   },
   "marcos": [
