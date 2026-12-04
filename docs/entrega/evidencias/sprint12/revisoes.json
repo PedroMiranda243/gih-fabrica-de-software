@@ -76,5 +76,20 @@
     "revisoes": [],
     "aprovado": false,
     "comentarios_de_colegas": 0
+  },
+  {
+    "numero": 364,
+    "titulo": "docs: a Parte XII, as evidências da 1.0.0 e os scripts da demonstração",
+    "mesclado_em": "2026-12-03T19:12-03:00",
+    "autor": "PedroMiranda243",
+    "mesclado_por": "PedroMiranda243",
+    "convidados": [
+      "ingrydaraujob",
+      "joaopfranca04",
+      "mihaeldatoman"
+    ],
+    "revisoes": [],
+    "aprovado": false,
+    "comentarios_de_colegas": 0
   }
 ]

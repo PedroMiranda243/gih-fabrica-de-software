@@ -1,20 +1,20 @@
 Commits do repositório
 https://github.com/PedroMiranda243/gih-fabrica-de-software
-Referência origin/main em 3af43ba · de 2026-09-03 a 2026-12-01
+Referência origin/main em 7615e91 · de 2026-09-03 a 2026-12-04
 Gerado a partir do git log; nenhum número foi escrito à mão.
 
 Totais
 ------
-  commits de trabalho              647
-  Pull Requests incorporados       139
+  commits de trabalho              657
+  Pull Requests incorporados       141
   commits direto na main            22   (até 15/09, antes de a main ser protegida)
 
 Por tipo (Conventional Commits)
 -------------------------------
-  docs      248   38%
-  feat      127   20%
-  test      113   17%
-  fix        98   15%
+  docs      254   39%
+  feat      127   19%
+  test      116   18%
+  fix        99   15%
   ci         20    3%
   chore      17    3%
   refactor   10    2%
@@ -39,15 +39,15 @@ Por semana (segunda a domingo)
   09/11 a 15/11    0  
   16/11 a 22/11   39  ███████
   23/11 a 29/11   95  ██████████████████
-  30/11 a 06/12   37  ███████
+  30/11 a 06/12   47  █████████
 
 Autoria e coautoria
 -------------------
   Cada commit tem um autor e, por área, o colega responsável como coautor
   (trailer Co-authored-by, que o GitHub credita ao coautor).
-  autor     Pedro Miranda                             647
-  coautor   Marcio Maycom                             262
-  coautor   João Pedro Nunes de França                232
+  autor     Pedro Miranda                             657
+  coautor   Marcio Maycom                             268
+  coautor   João Pedro Nunes de França                236
   coautor   Ingryd Vitoria de Araújo Barbosa           99
   coautor   Thiago José Falcão de Freitas              32
   sem coautor                                         90
@@ -212,10 +212,12 @@ Pull Requests incorporados, por janela de entrega
   Sprint 11, fechamento — o PR do PDF (#349): 1
     #349 30/11  docs: os PDFs da Sprint 11, dos manuais e da documentação técnica
 
-  Sprint 12 — de 30/11 em diante: 6
+  Sprint 12 — de 30/11 em diante: 8
     #352 30/11  docs: a preparação da banca e a medição da mutação
     #356 30/11  fix: avisos que faltavam na importação, na campanha e no log
     #359 30/11  fix(api): limites na troca de senha e no tamanho dos envios
     #360 30/11  fix: um nome, um parceiro (RN12)
     #361 30/11  chore: a versão 1.0.0
     #363 01/12  fix(web): os nomes do gráfico do benchmark não ficam um em cima do outro
+    #364 03/12  docs: a Parte XII, as evidências da 1.0.0 e os scripts da demonstração
+    #365 04/12  docs: os documentos da 1.0.0 e o gerador da entrega final

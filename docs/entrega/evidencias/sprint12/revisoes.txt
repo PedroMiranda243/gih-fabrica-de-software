@@ -1,6 +1,6 @@
 Registro das revisões dos Pull Requests — gerado do GitHub
 https://github.com/PedroMiranda243/gih-fabrica-de-software
-PRs incorporados depois do #349, do marco que começa com "Sprint 12 acadêmica"; gerado em 03/12/2026 15:56 por scripts/registrar_revisoes.py
+PRs incorporados depois do #349, do marco que começa com "Sprint 12 acadêmica"; gerado em 04/12/2026 17:06 por scripts/registrar_revisoes.py
 
 #356  30/11  fix: avisos que faltavam na importação, na campanha e no log
       aberto por PedroMiranda243 · mesclado por PedroMiranda243
@@ -27,16 +27,21 @@ PRs incorporados depois do #349, do marco que começa com "Sprint 12 acadêmica"
       convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
       revisões:   nenhuma registrada no GitHub
 
+#364  03/12  docs: a Parte XII, as evidências da 1.0.0 e os scripts da demonstração
+      aberto por PedroMiranda243 · mesclado por PedroMiranda243
+      convidados: ingrydaraujob, joaopfranca04, mihaeldatoman
+      revisões:   nenhuma registrada no GitHub
+
 Resumo
-  PRs incorporados                                  5
+  PRs incorporados                                  6
   com aprovação de um colega                        0
   com revisão de um colega, sem aprovação           0
-  sem revisão registrada no GitHub                  5
+  sem revisão registrada no GitHub                  6
 
 Por colega convidado
-  ingrydaraujob            convidado em   5 · aprovou   0 · pediu mudanças  0 · comentou  0
-  joaopfranca04            convidado em   5 · aprovou   0 · pediu mudanças  0 · comentou  0
-  mihaeldatoman            convidado em   5 · aprovou   0 · pediu mudanças  0 · comentou  0
+  ingrydaraujob            convidado em   6 · aprovou   0 · pediu mudanças  0 · comentou  0
+  joaopfranca04            convidado em   6 · aprovou   0 · pediu mudanças  0 · comentou  0
+  mihaeldatoman            convidado em   6 · aprovou   0 · pediu mudanças  0 · comentou  0
   ThiagojFalcao            convidado em   3 · aprovou   0 · pediu mudanças  0 · comentou  0
 
-Resultado: 5 PRs incorporados, 0 com aprovação registrada de um colega, 5 sem revisão registrada.
+Resultado: 6 PRs incorporados, 0 com aprovação registrada de um colega, 6 sem revisão registrada.

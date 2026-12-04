@@ -397,7 +397,8 @@ ver [`docs/06-equipe-e-processo.md`](docs/06-equipe-e-processo.md).
 | Sprint 08 — funcionalidades concluídas | 31/10/2026 | [`GRUPO-18-GIH-SPRINT-08.pdf`](docs/entregas/GRUPO-18-GIH-SPRINT-08.pdf) |
 | Sprint 09 — testes e correções | 07/11/2026 | no mesmo PDF da Sprint 10 |
 | Sprint 10 — Release Candidate | 14/11/2026 | [`GRUPO-18-GIH-SPRINT-10.pdf`](docs/entregas/GRUPO-18-GIH-SPRINT-10.pdf) |
-| **Sprint 11 — documentação e organização** | 28/11/2026 | [`GRUPO-18-GIH-SPRINT-11.pdf`](docs/entregas/GRUPO-18-GIH-SPRINT-11.pdf), com o [Manual do Usuário](docs/entregas/GRUPO-18-GIH-MANUAL-DO-USUARIO.pdf) e o [Manual Técnico](docs/entregas/GRUPO-18-GIH-MANUAL-TECNICO.pdf) também em PDFs próprios |
+| Sprint 11 — documentação e organização | 28/11/2026 | [`GRUPO-18-GIH-SPRINT-11.pdf`](docs/entregas/GRUPO-18-GIH-SPRINT-11.pdf), com o [Manual do Usuário](docs/entregas/GRUPO-18-GIH-MANUAL-DO-USUARIO.pdf) e o [Manual Técnico](docs/entregas/GRUPO-18-GIH-MANUAL-TECNICO.pdf) também em PDFs próprios |
+| **Sprint 12 — versão final e Code Freeze** | 28/11/2026 | [`GRUPO-18-GIH-SPRINT-12.pdf`](docs/entregas/GRUPO-18-GIH-SPRINT-12.pdf) |
 
 O documento é acumulado: cada entrega traz as sprints anteriores e a atual. Ele é **gerado a partir da
 documentação deste repositório**, e não escrito à parte; como gerá-lo está no

@@ -1,0 +1,18 @@
+Registro do ensaio da equipe — copiado do GitHub, sem mudar o texto
+https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/354
+gerado em 04/12/2026 17:05 por scripts/registrar_ensaio.py
+
+==============================================================================
+ATA — Pedro Miranda (@PedroMiranda243), em 04/12/2026 às 17:05
+https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/354#issuecomment-7422812844
+Campos vazios: Preparação do ambiente, Banco e serviços conferidos, Tempo total, As tabelas
+------------------------------------------------------------------------------
+Ata do ensaio
+Data: 01/12/2026
+Início e fim: 18h13 às 18h23, pelos registros do sistema
+Quem participou e a função de cada pessoa: Pedro — operou o sistema; Thiago — marcou o tempo
+Commit do sistema usado: 465c1b8
+
+==============================================================================
+Sem registro individual: Ingryd Vitoria de Araújo Barbosa, João Pedro Nunes de França, Marcio Maycom, Pedro Miranda, Thiago José Falcão de Freitas
+Outros comentários na issue: 0

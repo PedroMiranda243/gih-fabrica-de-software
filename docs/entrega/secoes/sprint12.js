@@ -364,8 +364,9 @@ function modulosFuncionando(c, d) {
     c.push(p('Os testes pulados são da API e precisam do modelo de linguagem de verdade. O assistente foi conferido com ele na rodada e nas cenas.', { size: 18 }));
   }
 
-  // A rodada que não passou aparece como foi, com a causa.
-  const antes = opcional(() => JSON.parse(e.texto('rodada-anterior/casos.json')));
+  // A rodada que não passou aparece como foi, com a causa. Sem a pasta, não houve rodada com falha
+  // no commit da tag: a do X anterior está na seção 4.3, a dos dois congelamentos.
+  const antes = fs.existsSync(path.join(PASTA, 'rodada-anterior')) ? JSON.parse(e.texto('rodada-anterior/casos.json')) : null;
   if (antes) {
     const falhas = antes.casos.filter((x) => x.situacao !== 'ok');
     const causa = e.json('rodada-anterior/causa.json');
@@ -542,12 +543,12 @@ function tabelaDoRoteiro(nome, titulo) {
 function videos(c, d) {
   const v = d.situacao?.videos;
   c.push(h1('6. Os dois vídeos', { novaPagina: true }));
-  c.push(p('O sistema aparece funcionando de verdade, e um script grava as cenas. A equipe narra, edita e publica.'));
+  c.push(p('O sistema aparece funcionando de verdade, e um script grava as cenas. A tabela diz como cada vídeo é narrado, editado e publicado.'));
   c.push(h2('6.1 O andamento'));
   if (v) {
     c.push(table([2238, 3700, 3700], [
       ['', 'Vídeo horizontal', 'Vídeo vertical'],
-      ['Formato', '16:9, 1920×1080, até 10 minutos', '9:16, 1080×1920, cerca de 40 segundos'],
+      ['Formato', '16:9, 1920×1080, até 10 minutos', '9:16, 1080×1920, 68 segundos'],
       ['Onde será publicado', v.horizontal.onde, v.vertical.onde],
       ['Roteiro', v.horizontal.roteiro, v.vertical.roteiro],
       ['Cenas do sistema', v.horizontal.cenas, v.vertical.cenas],
@@ -567,9 +568,9 @@ function videos(c, d) {
   c.push(p('As cenas mostram o problema, a solução, a arquitetura e as tecnologias. Depois, a demonstração do sistema, o componente de IA e otimização, os resultados e os limites, como pede o enunciado.', { size: 18 }));
 
   c.push(h2('6.3 O roteiro do vídeo vertical'));
-  c.push(...md('A ideia é mostrar o parceiro que ninguém via e a corrida das quatro versões do otimizador. O roteiro completo está em [docs/videos](docs/videos/roteiro-vertical.md):', 'main'));
-  const [, ...quadros] = tabelaDoRoteiro('roteiro-vertical.md', 'As cenas');
-  c.push(table([1200, 5038, 3400], [['Tempo', 'Na tela', 'Texto curto'], ...quadros], { zebra: true, size: 15, boldCol: 0 }));
+  c.push(...md('A ideia é mostrar o parceiro que ninguém via, a corrida das quatro versões do otimizador e os três diferenciais. Os tempos são os do vídeo pronto. O roteiro completo, com a origem de cada número falado, está em [docs/videos](docs/videos/roteiro-vertical.md):', 'main'));
+  const [cabecalho, ...quadros] = tabelaDoRoteiro('roteiro-vertical.md', 'As cenas');
+  c.push(table([1100, 4738, 3800], [cabecalho, ...quadros], { zebra: true, size: 15, boldCol: 0 }));
 
   c.push(h2('6.4 As regras dos dois vídeos'));
   c.push(bullet('Os números falados são os da gravação, com o tamanho do problema, e não os de outra execução.'));
@@ -655,7 +656,7 @@ function ajustesFinais(c, d) {
   const acoes = {
     164: ['Thiago ou João Pedro', 'Instalar numa máquina limpa, só com o README, e registrar o resultado na issue', 'até 04/12'],
     166: ['Equipe', 'Narrar, editar e publicar o vídeo horizontal no YouTube, como público ou não listado', 'até 04/12'],
-    167: ['Equipe', 'Editar e publicar o vídeo vertical no Instagram, num Reel, com as duas marcações', 'até 04/12'],
+    167: ['Equipe', 'Publicar o vídeo vertical, que está pronto, no Instagram, num Reel, com as duas marcações', 'até 04/12'],
     301: ['Marcio e Ingryd', 'Pedir a alguém de fora do desenvolvimento que siga dois fluxos, só com o Manual do Usuário, e registrar o resultado', 'até 04/12'],
     343: ['Depois da entrega', 'Atualizar o FastAPI e o Starlette, com uma rodada completa', 'depois de 05/12'],
     350: ['Pedro', 'Apresentar o otimizador e a GPU à equipe', 'até 04/12'],
@@ -691,7 +692,7 @@ function ajustesFinais(c, d) {
   c.push(table([4000, 1700, 2738, 1200], [
     ['O que falta', 'Quem', 'O que fazer', 'Quando'],
     ...abertas.map((i) => [`#${i.numero} — ${i.titulo}`, ...(acoes[i.numero] ?? ['a definir', 'a definir', 'a definir'])]),
-    ['Os documentos finais da 1.0.0', 'Equipe', 'Gerar os PDFs e conferir todos os links', 'até 04/12'],
+    ['O documento da entrega final', 'Equipe', 'Pôr os links dos dois vídeos, abrir cada link e gerar o PDF. Os manuais e a documentação técnica da 1.0.0 já estão em PDF (#365)', 'até 04/12'],
     ['A revisão dos Pull Requests (RNF25)', 'Equipe', d.repositorio ? `${d.repositorio.pull_requests.com_aprovacao_de_colega} de ${d.repositorio.pull_requests.mesclados} têm a aprovação de um colega. Revisar os próximos` : 'Revisar os próximos', 'em cada PR'],
     ['Os pontos das histórias H111 a H118', 'Equipe', 'Confirmar a estimativa', 'até 04/12'],
     ['A trava do último administrador (#21)', 'Equipe', 'Dar o aval na issue. A trava já funciona e tem teste', 'até 04/12'],
