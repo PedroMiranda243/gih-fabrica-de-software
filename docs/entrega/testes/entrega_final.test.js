@@ -9,6 +9,7 @@ const { test } = require('node:test');
 const {
   EQUIPE, TURMA, OBRIGATORIOS,
   conferirLink, conferirLinks, conferirEquipe, devolutivas, requisitos, numerosPrincipais, rotulo,
+  marcacoesNoInstagram, conferirMarcacoes, textosDasMarcacoes,
 } = require('../gerar_entrega_final');
 
 const REPO = 'https://github.com/PedroMiranda243/gih-fabrica-de-software';
@@ -157,4 +158,30 @@ test('o link do repositório aparece como caminho e versão', () => {
   assert.equal(rotulo(`${REPO}/releases/tag/v1.0.0`, REPO), 'o Release v1.0.0');
   assert.equal(rotulo(`${REPO}/issues/164`, REPO), '#164');
   assert.equal(rotulo('https://youtu.be/abcDEF12345', REPO), 'https://youtu.be/abcDEF12345');
+});
+
+test('as marcações do Reel dizem quem ficou só na legenda', () => {
+  assert.deepEqual(marcacoesNoInstagram(['@pryscillabgoncalves']),
+    { marcados: ['@pryscillabgoncalves'], soNaLegenda: ['@antenorparnaiba'] });
+  assert.deepEqual(marcacoesNoInstagram(['@antenorparnaiba', '@pryscillabgoncalves']).soNaLegenda, []);
+});
+
+test('o documento só diz "as duas marcações" quando as duas ficaram', () => {
+  const duas = textosDasMarcacoes(['@pryscillabgoncalves', '@antenorparnaiba']);
+  assert.equal(duas.item, 'Publicado no Instagram, com as duas marcações (seção 7)');
+  assert.equal(duas.detalhe, ', com @pryscillabgoncalves e @antenorparnaiba marcados.');
+
+  const uma = textosDasMarcacoes(['@pryscillabgoncalves']);
+  assert.equal(uma.item, 'Publicado no Instagram, com 1 das 2 marcações; a outra está na legenda (seção 7)');
+  assert.match(uma.detalhe, /Marcação na publicação: @pryscillabgoncalves\. O Instagram não gravou a marcação de @antenorparnaiba/);
+  assert.doesNotMatch(uma.item + uma.detalhe, /as duas marcações/);
+});
+
+test('a lista de marcações falta ou tem alguém que não é professor: recusada', () => {
+  const reel = { links: { 'video-vertical': 'https://www.instagram.com/reel/AbCdEf12345/' } };
+  assert.match(conferirMarcacoes(reel)[0], /^marcados_no_instagram: abra o Reel sem login/);
+  assert.match(conferirMarcacoes({ ...reel, marcados_no_instagram: ['@outra.conta'] })[0], /@outra\.conta não é um dos professores/);
+  assert.deepEqual(conferirMarcacoes({ ...reel, marcados_no_instagram: ['@pryscillabgoncalves'] }), []);
+  // Sem o vídeo publicado, quem acusa é a conferência dos links.
+  assert.deepEqual(conferirMarcacoes({ links: { 'video-vertical': null } }), []);
 });

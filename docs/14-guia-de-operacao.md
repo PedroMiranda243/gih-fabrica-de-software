@@ -1,7 +1,7 @@
 # 14 — Guia de operação
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.7 — 04/12/2026 · os documentos da versão 1.0.0 e o da entrega final (1.6 — 30/11/2026, a medição da importação na carga máxima; 1.5 — 30/11/2026, a medição da taxa de mutação; 1.4 — 30/11/2026, como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório; 1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
+**Versão:** 1.8 — 05/12/2026 · as marcações do vídeo vertical no documento da entrega final (1.7 — 04/12/2026, os documentos da versão 1.0.0 e o da entrega final; 1.6 — 30/11/2026, a medição da importação na carga máxima; 1.5 — 30/11/2026, a medição da taxa de mutação; 1.4 — 30/11/2026, como congelar os manuais e gerar os PDFs deles, e os registros do código e do repositório; 1.3 — 29/11/2026, como refazer as telas dos manuais; 1.2 — 29/11/2026, como conferir o PDF antes de entregar e como testar o gerador; 1.1 — 28/11/2026, o que cada medição faz, dito pelo nome do script; 1.0 — 16/11/2026, H109, Sprint 10; em 17/11 entraram os filtros por marco e a instalação do zero, sem nova versão)
 **Responsáveis:** João Pedro (scripts e testes), Pedro (API e núcleo), Marcio (documentação)
 
 ---
@@ -427,7 +427,9 @@ node docs/entrega/gerar_entrega_final.js              # o que vai ser enviado
 Sem o `--rascunho`, ele recusa: link faltando, provisório ou fora do site certo (o repositório no GitHub, o
 vídeo horizontal no YouTube e o vertical no Instagram); link para outra versão ou para um arquivo que não
 existe; equipe ou turma diferente do `docs/06` e do README; e produto diferente do da tag. Antes de gerar o
-que vai ser enviado, abra cada link num aparelho sem login e registre a data em `links_abertos_em`.
+que vai ser enviado, abra cada link num aparelho sem login e registre a data em `links_abertos_em`. No Reel,
+confira também quem ficou marcado e registre em `marcados_no_instagram`: o Instagram pode descartar uma
+marcação sem avisar, e o documento só diz "as duas marcações" quando as duas ficaram.
 
 ### As telas dos manuais
 
