@@ -2,7 +2,10 @@
   "repositorio": "https://github.com/PedroMiranda243/gih-fabrica-de-software",
   "tag": "v1.0.0",
   "versao": "1.0.0",
-  "links_abertos_em": null,
+  "links_abertos_em": "05/12/2026",
+  "marcados_no_instagram": [
+    "@pryscillabgoncalves"
+  ],
   "links": {
     "tag": "https://github.com/PedroMiranda243/gih-fabrica-de-software/tree/v1.0.0",
     "release": "https://github.com/PedroMiranda243/gih-fabrica-de-software/releases/tag/v1.0.0",
@@ -27,6 +30,6 @@
     "instalacao-por-terceiro": "https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/164",
     "uso-sem-treinamento": "https://github.com/PedroMiranda243/gih-fabrica-de-software/issues/301",
     "video-horizontal": "https://www.youtube.com/watch?v=SB7pf32hmWs",
-    "video-vertical": null
+    "video-vertical": "https://www.instagram.com/reel/DgjccHWyFAq/"
   }
 }

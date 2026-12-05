@@ -1,11 +1,12 @@
 # Roteiro do vídeo vertical (Instagram)
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 1.0 — 04/12/2026 · o vídeo final, com os tempos medidos nele · H75 (#167)
+**Versão:** 1.1 — 05/12/2026 · o vídeo publicado no Instagram · H75 (#167)
 
 | | |
 |---|---|
 | **Formato** | 9:16, 1080×1920, 30 quadros por segundo, **68 segundos** |
+| **Publicado** | [No Instagram](https://www.instagram.com/reel/DgjccHWyFAq/), como Reel, pelo perfil público gih.grupo18, em 05/12/2026 |
 | **Ideia** | **A divulgação de um produto:** o parceiro que ninguém via (o problema), o GIH (a solução), a corrida das quatro versões (a prova) e os três diferenciais |
 | **Som** | Narração em voz gerada no ElevenLabs, lendo o texto deste roteiro, com música da Mixkit mais baixa que a voz e sete efeitos sonoros CC0. As falas aparecem escritas na tela, e por isso o vídeo também funciona **sem som** |
 | **Marcações obrigatórias** | **@pryscillabgoncalves** e **@antenorparnaiba**, no último quadro do vídeo e na publicação |
@@ -100,8 +101,8 @@ A mixagem ficou em −16 LUFS, com pico abaixo de −4 dBFS. A música abaixa qu
 
 ## O que a equipe decide
 
-- [ ] De qual perfil o vídeo será publicado. Ele precisa ser **público**. Publiquem como **Reel ou no feed**,
-  e **não só nos Stories**, que somem em 24 horas
+- [x] De qual perfil o vídeo será publicado: o perfil público gih.grupo18, como **Reel**, e não só nos Stories,
+  que somem em 24 horas
 - [x] Qual música usar: "Tech House vibes", da Mixkit
 - [x] Se o vídeo terá narração: sim, com a voz gerada no ElevenLabs
 - [x] Se algum integrante aparece na cena da aprovação: não. A cena é a gravação da tela
@@ -110,8 +111,10 @@ A mixagem ficou em −16 LUFS, com pico abaixo de −4 dBFS. A música abaixa qu
 
 - [ ] O vídeo tem 9:16, e os textos ficam visíveis na prévia do Instagram
 - [ ] Uma pessoa assistiu com som e outra sem som
-- [ ] As duas contas foram **marcadas na publicação**, e não só escritas na legenda. Tocar em cada marcação
-  abre a conta certa
+- [ ] As duas contas foram **marcadas na publicação**, e não só escritas na legenda. Só @pryscillabgoncalves
+  ficou marcada. A marcação de @antenorparnaiba foi feita duas vezes em 05/12, pela edição do Reel, e o
+  Instagram não a gravou. A legenda cita o perfil dele
 - [ ] O vídeo não será apagado nem arquivado até as notas saírem
-- [ ] O link abre numa janela anônima, em outro aparelho e numa conta que não segue o perfil
-- [ ] Se o Instagram pedir login, isso foi registrado nas observações da entrega final
+- [x] O link abre num navegador sem login, com o vídeo e a legenda. O Instagram mostra um convite para
+  entrar ou se cadastrar, que pode ser fechado
+- [ ] O link abre em outro aparelho e numa conta que não segue o perfil
