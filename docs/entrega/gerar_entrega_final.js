@@ -330,10 +330,10 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
   const h1 = (texto) => new Paragraph({
     heading: HeadingLevel.HEADING_1,
     keepNext: true,
-    spacing: { before: 260, after: 120 },
+    spacing: { before: 220, after: 120 },
     children: [new TextRun({ text: texto, bold: true, size: 28, color: AZUL, font: 'Calibri' })],
   });
-  const h2 = (texto) => par({ t: texto, b: true, c: AZUL }, { size: 22, before: 140, after: 70, keepNext: true });
+  const h2 = (texto) => par({ t: texto, b: true, c: AZUL }, { size: 22, before: 110, after: 70, keepNext: true });
   const comando = (linhas) => linhas.map((linha, i) => par({ t: linha, mono: true }, {
     size: 18, after: i === linhas.length - 1 ? 110 : 0, indent: { left: 280 },
   }));
@@ -356,7 +356,7 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
       children: linha.map((conteudo, j) => new TableCell({
         width: { size: larguras[j], type: WidthType.DXA },
         shading: i === 0 ? { type: ShadingType.CLEAR, fill: AZUL, color: 'auto' } : undefined,
-        margins: { top: 45, bottom: 45, left: 80, right: 80 },
+        margins: { top: 35, bottom: 35, left: 80, right: 80 },
         children: paragrafosDe(conteudo).map((partes, k) => par(partes, {
           size: tamanho, after: 0, before: k ? 30 : 0, color: i === 0 ? 'FFFFFF' : undefined, bold: i === 0,
         })),
@@ -572,15 +572,15 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
   ];
 
   // ---------- 7. Os vídeos ----------
+  // O link fica na linha do título: o documento cabe em 5 páginas, sem uma sexta quase vazia.
   const video = (chave, titulo, detalhe) => [
-    par({ t: titulo, b: true }, { after: 30, keepNext: true }),
-    par(detalhe, { size: 19, after: 30, color: CINZA_TEXTO, keepNext: true }),
-    par([{ link: chave }], { after: 120 }),
+    par([{ t: `${titulo}: `, b: true }, { link: chave }], { after: 30, keepNext: true }),
+    par(detalhe, { size: 19, after: 120, color: CINZA_TEXTO }),
   ];
   const videos = [
     h1('7. Os vídeos'),
     ...video('video-horizontal', 'Vídeo horizontal (YouTube)',
-      'A equipe, o problema e a solução, a arquitetura, o sistema funcionando, a IA, o otimizador em CPU e em GPU e os resultados.'),
+      'A equipe, o problema e a solução, a arquitetura, o sistema funcionando, a IA, o uso do CUDA e os resultados.'),
     ...video('video-vertical', 'Vídeo vertical (Instagram)',
       `A divulgação do GIH como produto: o problema, a solução e os diferenciais${marcacoes.detalhe}`),
   ];
