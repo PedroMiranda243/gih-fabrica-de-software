@@ -85,6 +85,53 @@ const VIDEOS = {
 
 const PROVISORIO = /todo|pendente|exemplo|example|xxx|localhost|127\.0\.0\.1|0\.0\.0\.0|\.test(\/|$)|\.local(\/|$)|[<>{}]/i;
 
+// Os dois professores que o comunicado pede marcados no vídeo vertical.
+const PROFESSORES = ['@pryscillabgoncalves', '@antenorparnaiba'];
+
+// ---------- as marcações do vídeo vertical ----------
+
+/**
+ * Quem ficou marcado no Reel e quem ficou só na legenda. A lista vem do
+ * links.json (`marcados_no_instagram`), conferida no Reel aberto sem login: o
+ * Instagram pode descartar uma marcação sem avisar, e o documento não pode
+ * dizer "as duas marcações" se uma não ficou.
+ */
+function marcacoesNoInstagram(lista) {
+  return {
+    marcados: PROFESSORES.filter((p) => lista.includes(p)),
+    soNaLegenda: PROFESSORES.filter((p) => !lista.includes(p)),
+  };
+}
+
+/** Os problemas da lista de marcações, um por linha. */
+function conferirMarcacoes(config) {
+  if (!config.links?.['video-vertical']) return [];
+  const lista = config.marcados_no_instagram;
+  if (!Array.isArray(lista)) {
+    return ['marcados_no_instagram: abra o Reel sem login e registre quem ficou marcado (uma lista, como ["@pryscillabgoncalves"])'];
+  }
+  return lista.filter((m) => !PROFESSORES.includes(m))
+    .map((m) => `marcados_no_instagram: ${m} não é um dos professores (${PROFESSORES.join(', ')})`);
+}
+
+/** O que a lista dos 11 itens e a seção 7 dizem das marcações. */
+function textosDasMarcacoes(lista) {
+  if (!Array.isArray(lista)) return { item: 'Publicado no Instagram (seção 7)', detalhe: '.' };
+  const { marcados, soNaLegenda } = marcacoesNoInstagram(lista);
+  if (!soNaLegenda.length) {
+    return {
+      item: 'Publicado no Instagram, com as duas marcações (seção 7)',
+      detalhe: `, com ${PROFESSORES.join(' e ')} marcados.`,
+    };
+  }
+  const resto = soNaLegenda.length === 1 ? 'a outra está na legenda' : 'as outras estão na legenda';
+  return {
+    item: `Publicado no Instagram, com ${marcados.length} das ${PROFESSORES.length} marcações; ${resto} (seção 7)`,
+    detalhe: `. Marcação na publicação: ${marcados.length ? marcados.join(' e ') : 'nenhuma'}. O Instagram não gravou `
+      + `a marcação de ${soNaLegenda.join(' e ')}, e a legenda cita ${soNaLegenda.length === 1 ? 'o perfil' : 'os perfis'}.`,
+  };
+}
+
 // ---------- a conferência dos links ----------
 
 /** O problema de um link, ou `null` se ele está certo. */
@@ -246,6 +293,7 @@ function rotulo(url, repositorio) {
 
 function criarDocumento({ config, dados, rascunho, problemas }) {
   const { links, repositorio, tag, versao } = config;
+  const marcacoes = textosDasMarcacoes(config.marcados_no_instagram);
   const { suites, edge, chrome, instalacao, verificacao, validacoes, permissoes, persistencia, regras, telas } = dados;
 
   const trecho = (parte, base) => {
@@ -282,10 +330,10 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
   const h1 = (texto) => new Paragraph({
     heading: HeadingLevel.HEADING_1,
     keepNext: true,
-    spacing: { before: 260, after: 120 },
+    spacing: { before: 220, after: 120 },
     children: [new TextRun({ text: texto, bold: true, size: 28, color: AZUL, font: 'Calibri' })],
   });
-  const h2 = (texto) => par({ t: texto, b: true, c: AZUL }, { size: 22, before: 140, after: 70, keepNext: true });
+  const h2 = (texto) => par({ t: texto, b: true, c: AZUL }, { size: 22, before: 110, after: 70, keepNext: true });
   const comando = (linhas) => linhas.map((linha, i) => par({ t: linha, mono: true }, {
     size: 18, after: i === linhas.length - 1 ? 110 : 0, indent: { left: 280 },
   }));
@@ -308,7 +356,7 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
       children: linha.map((conteudo, j) => new TableCell({
         width: { size: larguras[j], type: WidthType.DXA },
         shading: i === 0 ? { type: ShadingType.CLEAR, fill: AZUL, color: 'auto' } : undefined,
-        margins: { top: 45, bottom: 45, left: 80, right: 80 },
+        margins: { top: 35, bottom: 35, left: 80, right: 80 },
         children: paragrafosDe(conteudo).map((partes, k) => par(partes, {
           size: tamanho, after: 0, before: k ? 30 : 0, color: i === 0 ? 'FFFFFF' : undefined, bold: i === 0,
         })),
@@ -419,7 +467,7 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
       `${resolvidas} das 13 resolvidas, ${dev.emParte} em parte e ${dev.emAberto} em aberto, com o motivo (seção 6)`, 'devolutivas'],
     ['Vídeo horizontal', links['video-horizontal'] ? 'Publicado no YouTube (seção 7)' : 'Falta publicar', 'video-horizontal'],
     ['Vídeo vertical',
-      links['video-vertical'] ? 'Publicado no Instagram, com as duas marcações (seção 7)' : 'Falta publicar', 'video-vertical'],
+      links['video-vertical'] ? marcacoes.item : 'Falta publicar', 'video-vertical'],
   ];
   const lista = [
     h1('2. Os 11 itens do comunicado de 01/12'),
@@ -524,17 +572,17 @@ function criarDocumento({ config, dados, rascunho, problemas }) {
   ];
 
   // ---------- 7. Os vídeos ----------
+  // O link fica na linha do título: o documento cabe em 5 páginas, sem uma sexta quase vazia.
   const video = (chave, titulo, detalhe) => [
-    par({ t: titulo, b: true }, { after: 30, keepNext: true }),
-    par(detalhe, { size: 19, after: 30, color: CINZA_TEXTO, keepNext: true }),
-    par([{ link: chave }], { after: 120 }),
+    par([{ t: `${titulo}: `, b: true }, { link: chave }], { after: 30, keepNext: true }),
+    par(detalhe, { size: 19, after: 120, color: CINZA_TEXTO }),
   ];
   const videos = [
     h1('7. Os vídeos'),
     ...video('video-horizontal', 'Vídeo horizontal (YouTube)',
-      'A equipe, o problema e a solução, a arquitetura, o sistema funcionando, a IA, o otimizador em CPU e em GPU e os resultados.'),
+      'A equipe, o problema e a solução, a arquitetura, o sistema funcionando, a IA, o uso do CUDA e os resultados.'),
     ...video('video-vertical', 'Vídeo vertical (Instagram)',
-      'A divulgação do GIH como produto: o problema, a solução e os diferenciais, com @pryscillabgoncalves e @antenorparnaiba marcados.'),
+      `A divulgação do GIH como produto: o problema, a solução e os diferenciais${marcacoes.detalhe}`),
   ];
 
   // ---------- 8. Como executar ----------
@@ -717,6 +765,7 @@ async function main() {
   const config = JSON.parse(fs.readFileSync(LINKS, 'utf8'));
   const { problemas, dados } = lerDados(config, { rascunho });
   problemas.push(...conferirLinks(config, { existe: existeNoGit }));
+  problemas.push(...conferirMarcacoes(config));
   if (!config.links_abertos_em || !/^\d{2}\/\d{2}\/\d{4}$/.test(config.links_abertos_em)) {
     problemas.push('links_abertos_em: abra cada link, num aparelho sem login, e registre a data (dd/mm/aaaa)');
   }
@@ -743,6 +792,7 @@ if (require.main === module) {
 }
 
 module.exports = {
-  EQUIPE, TURMA, OBRIGATORIOS,
+  EQUIPE, TURMA, OBRIGATORIOS, PROFESSORES,
   conferirLink, conferirLinks, conferirEquipe, devolutivas, requisitos, numerosPrincipais, rotulo,
+  marcacoesNoInstagram, conferirMarcacoes, textosDasMarcacoes,
 };
