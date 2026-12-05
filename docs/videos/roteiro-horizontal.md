@@ -1,328 +1,148 @@
 # Roteiro do vídeo horizontal (YouTube)
 
 **Projeto:** Growth Intelligence Hub (GIH)
-**Versão:** 0.2 — 01/12/2026 · com o comunicado da professora de 01/12, para o ensaio (#354) · H74 (#166)
+**Versão:** 1.0 — 05/12/2026 · o vídeo publicado, com os tempos medidos nele · H74 (#166)
 
 | | |
 |---|---|
-| **Formato** | 16:9, 1920×1080, até **10 minutos** no arquivo final |
-| **Meta** | **9min30s** |
-| **Narração** | Uma pessoa |
-| **O que mostra** | O sistema real, na versão 1.0.0, com **dados fictícios** |
+| **Formato** | 16:9, 1920×1080, 30 quadros por segundo, **8min14s**. O limite é de 10 minutos |
+| **Publicado** | [No YouTube](https://www.youtube.com/watch?v=SB7pf32hmWs), público, em 05/12/2026 |
+| **Ideia** | **Uma apresentação técnica.** O sistema real fica em primeiro plano, com zoom no que a fala cita. As animações explicam só o que a tela não mostra: o caminho dos dados, a arquitetura, o algoritmo genético e o CUDA |
+| **Som** | Narração em voz gerada no ElevenLabs, lendo o texto deste roteiro, com uma música calma da Mixkit mais baixa que a voz e efeitos sonoros CC0 discretos. As falas aparecem escritas numa faixa embaixo da tela, e as legendas também foram enviadas ao YouTube |
+| **O que mostra** | O sistema na versão 1.0.0, na base de demonstração, com **dados fictícios** |
 
-## Como usar
+## O que mudou da versão 0.2
 
-- **A fala pode mudar.** Quem narra adapta o texto ao próprio jeito de falar, sem mudar os fatos.
-- **Onde estiver [NÚMERO DA TELA], leia o valor que aparece na gravação.** Nunca use um valor de outra
-  execução ou de um documento.
-- **Toda espera cortada leva o aviso "tempo reduzido" na tela.** O começo e o resultado precisam ser da
-  **mesma execução**.
-- **Previsão e ganho são estimativas.** Diga isso ao falar deles.
-- **Não podem aparecer** senhas, caminhos do computador, notificações ou dados pessoais. Os nomes dos
-  integrantes só aparecem na apresentação da equipe e nos créditos.
+- **15 capítulos, e não 14.** A abertura com a equipe e o problema viraram dois capítulos, para que o problema
+  comece num ponto próprio da barra do vídeo.
+- **8min14s, e não 9min30s.** A narração saiu mais curta que a estimativa, e nenhum capítulo foi cortado.
+- **A narração é uma voz gerada no ElevenLabs**, e não a de um integrante. A equipe decidiu assim em 04/12.
+- **Os números são os da gravação horizontal de 03/12**, na versão 1.0.0: o benchmark Nº 4, o plano Nº 4 e o
+  treino Nº 2. Não são os do vídeo vertical, que mediu a corrida numa execução própria (o benchmark Nº 5).
 
-## O que mudou na versão 0.2
+## Regras
 
-| O que o comunicado pede | Onde está |
-|---|---|
-| A apresentação da equipe e do projeto | Cena 1, com os cinco nomes e papéis na tela |
-| A integração das duas disciplinas | Cenas 3 e 10 |
-| Como o CUDA é usado | Cena 10, com uma animação |
-| Os resultados e os diferenciais | Cena 14 |
-| Criatividade, que vale nota | A lista do mínimo visual, no fim do roteiro |
-
-As cenas 4, 5, 6 e 8 ficaram mais curtas, mas a fala não mudou. O total continua em **9min30s**.
+- **O vídeo não inventa clientes, vendas nem resultados.** O GIH ainda não foi usado por uma rede de verdade.
+- **O sistema é real, e os dados são fictícios.** A fala e os créditos dizem isso.
+- **Cada número falado é o que aparece na tela**, da mesma execução, com o tamanho do problema.
+- **Toda espera cortada leva o aviso "tempo reduzido" na tela.** O começo e o resultado são da mesma execução.
+- **"O mesmo plano"** só aparece porque a execução gravada deu o mesmo ganho nas quatro versões, com 0,00% de
+  diferença.
+- **Quem ganhou a corrida ganha no vídeo:** foi o OpenMP, e não a placa de vídeo.
+- **A previsão e o ganho são estimativas.** A fala diz isso, e a tela mostra a etiqueta "Estimativa".
+- **Não aparecem** senhas, caminhos do computador, notificações ou dados pessoais. Os nomes dos integrantes só
+  aparecem na abertura e nos créditos.
 
 ## O resumo
 
+Os tempos são os do vídeo publicado. Cada capítulo é um ponto da lista de capítulos da descrição do YouTube.
+
 | # | Cena | Começa em | Duração |
 |--:|---|--:|--:|
-| 1 | A equipe e o problema | 0:00 | 45 s |
-| 2 | A solução | 0:45 | 25 s |
-| 3 | A arquitetura e as tecnologias | 1:10 | 40 s |
-| 4 | A importação | 1:50 | 25 s |
-| 5 | O painel | 2:15 | 35 s |
-| 6 | Um parceiro em risco | 2:50 | 35 s |
-| 7 | O modelo preditivo | 3:25 | 40 s |
-| 8 | A campanha e o otimizador | 4:05 | 65 s |
-| 9 | A comparação de dois planos | 5:10 | 20 s |
-| 10 | O benchmark e o CUDA | 5:30 | 100 s |
-| 11 | As mensagens e a aprovação | 7:10 | 45 s |
-| 12 | O assistente | 7:55 | 35 s |
-| 13 | Os perfis e a auditoria | 8:30 | 20 s |
-| 14 | Resultados, diferenciais e créditos | 8:50 | 40 s |
-| | **Total** | | **9min30s** |
-
----
-
-## 1. A equipe e o problema · 0:00 a 0:45
-
-**Na tela:** o nome do projeto e, por uns 10 segundos, os **cinco nomes e papéis**. Depois, o Painel com a
-câmera lenta no ranking.
-
-**Fala:**
-
-> Somos o Grupo 18, e este é o GIH, o Growth Intelligence Hub, nosso projeto de Fábrica de Software e Tópicos
-> Avançados. Numa rede de delivery, o time comercial cuida de perto dos maiores parceiros: o Top 15. Os
-outros, a
-> chamada cauda longa, podem passar meses sem contato. Quando alguém percebe que um deles está caindo, pode
-ser
-> tarde. E, quando aparece uma verba para campanha, fica a pergunta: em quem investir? Sem dados, essa escolha
-acaba
-> sendo feita no olho.
-
-## 2. A solução · 0:45 a 1:10
-
-**Na tela:** a animação do caminho dos dados: relatório, segmentos, previsão, plano e mensagem aprovada.
-
-**Fala:**
-
-> O GIH responde a essa pergunta com dados. Ele lê o relatório da semana, mostra quem
-> cresce e quem cai, prevê o que pode acontecer e monta o plano da campanha. Depois, escreve as mensagens. A
-decisão
-> final é sempre de uma pessoa.
-
-## 3. A arquitetura e as tecnologias · 1:10 a 1:50
-
-**Na tela:** o diagrama da arquitetura, separando o que vem de **cada disciplina**.
-
-**Fala:**
-
-> De Fábrica de Software vêm a interface em React, a API em Python com FastAPI, o banco PostgreSQL e os
-testes. De
-> Tópicos Avançados vêm a rede neural, criada e treinada por nós com PyTorch, e o otimizador, também nosso.
-Ele é
-> escrito em C++, com OpenMP para os núcleos do processador e CUDA para a placa de vídeo. Um modelo de
-linguagem, que
-> é opcional, ajuda com os textos. Tudo roda no próprio computador, com Docker, e nenhum dado vai para
-serviços de
-> fora.
-
-## 4. A importação · 1:50 a 2:15
-
-**Na tela (perfil Analista):** **Importação** → preencher as datas → colar o relatório fictício, com uma linha
-errada → **Ver a prévia**. **Não gravar.**
-
-**Fala:**
-
-> Tudo começa com o relatório da semana. Antes de gravar, o sistema mostra uma prévia. Esta linha tem um valor
-que ele
-> não consegue ler com certeza. Em vez de adivinhar, ele recusa a linha e diz o motivo. As outras podem ser
-gravadas.
-> Por enquanto, nada foi salvo.
-
-## 5. O painel · 2:15 a 2:50
-
-**Na tela (perfil Gestor):** **Painel** → os indicadores → **Quem entrou e quem saiu** → o ranking.
-
-**Fala:**
-
-> No painel, o gestor vê o faturamento da rede e a comparação com a semana anterior. Aqui aparece quem entrou
-e quem
-> saiu do Top. Cada parceiro recebe um segmento, sempre pela mesma regra, que fica no código. E tem um detalhe
-> importante: um parceiro do Top que está caindo aparece como **em risco**. É de propósito, para o time agir
-antes de
-> ele sair de lá.
-
-## 6. Um parceiro em risco · 2:50 a 3:25
-
-**Na tela:** **Parceiros**, com o filtro **Em risco** e a ordem pelo maior risco → abrir um parceiro → o
-histórico e a previsão.
-
-**Fala:**
-
-> Na lista, posso ver primeiro quem tem o maior risco. Vou abrir este parceiro. O que é medido aparece com
-traço cheio.
-> O que é **estimativa** aparece tracejado e com o nome "Estimativa", para ninguém confundir os dois. Pelo
-modelo, a
-> chance de ele estar em risco na próxima semana é de **[NÚMERO DA TELA]**.
-
-## 7. O modelo preditivo · 3:25 a 4:05
-
-**Na tela:** **Modelo** → **Treinar agora** → confirmar em **Treinar** → os resultados.
-
-**Fala:**
-
-> A previsão vem de uma rede neural pequena, treinada com as últimas semanas. Ela é testada numa semana que
-não viu no
-> treino, para não aprender com o futuro. E só entra em uso se errar menos que as contas simples em dois
-pontos: no
-> faturamento e no risco. Neste treino, o erro médio do faturamento foi de **[NÚMERO DA TELA]**, e o da melhor
-conta
-> simples, de **[NÚMERO DA TELA]**. A vantagem é pequena, e a tela mostra isso.
-
-> **Se a rede não vencer neste treino:** troque as duas últimas frases por "Desta vez, a rede não venceu. Por
-isso, a
-> versão anterior continua em uso, e a tela mostra o motivo."
-
-## 8. A campanha e o otimizador · 4:05 a 5:10
-
-**Na tela:** **Campanha** → o orçamento, o máximo de ações e a cota da cauda longa → **Calcular plano** →
-confirmar → o plano. Depois, repetir com um orçamento baixo demais para a cota.
-
-**Fala:**
-
-> Agora, a parte principal do projeto. Tenho uma verba, um número máximo de ações e quero que pelo menos
-> **[NÚMERO DA TELA]** delas vá para quem está fora do Top. Com só 200 parceiros e 4 tipos de ação, já existem
-mais de
-> 10 elevado a 139 planos possíveis. Testar todos seria impossível. Nosso otimizador usa um algoritmo
-genético: cria
-> vários planos, combina os melhores e repete o processo. No fim, outro código confere se o plano cumpre todas
-as
-> restrições. Este plano tem **[NÚMERO DA TELA]** ações, com ganho **esperado** de **[NÚMERO DA TELA]**. É uma
-> estimativa.
->
-> E se a conta não fechar? Com este orçamento, o sistema descobre, antes da busca, que nenhum plano é
-possível. Ele diz
-> qual restrição falhou e quanto falta.
-
-## 9. A comparação de dois planos · 5:10 a 5:30
-
-**Na tela:** **Execuções** → marcar dois planos → **Comparar os dois**.
-
-**Fala:**
-
-> Também posso comparar dois planos: o que mudou nas restrições, no ganho esperado e nos parceiros escolhidos.
-Assim, o
-> gestor vê o que cada escolha muda.
-
-## 10. O benchmark e o CUDA · 5:30 a 7:10
-
-**Na tela:** a **animação do CUDA** (192 planos, um bloco de 256 threads para cada um e os planos dentro da
-placa) → **Benchmark** → 2.000 parceiros → **Rodar benchmark** → corte com o aviso **"tempo reduzido"** → o
-resultado da **mesma execução** → o gráfico.
-
-**Fala:**
-
-> Aqui entra a integração com Tópicos Avançados. O mesmo problema, com 2.000 parceiros, é resolvido de quatro
-formas:
-> em Python, em C++ com uma thread, em C++ com várias threads e na placa de vídeo, com CUDA.
->
-> Na placa, cada geração tem 192 planos, e cada plano fica com um bloco de 256 threads. Elas montam o plano
-juntas
-> e também somam o ganho e o custo. Os planos continuam na placa entre uma geração e outra, porque levar e
-trazer
-> os dados custa caro.
->
-> Os tempos foram **[NÚMERO DA TELA]**, **[NÚMERO DA TELA]**, **[NÚMERO DA TELA]** e **[NÚMERO DA TELA]**. O
-> ganho do plano foi o mesmo nas quatro.
->
-> Isso acontece porque cada sorteio depende da posição, e não da ordem das threads, e porque o dinheiro é
-calculado em
-> centavos inteiros.
->
-> E a placa de vídeo ganha sempre? Não. Ela leva cerca de **[NÚMERO DA TELA]** só para começar. Neste tamanho,
-quem
-> terminou primeiro foi **[RESULTADO DA TELA]**. A busca em si é mais rápida na placa, e ela compensa nos
-problemas
-> maiores, como mostra o gráfico. Para nós, esse também é um resultado importante.
-
-> **Antes de gravar, confira:** a fala do último parágrafo precisa bater com a tela. Se a placa de vídeo
-terminar
-> primeiro, ou se o gráfico mostrar outra coisa, mude a fala, e não o resultado.
-
-## 11. As mensagens e a aprovação · 7:10 a 7:55
-
-**Na tela:** **Mensagens** → a fila já pronta → **Aprovação** → **Os dados desta mensagem** → trocar um valor
-por R$ 999,99 → salvar → ver o aviso → corrigir → salvar → **Aprovar**.
-
-**Fala:**
-
-> O plano vira mensagens para os parceiros. O modelo de linguagem escreve o texto, mas **não calcula nenhum
-número**.
-> O código confere se os números escritos por ele vêm dos dados do parceiro. Se algum não vier, o texto é
-descartado, e
-> entra um modelo escrito pela equipe. Se uma pessoa editar a mensagem e puser um valor que não está nos
-dados, o
-> sistema avisa. Nenhuma mensagem é liberada sem a aprovação de um gestor, e quem envia também é uma pessoa.
-
-## 12. O assistente · 7:55 a 8:30
-
-**Na tela:** **Assistente** → "Qual foi o faturamento total da rede na última semana?" → a resposta com a
-fonte → "Qual vai ser a cotação do dólar amanhã?" → a recusa.
-
-**Fala:**
-
-> O assistente responde perguntas sobre os dados. Os números vêm das consultas do sistema, e a resposta mostra
-a
-> fonte. Agora pergunto algo que ele não tem como saber. Em vez de inventar, ele diz que não tem dados para
-responder.
-
-## 13. Os perfis e a auditoria · 8:30 a 8:50
-
-**Na tela:** **Meu desempenho**, com uma conta de parceiro fictícia → **Auditoria**, com a conta do
-Administrador, filtrada por uma conta de demonstração. **A coluna Origem não pode aparecer.**
-
-**Fala:**
-
-> Cada pessoa só acessa o que o perfil dela permite, e quem confere isso é o servidor. O parceiro, por
-exemplo, vê
-> apenas os próprios números. As ações importantes ficam registradas na auditoria.
-
-## 14. Resultados, diferenciais e créditos · 8:50 a 9:30
-
-**Na tela:** os principais resultados, com a fonte de cada um → os **três diferenciais** → os limites → os
-cinco nomes e papéis → o link do repositório.
-
-**Fala:**
-
-> Nosso sistema tem três diferenciais. O otimizador foi feito por nós, e nesta demonstração as quatro versões
-> chegaram ao mesmo plano. O que é medido nunca se confunde com o que é estimado. E a IA escreve, mas não
-calcula.
-> Quem aprova as mensagens é uma pessoa. Os dados são fictícios, mas os cálculos são reais. Para usar numa
-rede de
-> verdade, seria preciso treinar e medir tudo de novo. O código e a documentação estão no GitHub. Somos o
-Grupo 18.
-> Obrigado!
-
-> **Antes de gravar, confira:** só diga "as quatro versões chegaram ao mesmo plano" se a execução gravada
-mostrar
-> isso.
-
----
-
-## Os números do cartão final
-
-Eles só podem aparecer com o tamanho do problema e a fonte. Os dois primeiros vêm da **gravação**. Os outros
-vêm dos registros do projeto, e o cartão deve dizer isso:
-
-| Resultado | Fonte |
+| 1 | Abertura | 0:00 | 19 s |
+| 2 | O problema | 0:19 | 30 s |
+| 3 | A solução | 0:49 | 20 s |
+| 4 | A arquitetura e as tecnologias | 1:09 | 39 s |
+| 5 | A importação do relatório | 1:48 | 23 s |
+| 6 | O painel e os segmentos | 2:11 | 26 s |
+| 7 | Um parceiro em risco | 2:37 | 24 s |
+| 8 | O modelo preditivo | 3:01 | 31 s |
+| 9 | A campanha e o otimizador | 3:32 | 62 s |
+| 10 | A comparação de planos | 4:34 | 13 s |
+| 11 | O CUDA e o benchmark | 4:47 | 87 s |
+| 12 | As mensagens e a aprovação | 6:14 | 33 s |
+| 13 | O assistente | 6:47 | 25 s |
+| 14 | Os perfis e a auditoria | 7:12 | 16 s |
+| 15 | Resultados, diferenciais e créditos | 7:28 | 46 s |
+| | **Total** | | **8min14s** |
+
+## As cenas
+
+Cada fala é a da narração, como aparece na legenda.
+
+| Tempo | Na tela | Narração |
+|--:|---|---|
+| **0:00** | **Abertura.** O GIH e "Grupo 18 · Fábrica de Software + Tópicos Avançados · UNINASSAU 2026.2". Depois, os cinco nomes, com o papel de cada um | Este é o GIH, o Growth Intelligence Hub. Somos o Grupo 18, e este é o nosso projeto integrador de Fábrica de Software e Tópicos Avançados, na UNINASSAU. A seguir, o sistema funcionando, do relatório da semana até a mensagem aprovada. |
+| **0:19** | **O problema.** O ranking do painel rola para baixo e passa do 15º lugar. Uma linha marca o fim do Top, com a etiqueta "Cauda longa: 485 de 500" | Numa rede de delivery, o time comercial acompanha de perto os maiores parceiros: o Top 15. Nesta base de demonstração, com dados fictícios, são 500 parceiros. Os outros 485 formam a cauda longa, e podem passar semanas sem atenção. Quando alguém percebe que um deles está caindo, pode ser tarde. E, quando surge uma verba de campanha, fica a pergunta: em quem investir? |
+| **0:49** | **A solução.** Uma animação do caminho dos dados: o relatório, o ranking e os segmentos, a previsão (tracejada, com a palavra "Estimativa"), o plano, a mensagem e a aprovação de uma pessoa | O GIH responde a essa pergunta com dados. Ele lê o relatório da semana, ordena e classifica os parceiros, prevê quem pode cair e monta o plano da campanha dentro da verba. Depois, escreve as mensagens para os parceiros escolhidos. E a decisão final é sempre de uma pessoa. |
+| **1:09** | **A arquitetura.** O diagrama, montado peça por peça. Duas chaves coloridas separam o que vem de cada disciplina | Por dentro, o GIH junta as duas disciplinas. De Fábrica de Software vêm a interface em React, a API em Python com FastAPI, o banco PostgreSQL, os testes, a integração contínua e a documentação. De Tópicos Avançados vêm a rede neural, treinada por nós com PyTorch, e o otimizador, também nosso, escrito em C++, com OpenMP para os núcleos do processador e CUDA para a placa de vídeo. Um modelo de linguagem, rodando na própria máquina, ajuda com os textos. Tudo sobe com Docker, e nenhum dado sai para serviços de fora. |
+| **1:48** | **A importação**, com o perfil Analista. A prévia, e a câmera se aproxima da linha recusada e do motivo | Tudo começa com o relatório da semana. Antes de gravar, o sistema mostra uma prévia: três linhas reconhecidas e uma recusada. Nesta, o faturamento pode ser lido como R$ 59 ou como R$ 59 mil. Em vez de adivinhar, o sistema recusa a linha e explica como corrigir. |
+| **2:11** | **O painel**, com o perfil Gestor. Os indicadores, quem entrou e quem saiu do Top e o ranking. Um realce no 1º lugar, com a etiqueta "Em risco" | No painel, a gestora vê 500 parceiros ativos, 104 em risco, e quem entrou e quem saiu do Top 15. No ranking, um detalhe: o primeiro lugar, o Ponto Azul 2, caiu 15%. Por isso, ele aparece como em risco, e não como Top. É de propósito. A regra dá prioridade ao risco, para o time agir antes que o parceiro saia de lá. |
+| **2:37** | **Um parceiro em risco.** A lista de parceiros, pelo maior risco. Depois, a ficha do Ponto Dourado: a linha cheia do que foi medido e o trecho tracejado da previsão | Na lista de parceiros, dá para ordenar pelo risco de queda. O primeiro é o Ponto Dourado. Na ficha, o que foi medido aparece em linha cheia. A previsão aparece tracejada, com a palavra Estimativa, para ninguém confundir as duas. Pelo modelo, a chance de ele estar em risco no próximo período é de 65%. |
+| **3:01** | **O modelo.** O treino na tela Modelo. Ao lado, um cartão com os erros deste treino: a rede, a média móvel e o último valor | Essa previsão vem de uma rede neural pequena, treinada pela equipe. Ela é testada numa semana que não viu no treino, e só entra em uso se errar menos que as contas simples, no faturamento e no risco. Neste treino, o erro médio do faturamento foi de 9,2%, contra 10% da média móvel. A vantagem é pequena, e a tela mostra isso. O treino levou menos de 2 segundos, e a nova versão entrou em uso. |
+| **3:32** | **A campanha.** Os parâmetros, uma animação curta do algoritmo genético e o plano calculado. Depois, a campanha com R$ 900, sem solução | Agora, a parte principal do projeto: a campanha. A gestora define a verba e as regras: R$ 12 mil, até 45 ações, e pelo menos 30% delas na cauda longa. Com só 200 parceiros e 4 tipos de ação, já são mais de 10¹³⁹ planos possíveis. Não dá para testar todos. Por isso, o otimizador usa um algoritmo genético: cria planos, cruza os melhores, faz pequenas mutações e repete, geração após geração. O resultado: 45 ações, R$ 11.940, e 30 ações na cauda longa. O ganho esperado, uma estimativa, passa de R$ 164 mil: mais que o plano simples usado para comparar. E se a conta não fecha? Com R$ 900, o sistema avisa, antes da busca, que nenhum plano é possível, e diz quanto falta: R$ 360. |
+| **4:34** | **A comparação** do plano Nº 2 com o Nº 4 | Dois planos também podem ser comparados lado a lado: o ganho, o custo e o que mudou para cada parceiro. O plano mais novo tem 21 ações a mais. |
+| **4:47** | **O CUDA e o benchmark.** A animação do CUDA (os blocos, as threads e a população na placa); a gravação do benchmark, com o aviso "tempo reduzido"; a corrida das quatro versões; e o gráfico de escalabilidade | Aqui entra Tópicos Avançados: o processamento paralelo. O mesmo otimizador existe em 4 versões: em Python; em C++, com uma thread; com OpenMP, nos 8 núcleos do processador; e com CUDA, na placa de vídeo. Na placa, cada geração é um único kernel, com 192 blocos: um para cada plano novo. Em cada bloco, 256 threads montam o plano e somam o ganho e o custo. A população nasce na placa e fica lá até o fim. No primeiro teste, quando os planos iam e voltavam a cada geração, a transferência tomava 88% do tempo. No benchmark, com 2.000 parceiros: Python, 25,7 s. C++, 316 ms. OpenMP, 52 ms: o mais rápido, 491 vezes mais rápido que o Python. A GPU levou 206 ms, 198 só para iniciar a placa. A busca em si levou 8,5 ms. E o plano foi o mesmo nas 4 versões: cada sorteio depende da posição, e não da ordem das threads, e o dinheiro é somado em centavos inteiros. Com 10.000 parceiros, a GPU passa à frente, por pouco. Saber quando ela compensa também é um resultado. |
+| **6:14** | **As mensagens.** A fila de aprovação, o aviso sobre R$ 999,99, a correção e a mensagem aprovada | O plano vira mensagens para os parceiros. Um modelo de linguagem, rodando na própria máquina, escreve o texto. Mas ele não calcula nenhum número: o código confere cada um contra os dados do parceiro. Aqui, quem editou a mensagem escreveu R$ 999,99, um valor que não está nos dados. O sistema avisa antes da aprovação. Com o valor corrigido, a gestora aprova. Nenhuma mensagem sai sem a aprovação de uma pessoa. |
+| **6:47** | **O assistente.** A pergunta sobre o faturamento da rede, a resposta com a fonte e, depois, a pergunta sobre o dólar, com "Sem base para responder" | O assistente responde perguntas sobre os dados. Os números vêm das consultas do sistema, e a resposta mostra a fonte: cerca de R$ 1,84 milhão na última semana, uma queda de 0,12%. E quando a pergunta foge dos dados, como a cotação do dólar, ele não inventa. Diz que não tem base para responder. |
+| **7:12** | **Os perfis e a auditoria.** O portal do parceiro (Meu desempenho) e a auditoria, com a conta do administrador | Cada perfil só abre o que pode, e quem confere isso é o servidor. O parceiro, por exemplo, vê apenas os próprios números. E as ações importantes ficam na auditoria: quem fez, o quê e quando. |
+| **7:28** | **Os resultados**, cada um com a fonte; os três diferenciais; o limite; e os créditos: os cinco nomes e papéis, os professores, o link do GitHub, a voz e a música | Em números: 2.745 testes, e nenhuma falha. Os 56 requisitos funcionais, implementados. O melhor plano possível em 75 de 75 casos pequenos. E nenhum número inventado em 18 perguntas feitas para o assistente errar. Os nossos diferenciais: um otimizador próprio, em 4 versões que chegam ao mesmo plano; o medido nunca se confunde com o estimado; e a IA escreve, mas não calcula. O limite: os dados são fictícios. Com dados reais, o modelo precisa ser treinado e medido de novo. Somos o Grupo 18. O código e a documentação estão no GitHub. Obrigado! |
+
+## De onde vem cada número
+
+Os números das telas são os da gravação horizontal de 03/12, na base de demonstração da versão 1.0.0. Os do
+último capítulo vêm dos registros do projeto, e o cartão do vídeo mostra a fonte de cada um.
+
+| Na fala | De onde vem |
 |---|---|
-| Os tempos das quatro versões, com 2.000 parceiros | A tela **Benchmark**, na gravação |
-| O erro da rede e o da melhor conta simples | A tela **Modelo**, na gravação |
-| O plano chegou ao maior ganho possível em 75 de 75 recortes de 8 parceiros, nas duas bases medidas | `docs/medicoes/otimizador.md` |
-| 0 respostas com número inventado, em 18 perguntas feitas para o assistente errar | `docs/medicoes/assistente.md` |
+| Top 15 | O limiar do Top na base de demonstração: o painel mostra "Mobilidade Top 15" |
+| 500 parceiros; 485 na cauda longa | O painel: 500 parceiros ativos. A cauda longa é quem está fora do Top no ranking ([RN11](../02-requisitos.md)): 500 − 15 = 485 |
+| 3 linhas reconhecidas e 1 recusada; R$ 59 ou R$ 59 mil | A prévia da importação: 3 reconhecidas. A recusa diz que "59,808" pode ter casas decimais ou separador de milhar |
+| 500 ativos, 104 em risco, quem entrou e saiu | Os indicadores do painel: 500, 104, e 2 entraram e 2 saíram |
+| 1º lugar, Ponto Azul 2, caiu 15%, em risco | O ranking: 1º lugar, Em risco, −15,06% ([RN01](../02-requisitos.md): Em Risco vence Top) |
+| Ponto Dourado, 65% | O 1º da lista pelo risco: probabilidade 0,6478, da rede-1. A tela mostra 65%. É uma **estimativa** |
+| 9,2% contra 10%; menos de 2 s; a nova versão entrou | O treino Nº 2: erro médio da rede 0,0922 e da média móvel 0,0997 (a tela mostra 9,2% e 10,0%); 1,68 s; a rede-2 entrou em uso |
+| R$ 12 mil, até 45 ações, 30% | Os parâmetros do plano Nº 4: verba de R$ 12.000,00, no máximo 45 ações, cota de 30% na cauda longa |
+| Mais de 10¹³⁹ planos com 200 parceiros e 4 ações | (4 + 1)²⁰⁰ ≈ 6 × 10¹³⁹: cada parceiro recebe uma das 4 ações ou nenhuma ([visão do produto](../01-visao-do-produto.md)) |
+| 45 ações, R$ 11.940, 30 na cauda longa, ganho acima de R$ 164 mil, acima do plano simples | O plano Nº 4: 45 ações, custo de R$ 11.940,00, 30 na cauda longa (o mínimo era 14), ganho de R$ 164.274,46 (**estimativa**), contra R$ 160.601,69 do guloso |
+| Com R$ 900, faltam R$ 360 | O plano Nº 5: as cotas mínimas exigem pelo menos R$ 1.260,00, acima da verba de R$ 900,00 |
+| 21 ações a mais | A comparação: o plano Nº 2 com 24 ações e o Nº 4 com 45 |
+| 192 blocos, 256 threads, a população na placa, 88% | O núcleo: 4 partidas × 48 = 192 blocos por geração e 256 threads por bloco ([`busca.cu`](../../nucleo/cpp/busca.cu)). Os 88% são do primeiro teste, em que a população ia e voltava a cada geração ([`RESULTADO.md`](../../nucleo/spike/RESULTADO.md)) |
+| 8 núcleos | O ambiente do benchmark Nº 4: 8 threads, uma por núcleo físico |
+| 25,7 s; 316 ms; 52 ms; 491 vezes | O benchmark Nº 4 (2.000 parceiros, 5 ações, média de 3 execuções): 25,68 s, 315,7 ms e 52,4 ms. 25,68 s ÷ 52,4 ms = 490,5; a tela mostra 491x |
+| GPU 206 ms, 198 de início, 8,5 de busca | O benchmark Nº 4: 206,4 ms, dos quais 197,9 ms para criar o contexto da placa. A tela diz que a busca em si leva 8,5 ms |
+| O mesmo plano | O benchmark Nº 4: R$ 202.171,25 nos 4 modos, com 0,00% de diferença |
+| Com 10.000 parceiros, a GPU passa à frente | A escalabilidade do benchmark Nº 4: GPU com 223,7 ms e OpenMP com 240,2 ms |
+| R$ 999,99 | A fila de aprovação: o aviso "Números que não vieram dos dados: R$ 999,99". Depois da correção, nenhum, e a mensagem foi aprovada |
+| Cerca de R$ 1,84 milhão, queda de 0,12% | A resposta do assistente: R$ 1.839.707,96, uma queda de 0,12%. A pergunta do dólar teve abstenção |
+| 2.745 testes, nenhuma falha | A rodada de testes da versão 1.0.0: 2.740 passaram, 5 foram pulados e nenhum falhou ([`testes.txt`](../entrega/evidencias/sprint12/testes.txt)) |
+| 56 requisitos funcionais | [A rastreabilidade](../11-rastreabilidade.md): 56 de 56 requisitos funcionais implementados |
+| 75 de 75 casos pequenos | [A medição do otimizador](../medicoes/otimizador.md): recortes de 8 parceiros, comparados com o ótimo da enumeração |
+| Nenhum número inventado em 18 perguntas | [A medição do assistente](../medicoes/assistente.md): 0 em 18 |
 
-## O mínimo visual, que não pode ser cortado
+## A publicação
 
-A criatividade vale nota. Estes itens ficam, mesmo que o prazo aperte:
+| | |
+|---|---|
+| **Título** | GIH: BI, previsão e otimização com CUDA \| Projeto integrador |
+| **Descrição** | O que o GIH faz, os 15 capítulos com os tempos, os números do benchmark com o tamanho do problema, os resultados, o limite, o link do GitHub, a equipe com os papéis, os dois professores e os créditos do som |
+| **Legendas** | O arquivo das legendas, em português do Brasil, enviado com a sincronização. As falas também estão na imagem |
+| **Miniatura** | Uma capa de 1280×720 com o nome do GIH e a tela do painel, com as cores do sistema |
+| **Categoria** | Educação |
 
-- [ ] A abertura com a equipe e o encerramento, com as cores e a fonte do sistema
-- [ ] O caminho dos dados e a animação do CUDA
-- [ ] As quatro versões do benchmark lado a lado, com os tempos da gravação
-- [ ] Zoom nos números importantes e o nome de cada parte na tela
-- [ ] Legendas e cortes sem tempo parado
-- [ ] Música com licença, mais baixa que a voz, e uma capa que combine com a do vídeo vertical
+**Os capítulos ainda não aparecem na barra do vídeo.** A lista da descrição segue as regras do YouTube: começa
+em 0:00, tem 15 tempos em ordem e cada capítulo dura 10 segundos ou mais. Mas os capítulos são um recurso
+avançado do canal, que ele ainda não tem. Os tempos da descrição já são clicáveis e levam a cada parte.
 
-**Se der tempo:** transições e sons extras. Se os cinco quiserem, cada um grava de 2 a 3 segundos para a
-abertura.
+## Os créditos do som
 
-## O que precisa estar pronto antes de gravar
+| O quê | De onde | Licença |
+|---|---|---|
+| A narração | Voz gerada no ElevenLabs, a partir do texto deste roteiro | Crédito "Narração: elevenlabs.io", na descrição |
+| A música | "Sonor #2", de Eugenio Mininni, na Mixkit | Mixkit Stock Music Free License, que permite o YouTube |
+| Os efeitos | "Whoosh", de qubodup; "Classic Click", de adh.dreaming; "Keyboard typing", de Breviceps; "POP SFX Neutral", de ethernel0; e "soft_impact3", de peoplearehappy, todos do Freesound | CC0 1.0 |
 
-- [ ] O sistema na versão 1.0.0, com a GPU e o assistente, e o `conferir_demonstracao.py` sem problemas
-- [ ] A base de demonstração, com datas atuais, dois planos, mensagens pendentes e benchmarks com 500, 2.000 e
-  10.000 parceiros
-- [ ] O modelo de linguagem já carregado. Se passar cerca de 5 minutos sem uso, ele precisa ser carregado de
-  novo
-- [ ] O navegador num perfil limpo, sem favoritos, com as notificações desligadas
-- [ ] A fala de cada cena combinada com os números da tela
-- [ ] O computador na tomada e sem suspensão automática
+A mixagem ficou em −16 LUFS, com pico real de −4,3 dBFS, medidos no arquivo final. A música fica bem abaixo da
+voz e abaixa mais quando a voz entra. Os arquivos de som não estão no repositório: a licença da Mixkit não
+permite redistribuir a música.
 
-## Depois de editar
+## Antes e depois de publicar
 
-- [ ] O arquivo final tem 16:9 e **no máximo 10 minutos**
-- [ ] Uma pessoa assistiu até o fim, com som
-- [ ] As legendas acompanham a fala
-- [ ] Os números falados são os que aparecem na tela
-- [ ] O vídeo está **público ou não listado** no YouTube, **nunca privado**. O link abre numa janela anônima e
-  em outro aparelho
+- [x] O arquivo final tem 16:9 e **no máximo 10 minutos**: 8min14s
+- [x] Os números falados são os que aparecem na tela, da mesma execução
+- [x] As legendas acompanham a fala
+- [x] O vídeo está **público** no YouTube, com o processamento em 1080p
+- [x] O YouTube mostra as legendas em português do Brasil e a miniatura própria
+- [ ] Os capítulos aparecem na barra do vídeo. Falta o recurso avançado do canal
+- [ ] O link abre numa janela anônima e em outro aparelho
+- [ ] O vídeo não será apagado, trocado nem posto como privado até as notas saírem
